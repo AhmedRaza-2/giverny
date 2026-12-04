@@ -85,6 +85,7 @@ ${jsonld({ "@context": "https://schema.org", "@graph": [ORG, WEBSITE, ...ld] })}
   <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Giverny</span></a>
   <nav class="top-nav" aria-label="Site"><a href="/claude-skills">Browse</a><a href="/#faq">What are skills?</a><a class="star-btn" href="https://github.com/${REPO}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg><span>Star</span></a></nav>
 </header>
+<nav class="site-tabs" aria-label="Giverny sections"><a href="/" aria-current="page">Claude skills</a><a href="/pdf-editor">PDF editor</a><a href="/video-downloader">Video downloader</a></nav>
 <main class="page">
 ${body}
 </main>

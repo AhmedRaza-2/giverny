@@ -13,6 +13,11 @@ Claude skills are folders of instructions, scripts and resources that Claude loa
 - By hand: copy the skill folder into `~/.claude/skills/`
 - On Giverny: sign in with GitHub, copy the skill's prompt, paste it into Claude Code.
 
+## Free tools
+
+- [PDF editor](https://giverny-two.vercel.app/pdf-editor): free browser-based PDF editor. Edit text, fonts and colors, replace images, add shapes, reorder pages. Files never leave the device.
+- [Video downloader](https://giverny-two.vercel.app/video-downloader): download direct video/audio links and HLS (.m3u8) streams in the browser with quality choice, audio-only and batch. It does not download from YouTube, Instagram, TikTok or Facebook.
+
 ## Browse by section
 
 - [Claude Skills for Design and UI](https://giverny-two.vercel.app/claude-skills/design): 1,164 skills. Claude design skills teach Claude to build interfaces with real taste: a committed aesthetic instead of a template, solid design systems, motion that feels hand-made, accessibility checks, and platform rules for iOS, Android and the web. Use them in Claude Code whenever you build or polish UI.

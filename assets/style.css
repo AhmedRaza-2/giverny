@@ -346,3 +346,10 @@ code { font: .9em var(--mono); background: var(--line-2); padding: .1em .35em; b
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- site tabs (Claude skills | PDF editor | Video downloader) ---------- */
+.site-tabs { display: flex; gap: 4px; max-width: var(--max); margin: 0 auto 6px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.site-tabs::-webkit-scrollbar { display: none; }
+.site-tabs a { flex: none; text-decoration: none; padding: 8px 15px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); border: 1px solid transparent; transition: background .2s, color .2s; }
+.site-tabs a:hover { color: var(--ink); background: var(--line-2); }
+.site-tabs a[aria-current="page"] { color: var(--primary-ink); background: var(--primary); }

@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const port = Number(process.argv[2] || process.env.PORT || 3000);
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain", ".pdf": "application/pdf" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain", ".mjs": "text/javascript; charset=utf-8", ".woff2": "font/woff2", ".wasm": "application/wasm", ".pfb": "application/octet-stream", ".bcmap": "application/octet-stream", ".ttf": "font/ttf", ".mp4": "video/mp4", ".m3u8": "application/vnd.apple.mpegurl", ".ts": "video/mp2t", ".m4s": "video/iso.segment", ".aac": "audio/aac", ".pdf": "application/pdf" };
 
 // Apply vercel.json rewrites (":param" segments) so pretty URLs work locally like on Vercel.
 const vercel = JSON.parse(await readFile(join(root, "vercel.json"), "utf8").catch(() => "{}"));
@@ -40,6 +40,7 @@ http.createServer(async (req, res) => {
     let file = normalize(join(root, path));
     if (!file.startsWith(root)) { res.statusCode = 403; return res.end(); }
     if ((await stat(file).catch(() => null))?.isDirectory()) file = join(file, "index.html");
+    else if (!extname(file) && (await stat(file + ".html").catch(() => null))) file += ".html"; // cleanUrls: /pdf-editor -> pdf-editor.html
     const body = await readFile(file);
     res.setHeader("Content-Type", types[extname(file)] || "application/octet-stream");
     res.end(body);

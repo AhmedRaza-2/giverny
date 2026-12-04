@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Video and Audio Downloader for Direct Links and HLS Streams | Giverny</title>
+  <meta name="description" content="Download videos and audio from direct links (MP4, WebM, MP3) and HLS (.m3u8) streams, right in your browser. Pick the quality, grab audio only, and batch many links at once. No sign-up, no server.">
+  <meta name="keywords" content="video downloader, download m3u8, HLS downloader, download mp4 from link, audio extractor online, batch video downloader, browser video downloader">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0A0F1F">
+  <link rel="canonical" href="https://giverny-two.vercel.app/video-downloader">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Giverny">
+  <meta property="og:title" content="Free video and audio downloader: direct links and HLS, in your browser">
+  <meta property="og:description" content="Pick the quality, grab audio only, batch many links. No sign-up, no server.">
+  <meta property="og:url" content="https://giverny-two.vercel.app/video-downloader">
+  <meta property="og:image" content="https://giverny-two.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+    {"@type":"WebApplication","name":"Giverny Video Downloader","url":"https://giverny-two.vercel.app/video-downloader","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based downloader for direct video and audio links and HLS (.m3u8) streams, with quality choice, audio-only and batch downloads."},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://giverny-two.vercel.app/"},{"@type":"ListItem","position":2,"name":"Video downloader","item":"https://giverny-two.vercel.app/video-downloader"}]},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Which links can I download?","acceptedAnswer":{"@type":"Answer","text":"Direct links to media files (MP4, WebM, MOV, MP3, M4A, WAV and similar) and HLS streams (.m3u8 links), as long as the host allows downloads from other websites. You can paste many links at once."}},
+      {"@type":"Question","name":"Can I download YouTube, Instagram, TikTok or Facebook videos?","acceptedAnswer":{"@type":"Answer","text":"No. Those pages do not expose a file a browser can fetch, so downloading them needs a server, and the platforms' terms do not allow downloading without permission. Use the platform's own save or download options, or ask the owner for the file."}},
+      {"@type":"Question","name":"Does my link or file go through a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and the file goes straight from the host to your device."}},
+      {"@type":"Question","name":"Why does a link say the host blocks downloads?","acceptedAnswer":{"@type":"Answer","text":"Browsers only let a page read another site's files if that site allows it (CORS). Many video hosts do not, so the file can be played but not saved from a web page."}}]}]}</script>
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="tool-page">
+  <a class="skip" href="#vd-input">Skip to the downloader</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Giverny home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Giverny</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="/claude-skills">Browse skills</a><a class="star-btn" href="https://github.com/AhmedRaza-2/giverny" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg><span>Star</span></a></nav>
+  </header>
+  <nav class="site-tabs" aria-label="Giverny sections"><a href="/">Claude skills</a><a href="/pdf-editor">PDF editor</a><a href="/video-downloader" aria-current="page">Video downloader</a></nav>
+
+  <main>
+    <section class="tool-hero" aria-labelledby="vd-title">
+      <p class="kicker"><span class="pulse" aria-hidden="true"></span>Free. No sign-up. Runs in your browser, no server.</p>
+      <h1 id="vd-title">Download videos and audio, <span class="grad">in any quality.</span></h1>
+      <p class="lede">Paste direct video or audio links, or HLS (.m3u8) streams. Pick the quality, or just the audio, and save to your device. One link or a whole batch.</p>
+    </section>
+
+    <section class="vd" aria-label="Downloader">
+      <div class="vd-box">
+        <label class="sr" for="vd-input">Links to download, one per line</label>
+        <textarea id="vd-input" spellcheck="false" placeholder="Paste links here, one per line&#10;https://example.com/video.mp4&#10;https://example.com/stream/master.m3u8&#10;https://example.com/podcast.mp3"></textarea>
+        <div class="vd-actions">
+          <button type="button" class="btn btn-primary" id="vd-go">Find qualities</button>
+          <button type="button" class="btn" id="vd-all" hidden>Download all</button>
+          <button type="button" class="btn" id="vd-clear" hidden>Clear</button>
+          <span class="grow" id="vd-count"></span>
+        </div>
+        <p class="vd-note">Works with direct media links and HLS streams where the host allows downloads. Only download content you own or have permission to save.</p>
+      </div>
+
+      <details class="vi-help" style="margin-top:14px" id="vd-why">
+        <summary><b>What about YouTube, Instagram, TikTok and Facebook links?</b></summary>
+        <p style="margin:8px 0 0">These can’t be downloaded from a web page. They don’t publish a file a browser can fetch, so downloading needs a server that fetches the video on your behalf, and the platforms’ terms don’t allow downloading without the owner’s permission. This site has no server and doesn’t do that. Official options: the platform’s own <b>save or offline</b> feature (for example YouTube Premium), your own uploads through the platform’s <b>download your data</b> tools, or ask the creator for the file.</p>
+      </details>
+
+      <ul class="vd-list" id="vd-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="how tool-copy" aria-labelledby="vd-how">
+      <h2 id="vd-how">How it works</h2>
+      <ol class="steps">
+        <li><h3>Paste links</h3><p>One or many, one per line. Direct files and HLS (.m3u8) streams are supported.</p></li>
+        <li><h3>Pick quality or audio</h3><p>For streams with several qualities, you see each one and the best is selected for you. Choose audio only if that’s all you need.</p></li>
+        <li><h3>Save</h3><p>The file goes straight from the host to your Downloads folder, on laptop or phone.</p></li>
+      </ol>
+    </section>
+
+    <section class="faq tool-copy" aria-labelledby="vd-faq">
+      <h2 id="vd-faq">Questions about downloading video and audio</h2>
+      <div class="faq-list">
+        <details open><summary>Which links can I download?</summary><p>Direct links to media files (MP4, WebM, MOV, MP3, M4A, WAV and similar) and HLS streams (.m3u8). The host must allow other websites to read the file. You can paste many links at once and download them one after another.</p></details>
+        <details><summary>Can I download YouTube, Instagram, TikTok or Facebook videos?</summary><p>No, and it isn’t something a browser-only tool can do. Those pages don’t expose a file the browser can fetch, so a server would be needed to pull the video, and the platforms’ terms don’t allow downloading without permission. Use the platform’s own save or download options, or ask the owner for the file.</p></details>
+        <details><summary>Does anything go through your servers?</summary><p>No. Links are fetched by your browser and files are saved straight to your device. Nothing is uploaded or stored.</p></details>
+        <details><summary>Why does a link say the host blocks downloads?</summary><p>Browsers only let a page read another site’s files if that site allows it (this is called CORS). Many video hosts don’t, so a file can play but can’t be saved from a web page. You can still open the link in a new tab.</p></details>
+        <details><summary>What quality can I get?</summary><p>For HLS streams, every quality the stream offers is listed (for example 1080p, 720p, 480p) and the highest is chosen by default. A direct file is downloaded exactly as it is.</p></details>
+        <details><summary>How does audio only work?</summary><p>For HLS streams with a separate audio track, that track is saved as it is. For streams with sound inside the video, the audio is pulled out as an AAC file. For a direct video file, the audio is decoded and saved as a WAV file (large, but lossless).</p></details>
+        <details><summary>Will it work on my phone?</summary><p>Yes. Files are saved to your Downloads folder on Android, and offered for saving on iPhone and iPad. Very large files are better downloaded on a laptop.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="foot-grid"><div>
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Giverny</span></a>
+    <p>Free tools that run in your browser, plus the open directory of Claude skills.</p>
+    <p class="fine"><a href="https://github.com/AhmedRaza-2/giverny">Source on GitHub</a> · <a href="/">Claude skills</a> · <a href="/pdf-editor">PDF editor</a></p>
+    <p class="fine">Stream repackaging by mux.js (Apache-2.0).</p>
+  </div></div></footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><circle cx="16" cy="7.5" r="5" fill="#FF5C8A"/><circle cx="24.1" cy="13.4" r="5" fill="#FFB020"/><circle cx="21" cy="23" r="5" fill="#3DD6F5"/><circle cx="11" cy="23" r="5" fill="#34D399"/><circle cx="7.9" cy="13.4" r="5" fill="#9B87FF"/><circle cx="16" cy="16" r="3.2" fill="#fff"/></symbol></svg>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/config.js"></script>
+  <script src="/assets/analytics.js"></script>
+  <script src="/assets/vendor/mux.min.js"></script>
+  <script type="module" src="/assets/video-downloader.js"></script>
+</body>
+</html>

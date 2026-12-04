@@ -40,6 +40,28 @@ Add a source: put `{ "repo": "owner/name", "section": "coding" }` in `data/sourc
 node scripts/index-skills.mjs && node scripts/build-public.mjs
 ```
 
+## Free tools: PDF editor and video downloader
+
+Two tools that run entirely in the browser, with no sign-in and no server. They sit next to the skills directory in the site's tab bar.
+
+**PDF editor** (`/pdf-editor`, `pdf-editor.html` + `assets/pdf-editor.js`)
+- Click any text to change the words, font, size and color. Click a picture to replace or remove it.
+- Add text, images, boxes, ellipses, lines, freehand drawing (signatures), highlights and whiteout.
+- Page panel: rotate, delete, duplicate, reorder, add blank pages, merge another PDF.
+- Handles rotated pages and crop boxes. Undo and redo. Upload your own TTF/OTF fonts for any language.
+- Fallbacks: PDFs pdf-lib can't edit (or password-protected ones you unlock) are converted to page images so they still open.
+- Optional **Flatten pages to images** on download permanently removes text that was replaced or covered.
+- Limits: no OCR for scanned pages, form fields are shown but not editable yet, and each line of text is edited separately (PDFs store lines, not paragraphs).
+
+**Video downloader** (`/video-downloader`, `video-downloader.html` + `assets/video-downloader.js`)
+- Paste many links at once. Direct media files (MP4, WebM, MP3...) and HLS `.m3u8` streams.
+- HLS: lists every quality (best first), decrypts AES-128, repackages to MP4 with mux.js, extracts audio-only AAC, and saves a separate audio track as its own file.
+- Direct video: original file, or audio-only WAV.
+- Works only where the host allows cross-site reads (CORS); otherwise it says so and offers to open the link.
+- **YouTube, Instagram, TikTok, Facebook and similar links are intentionally not supported**: a browser can't fetch them, extracting them would need a server, and the platforms don't allow it. The page explains the official alternatives.
+
+Third-party code is vendored in `assets/vendor/` (see `NOTICE.md`).
+
 ## Search engines and AI answers (SEO, AEO, GEO)
 
 Every skill and category has its own server-rendered page, so Google, Bing and AI answer engines (ChatGPT, Claude, Perplexity, Google AI Overviews) can read and cite them without running JavaScript.

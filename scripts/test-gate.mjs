@@ -239,6 +239,25 @@ await step("SEO: sitemap, robots and llms.txt are published", async () => {
 await step("deep link /?skill=id opens that skill", async () => {
   await page.goto(SITE + "/?skill=impeccable"); await page.waitForSelector('.row[data-id="impeccable"] .row-detail', { timeout: 8000 });
 });
+await step("tool pages: PDF editor and video downloader are served, crawlable and linked from every tab bar", async () => {
+  for (const [path, h1] of [["/pdf-editor", "Edit any PDF"], ["/video-downloader", "Download videos and audio"]]) {
+    const r = await fetch(SITE + path); const html = await r.text(); assert.equal(r.status, 200, path);
+    assert.match(html, new RegExp(h1)); assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+">/); assert.match(html, /class="site-tabs"/);
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+  }
+  for (const path of ["/", "/claude-skills", "/skills/frontend-design"]) assert.match(await (await fetch(SITE + path)).text(), /href="\/pdf-editor"[^>]*>PDF editor/, path + " lacks the PDF editor tab");
+  for (const f of ["/assets/vendor/pdf-lib.min.js", "/assets/vendor/fontkit.umd.min.js", "/assets/vendor/mux.min.js", "/assets/vendor/pdfjs/pdf.min.mjs", "/assets/vendor/pdfjs/pdf.worker.min.mjs", "/assets/pdf-editor.js", "/assets/video-downloader.js"]) assert.equal((await fetch(SITE + f)).status, 200, f);
+  const sm = await (await fetch(SITE + "/sitemap.xml")).text(); assert.match(sm, /\/pdf-editor</); assert.match(sm, /\/video-downloader</);
+});
+await step("PDF editor opens a document in the browser and edits export", async () => {
+  await page.goto(SITE + "/pdf-editor"); await page.click("#pe-sample"); await page.waitForSelector(".orig", { timeout: 15000 });
+  await page.locator(".orig").nth(2).click(); await page.waitForSelector(".it.txt.editing"); await page.keyboard.type("Edited in test"); await page.keyboard.press("Escape");
+  const n = await page.evaluate(async () => (await window.__pe.buildPdf()).length); assert(n > 1000, "exported PDF too small");
+});
+await step("video downloader explains that YouTube links can't be downloaded and offers nothing for them", async () => {
+  await page.goto(SITE + "/video-downloader"); await page.fill("#vd-input", "https://www.youtube.com/watch?v=abc"); await page.click("#vd-go"); await page.waitForSelector("#vd-list .vi-help");
+  assert.equal(await page.locator("#vd-list .opt").count(), 0); assert.match(await page.textContent("#vd-list .vi-help"), /can’t be downloaded here/);
+});
 await step("no page errors", async () => { assert.deepEqual(errors, []); });
 
 await browser.close(); site.kill(); fake.close();

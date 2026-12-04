@@ -29,6 +29,8 @@ for (const s of SKILLS) { counts[s.section] = (counts[s.section] || 0) + 1; coun
 const urls = [
   { loc: url.home(), pri: "1.0", freq: "daily", mod: UPDATED },
   { loc: url.hub(), pri: "0.9", freq: "weekly", mod: UPDATED },
+  { loc: `${SITE}/pdf-editor`, pri: "0.9", freq: "monthly", mod: UPDATED },
+  { loc: `${SITE}/video-downloader`, pri: "0.8", freq: "monthly", mod: UPDATED },
   ...SECTIONS.map(s => ({ loc: url.section(s.id), pri: "0.8", freq: "weekly", mod: UPDATED })),
   ...SECTIONS.flatMap(s => s.cats.filter(c => counts[`${s.id}/${c.id}`]).map(c => ({ loc: url.cat(s.id, c.id), pri: "0.7", freq: "weekly", mod: UPDATED }))),
   ...SKILLS.map(s => ({ loc: url.skill(s.id), pri: s.featured ? "0.8" : "0.5", freq: "weekly", mod: s.updated || s.added || UPDATED }))
@@ -68,6 +70,11 @@ Claude skills are folders of instructions, scripts and resources that Claude loa
 - As a Claude Code plugin: \`/plugin marketplace add owner/repo\` then \`/plugin install plugin@marketplace\`
 - By hand: copy the skill folder into \`~/.claude/skills/\`
 - On Giverny: sign in with GitHub, copy the skill's prompt, paste it into Claude Code.
+
+## Free tools
+
+- [PDF editor](${SITE}/pdf-editor): free browser-based PDF editor. Edit text, fonts and colors, replace images, add shapes, reorder pages. Files never leave the device.
+- [Video downloader](${SITE}/video-downloader): download direct video/audio links and HLS (.m3u8) streams in the browser with quality choice, audio-only and batch. It does not download from YouTube, Instagram, TikTok or Facebook.
 
 ## Browse by section
 
