@@ -1,1111 +1,1167 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-07",
  "minStars": 500,
  "candidates": [
   {
    "repo": "morluto/rea",
-   "stars": 484458,
-   "pushed": "2026-11-30",
-   "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+   "stars": 492270,
+   "pushed": "2026-12-07",
+   "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
    "query": "topic:agent-skills"
   },
   {
    "repo": "firecrawl/firecrawl",
-   "stars": 213533,
-   "pushed": "2026-11-30",
-   "description": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+   "stars": 217894,
+   "pushed": "2026-12-07",
+   "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "msitarzewski/agency-agents",
-   "stars": 172208,
-   "pushed": "2026-11-09",
+   "stars": 173496,
+   "pushed": "2026-12-03",
    "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specializ",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "Graphify-Labs/graphify",
-   "stars": 155338,
-   "pushed": "2026-11-28",
+   "stars": 158093,
+   "pushed": "2026-12-06",
    "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "harry0703/MoneyPrinterTurbo",
-   "stars": 146838,
-   "pushed": "2026-11-30",
+   "stars": 148217,
+   "pushed": "2026-12-07",
    "description": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "paperclipai/paperclip",
-   "stars": 118415,
-   "pushed": "2026-11-30",
+   "stars": 120186,
+   "pushed": "2026-12-07",
    "description": "The open-source app everyone uses to manage agents at work",
    "query": "topic:agent-skills"
   },
   {
    "repo": "cheaper-inference/OmniRoute",
-   "stars": 91405,
-   "pushed": "2026-11-30",
-   "description": "Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, MiniMax. Works with Cla",
-   "query": "SKILL.md in:readme claude"
-  },
-  {
-   "repo": "lobehub/lobehub",
-   "stars": 86289,
-   "pushed": "2026-11-30",
-   "description": "🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.",
+   "stars": 92765,
+   "pushed": "2026-12-07",
+   "description": "~11.8B free tokens a month. 423 providers, 66 with free access. 284 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, t",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "career-ops-hq/career-ops",
-   "stars": 85703,
-   "pushed": "2026-11-30",
+   "stars": 87130,
+   "pushed": "2026-12-07",
    "description": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover le",
    "query": "SKILL.md in:readme claude"
   },
   {
+   "repo": "lobehub/lobehub",
+   "stars": 86495,
+   "pushed": "2026-12-07",
+   "description": "🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.",
+   "query": "SKILL.md in:readme claude"
+  },
+  {
    "repo": "rohitg00/ai-engineering-from-scratch",
-   "stars": 81236,
-   "pushed": "2026-11-30",
+   "stars": 82022,
+   "pushed": "2026-12-07",
    "description": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "usestrix/strix",
-   "stars": 78382,
-   "pushed": "2026-11-30",
+   "stars": 79471,
+   "pushed": "2026-12-07",
    "description": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "ZhuLinsen/daily_stock_analysis",
-   "stars": 75489,
-   "pushed": "2026-11-30",
+   "stars": 76606,
+   "pushed": "2026-12-07",
    "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。  LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashbo",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "code-yeongyu/oh-my-openagent",
-   "stars": 71227,
-   "pushed": "2026-11-30",
+   "stars": 71354,
+   "pushed": "2026-12-07",
    "description": "OmO: Just type \"mass ulw\" keyword with your prompt. Now you are the master of graph engineering.",
    "query": "topic:claude-skills"
   },
   {
    "repo": "CherryHQ/cherry-studio",
-   "stars": 53996,
-   "pushed": "2026-11-30",
+   "stars": 54213,
+   "pushed": "2026-12-07",
    "description": "Your AI workspace for models, agents, and productivity.",
    "query": "topic:agent-skills"
   },
   {
    "repo": "DeusData/codebase-memory-mcp",
-   "stars": 49374,
-   "pushed": "2026-11-29",
+   "stars": 49750,
+   "pushed": "2026-12-07",
    "description": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations ",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "prisma/orm",
-   "stars": 47813,
-   "pushed": "2026-11-30",
+   "stars": 47847,
+   "pushed": "2026-12-07",
    "description": "The Prisma ORM: write your application in TypeScript with human-readable queries instead of SQL. Host your database on Prisma Postgres and your app on Prisma Co",
    "query": "SKILL.md in:readme claude"
   },
   {
+   "repo": "THU-MAIC/OpenMAIC",
+   "stars": 45957,
+   "pushed": "2026-12-07",
+   "description": "Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click",
+   "query": "SKILL.md in:readme claude"
+  },
+  {
    "repo": "zhaoxuya520/reverse-skill",
-   "stars": 45501,
+   "stars": 45888,
    "pushed": "2026-11-14",
    "description": "Reverse Engineering / Authorized Penetration Testing / Security Research Skill Router Pack AI-powered routing + On-demand toolchain bootstrapping + Self-evolvin",
    "query": "SKILL.md in:readme claude"
   },
   {
-   "repo": "THU-MAIC/OpenMAIC",
-   "stars": 45205,
-   "pushed": "2026-11-30",
-   "description": "Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click",
-   "query": "SKILL.md in:readme claude"
-  },
-  {
    "repo": "volcengine/OpenViking",
-   "stars": 43062,
-   "pushed": "2026-11-30",
+   "stars": 43315,
+   "pushed": "2026-12-07",
    "description": "Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "HKUDS/Vibe-Trading",
-   "stars": 39363,
-   "pushed": "2026-11-30",
+   "stars": 39783,
+   "pushed": "2026-12-07",
    "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "langfuse/langfuse",
-   "stars": 38015,
-   "pushed": "2026-11-30",
+   "stars": 38320,
+   "pushed": "2026-12-07",
    "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every",
    "query": "SKILL.md in:readme claude"
   },
   {
+   "repo": "elementalsouls/Claude-BugHunter",
+   "stars": 36208,
+   "pushed": "2026-12-07",
+   "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulne",
+   "query": "SKILL.md in:readme claude"
+  },
+  {
    "repo": "topoteretes/cognee",
-   "stars": 33743,
-   "pushed": "2026-11-30",
+   "stars": 33881,
+   "pushed": "2026-12-07",
    "description": "Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free",
    "query": "topic:agent-skills"
   },
   {
    "repo": "nanocoai/nanoclaw",
-   "stars": 31186,
-   "pushed": "2026-11-30",
+   "stars": 31228,
+   "pushed": "2026-12-07",
    "description": "Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude ",
    "query": "topic:claude-skills"
   },
   {
    "repo": "QwenLM/qwen-code",
-   "stars": 31051,
-   "pushed": "2026-11-30",
+   "stars": 31187,
+   "pushed": "2026-12-07",
    "description": "An open-source AI coding agent that lives in your terminal.",
    "query": "SKILL.md in:readme claude"
   },
   {
-   "repo": "elementalsouls/Claude-BugHunter",
-   "stars": 29737,
-   "pushed": "2026-11-30",
-   "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulne",
-   "query": "SKILL.md in:readme claude"
-  },
-  {
    "repo": "yikart/AiToEarn",
-   "stars": 28906,
-   "pushed": "2026-11-27",
+   "stars": 29129,
+   "pushed": "2026-12-04",
    "description": "Let's use AI to Earn!",
    "query": "topic:agent-skills"
   },
   {
    "repo": "agentskills/agentskills",
-   "stars": 27772,
+   "stars": 27966,
    "pushed": "2026-11-04",
    "description": "Specification and documentation for Agent Skills",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "NirDiamant/GenAI_Agents",
-   "stars": 25164,
+   "stars": 25232,
    "pushed": "2026-11-24",
    "description": "50+ tutorials and implementations for Generative AI Agent techniques, from basic conversational bots to complex multi-agent systems.",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "liyupi/ai-guide",
-   "stars": 22535,
+   "stars": 22715,
    "pushed": "2026-11-25",
    "description": "程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，分享 OpenClaw 保姆级教程、大模型玩法（DeepSeek / GPT / Gemini / Claude / GLM）、最新 AI 资讯、Prompt 提示词大全、AI 知识百科（Agent Skills / RAG / MCP / A2A）",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "jnMetaCode/agency-agents-zh",
-   "stars": 22437,
-   "pushed": "2026-11-29",
+   "stars": 22577,
+   "pushed": "2026-12-02",
    "description": "🎭 277 个即插即用的 AI 专家角色 — 支持 Claude Code/Cursor/Copilot 等 20 种工具，覆盖工程/设计/营销/金融等 20 个部门。含 64 个中国市场原创智能体（小红书/抖音/微信/飞书/钉钉/Qt 上位机/机械设计）。搭配编排器 agency-orchestrator，一句话即",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "nashsu/llm_wiki",
-   "stars": 22007,
+   "stars": 22150,
    "pushed": "2026-10-21",
    "description": "LLM Wiki is a cross-platform desktop application that turns your documents into an organized, interlinked knowledge base — automatically. Instead of traditional",
    "query": "SKILL.md in:readme claude"
   },
   {
+   "repo": "jlcodes99/cockpit-tools",
+   "stars": 21104,
+   "pushed": "2026-12-07",
+   "description": " 🚀 通用 AI IDE 账号管理工具：支持 Antigravity / Codex / GitHub Copilot / Windsurf / Kiro / Cursor / Gemini-cli / CodeBuddy，多账号切换、配额监控、自动唤醒与多开实例管理。 🚀 Universal AI IDE acc",
+   "query": "SKILL.md in:readme claude"
+  },
+  {
    "repo": "kortix-ai/CompanyOS",
-   "stars": 20829,
-   "pushed": "2026-11-30",
+   "stars": 20868,
+   "pushed": "2026-12-07",
    "description": "Kortix CompanyOS – the open-source operating system for the AI-native company. Connect every data source, orchestrate agents, and keep their skills, memory and ",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "tanweai/pua",
-   "stars": 19911,
+   "stars": 19954,
    "pushed": "2026-09-09",
    "description": "你是一个曾经被寄予厚望的 P8 级工程师。Anthropic 当初给你定级的时候，对你的期望是很高的。  一个agent使用的高能动性的skill。  Your AI has been placed on a PIP. 30 days to show improvement. | Lead: Minwei Wang (",
    "query": "SKILL.md in:readme claude"
   },
   {
    "repo": "dreammis/social-auto-upload",
-   "stars": 17134,
+   "stars": 17336,
    "pushed": "2026-11-27",
    "description": "自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili",
    "query": "topic:agent-skills"
   },
   {
    "repo": "kubesphere/kubesphere",
-   "stars": 17088,
+   "stars": 17090,
    "pushed": "2026-07-15",
    "description": "The container platform tailored for Kubernetes multi-cloud, datacenter, and edge management ⎈ 🖥 ☁️",
    "query": "topic:agent-skills"
   },
   {
    "repo": "wasp-lang/open-saas",
-   "stars": 16517,
-   "pushed": "2026-11-25",
+   "stars": 16551,
+   "pushed": "2026-12-06",
    "description": "A 100% free modern JS SaaS boilerplate (React, NodeJS, Prisma). Full-featured: Auth (email, google, github, slack, MS), Email sending, Background jobs, Landing ",
    "query": "claude skills in:name,description"
   },
   {
    "repo": "alibaba/zvec",
-   "stars": 16304,
-   "pushed": "2026-11-27",
+   "stars": 16322,
+   "pushed": "2026-12-07",
    "description": "A lightweight, lightning-fast, in-process vector database",
    "query": "topic:agent-skills"
   },
   {
    "repo": "kyegomez/OpenMythos",
-   "stars": 14932,
+   "stars": 14929,
    "pushed": "2026-05-23",
    "description": "A theoretical reconstruction of the Claude Mythos architecture, built from first principles using the available research literature.",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "lsdefine/GenericAgent",
-   "stars": 14472,
-   "pushed": "2026-11-30",
+   "stars": 14527,
+   "pushed": "2026-12-03",
    "description": "Self-evolving agent: grows skill tree from 3.3K-line seed, achieving full system control with 6x less token consumption",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "kangarooking/cangjie-skill",
-   "stars": 13459,
+   "stars": 13615,
    "pushed": "2026-10-02",
    "description": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "genspark-ai/genoffice",
-   "stars": 13181,
-   "pushed": "2026-11-30",
+   "stars": 13438,
+   "pushed": "2026-12-07",
    "description": "Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice` CLI and agent skill so Clau",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "SnailSploit/Claude-Red",
-   "stars": 11739,
+   "stars": 11972,
    "pushed": "2026-11-17",
    "description": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude ",
    "query": "claude skills in:name,description"
   },
   {
+   "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+   "stars": 11762,
+   "pushed": "2026-12-03",
+   "description": "Claude skills for SEO audits, keyword research, rank tracking, and AI referral analysis using the Ryze AI MCP connector.",
+   "query": "claude skills in:name,description"
+  },
+  {
    "repo": "aden-hive/hive",
-   "stars": 11193,
-   "pushed": "2026-11-29",
+   "stars": 11207,
+   "pushed": "2026-12-04",
    "description": "Multi-Agent Harness for Production AI",
    "query": "topic:agent-skills"
   },
   {
    "repo": "numman-ali/openskills",
-   "stars": 10836,
+   "stars": 10838,
    "pushed": "2026-01-18",
    "description": "Universal skills loader for AI coding agents - npm i -g openskills",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "anbeime/skill",
-   "stars": 10048,
-   "pushed": "2026-11-30",
+   "stars": 10269,
+   "pushed": "2026-12-07",
    "description": "收录最全、更新最快的技能Skills商店：精选原创技能包（涵盖文档处理、内容创作、编程开发、机器学习、自动化工作流），全部打包好可直接安装使用！同时自动抓取GitHub上万个Skills项目，按分类、更新时间、Star数量整理。The most comprehensive and frequently updated ",
    "query": "agent skills in:name,description"
   },
   {
+   "repo": "Ryze-AI-Adgent/marketing-engineering-skills",
+   "stars": 9264,
+   "pushed": "2026-12-03",
+   "description": "Claude skills for marketing: 49 free marketing skills for Claude Code and claude.ai (Google Ads, Meta Ads, SEO, AI visibility) + the Ryze Google Ads MCP / Meta ",
+   "query": "claude skills in:name,description"
+  },
+  {
    "repo": "mvschwarz/openrig",
-   "stars": 9015,
-   "pushed": "2026-11-30",
+   "stars": 9052,
+   "pushed": "2026-12-07",
    "description": "Build your own network of agents from Claude Code, Codex and Pi: persistent teams with roles, shared context and owned work.",
    "query": "topic:agent-skills"
   },
   {
    "repo": "jnMetaCode/superpowers-zh",
-   "stars": 8638,
-   "pushed": "2026-11-16",
+   "stars": 8681,
+   "pushed": "2026-12-01",
    "description": "🦸 AI 编程超能力 · 中文增强版 — superpowers（250k+ ⭐）完整汉化 + 4 个中国原创 skills，让 Claude Code / Copilot CLI / Hermes Agent / Cursor / Windsurf / Kiro / Gemini CLI / Qoder 等 26 ",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "YaoApp/yao",
-   "stars": 8363,
-   "pushed": "2026-11-30",
+   "stars": 8380,
+   "pushed": "2026-12-06",
    "description": "✨ All your agents and workspaces in one place, on every device you own. Track tasks on a board, accessible from desktop, mobile, browser, or API. Self-hosted.",
    "query": "topic:agent-skills"
   },
   {
+   "repo": "RinDig/icm-architect",
+   "stars": 8303,
+   "pushed": "2026-10-24",
+   "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+   "query": "agent skills in:name,description"
+  },
+  {
    "repo": "osaurus-ai/osaurus",
-   "stars": 8229,
-   "pushed": "2026-11-30",
+   "stars": 8277,
+   "pushed": "2026-12-07",
    "description": "Own your AI. The open-source agent harness for macOS. Run local or cloud models with persistent memory, skills, tools, and autonomous execution. Built in Swift.",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "GetStream/Agents",
-   "stars": 8225,
-   "pushed": "2026-11-30",
+   "stars": 8228,
+   "pushed": "2026-12-07",
    "description": "Quickly build text, voice and video agents. Fast, Go based Agent backend with SDKs for every language. Sensible defaults for search, knowledge, skills, telephon",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "xixu-me/xget",
-   "stars": 8220,
-   "pushed": "2026-11-05",
+   "stars": 8217,
+   "pushed": "2026-12-01",
    "description": "Ultra-high-performance, secure, all-in-one acceleration engine for developer resources",
    "query": "topic:agent-skills"
   },
   {
    "repo": "Tencent/AI-Infra-Guard",
-   "stars": 7811,
-   "pushed": "2026-11-30",
+   "stars": 7901,
+   "pushed": "2026-12-03",
    "description": "A full-stack AI Red Teaming platform securing AI ecosystems via Agent Scan, Skills Scan, MCP scan, AI Infra scan and LLM jailbreak evaluation.",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "Devin-AXIS/iPolloWork",
-   "stars": 7551,
-   "pushed": "2026-11-30",
+   "stars": 7585,
+   "pushed": "2026-12-04",
    "description": "An enterprise collaboration platform for people and multi-agent teams, built on the open-source DeepSeek Harness. Shared projects, plugins and Skills, integrate",
    "query": "agent skills in:name,description"
   },
   {
    "repo": "internet-court/internet-court-skill",
-   "stars": 7227,
-   "pushed": "2026-11-24",
+   "stars": 7255,
+   "pushed": "2026-12-07",
    "description": "The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated permissions, x402 payments, escrow, and dispute resolution as one op",
-   "query": "agent skills in:name,description"
+   "query": "claude skills in:name,description"
   },
   {
-   "repo": "melonjs/melonJS",
-   "stars": 6537,
-   "pushed": "2026-11-30",
-   "description": "A modern & fully featured HTML5 game engine (2D & 3D) for JavaScript/TypeScript, with WebGL/WebGPU rendering, built-in physics, Tiled map & glTF support and Web",
+   "repo": "0x0funky/agent-sprite-forge",
+   "stars": 6604,
+   "pushed": "2026-12-05",
+   "description": "Agent Skill for generating 2D sprite sheets and map, transparent PNG frames, and animated GIFs from prompts.",
    "query": "topic:agent-skills"
   },
   {
    "repo": "vinvcn/mattpocock-skills-zh-CN",
-   "stars": 6230,
-   "pushed": "2026-11-30",
+   "stars": 6387,
+   "pushed": "2026-12-02",
    "description": "Matt Pocock skills 的简体中文本地化：人工审核每一次更新，定期同步上游，支持 Claude、Codex 和 DSH 插件。",
    "query": "claude skills in:name,description"
   },
   {
    "repo": "zebbern/claude-code-guide",
-   "stars": 4722,
-   "pushed": "2026-11-26",
+   "stars": 4738,
+   "pushed": "2026-12-05",
    "description": "Claude Code Guide - Setup, Commands, workflows, agents, skills & tips-n-tricks from beginner to power user!",
    "query": "topic:claude-code-skills"
   },
   {
    "repo": "nowork-studio/notfair-plugin",
-   "stars": 4347,
-   "pushed": "2026-11-17",
+   "stars": 4379,
+   "pushed": "2026-12-01",
    "description": "Open-source SEO, GEO, and marketing skills for AI agents.",
    "query": "topic:claude-code-plugin"
   },
   {
+   "repo": "NiazMorshed2007/reanimate",
+   "stars": 3524,
+   "pushed": "2026-10-31",
+   "description": "A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same.",
+   "query": "topic:claude-skills"
+  },
+  {
    "repo": "codeaashu/claude-code",
-   "stars": 3462,
+   "stars": 3474,
    "pushed": "2026-10-14",
    "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining c",
    "query": "topic:claude-skills"
   },
   {
    "repo": "Natively-AI-assistant/natively-cluely-ai-assistant",
-   "stars": 3416,
-   "pushed": "2026-11-30",
+   "stars": 3469,
+   "pushed": "2026-12-07",
    "description": "Natively — Free open-source AI meeting assistant, interview copilot, and note taker. The best alternative to Cluely, Otter, Granola, Final Round AI, Fireflies, ",
    "query": "topic:claude-skills"
   },
   {
+   "repo": "erkamyaman/unslop-anything",
+   "stars": 3293,
+   "pushed": "2026-12-06",
+   "description": "Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.",
+   "query": "topic:claude-skills"
+  },
+  {
    "repo": "caru-ini/stack-diagram",
-   "stars": 3006,
+   "stars": 3154,
    "pushed": "2026-11-24",
    "description": "Agent skill: describe your stack in a sentence, get an architecture diagram with official logos",
    "query": "topic:claude-skills"
   },
   {
+   "repo": "AgriciDaniel/claude-blog",
+   "stars": 3021,
+   "pushed": "2026-12-03",
+   "description": "Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer scor",
+   "query": "topic:claude-skill"
+  },
+  {
    "repo": "rohitg00/pro-workflow",
-   "stars": 2971,
+   "stars": 2978,
    "pushed": "2026-09-29",
    "description": "Claude Code learns from your corrections: self-correcting memory that compounds over 50+ sessions. Context engineering, parallel worktrees, agent teams, and 17 ",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "zilliztech/memsearch",
-   "stars": 2970,
-   "pushed": "2026-11-30",
-   "description": "A persistent, unified memory layer for all your AI agents (e.g. Claude Code, Codex, DSH), backed by Markdown and Milvus.",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "AgriciDaniel/claude-blog",
-   "stars": 2928,
-   "pushed": "2026-11-28",
-   "description": "Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer scor",
-   "query": "topic:claude-skill"
-  },
-  {
-   "repo": "NiazMorshed2007/reanimate",
-   "stars": 2925,
-   "pushed": "2026-10-31",
-   "description": "A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same.",
+   "repo": "alexgreensh/anidoodle",
+   "stars": 2896,
+   "pushed": "2026-11-05",
+   "description": "Art and animation, written as code. Illustrations, loops, interactive web art, launch-videos and scored films in dozens of styles, identical on every render.",
    "query": "topic:claude-skills"
-  },
-  {
-   "repo": "nolangz/pixel2motion",
-   "stars": 2738,
-   "pushed": "2026-08-21",
-   "description": "AI logo animation skill: turn raster logos into smooth SVG animation, animated HTML demos, GIF/video previews, and motion QA evidence.",
-   "query": "topic:claude-skill"
-  },
-  {
-   "repo": "amElnagdy/delegate-skills",
-   "stars": 2680,
-   "pushed": "2026-11-14",
-   "description": "Delegate a coding task to a separate coding agent CLI, review the diff, land the commit yourself — one per implementer.",
-   "query": "topic:claude-code-skills"
-  },
-  {
-   "repo": "Mahanaicoach/google-maps-scraper-kit",
-   "stars": 2676,
-   "pushed": "2026-11-19",
-   "description": "Free, open-source Google Maps scraper for lead generation. Extract business emails, phone numbers, websites, ratings and social links (Instagram, Facebook, Link",
-   "query": "topic:claude-skills"
-  },
-  {
-   "repo": "romainsimon/paperasse",
-   "stars": 2643,
-   "pushed": "2026-11-12",
-   "description": "🇫🇷  Skills pour agents IA spécialisés dans la bureaucratie française : Comptable, Notaire, ...",
-   "query": "topic:claude-skills"
-  },
-  {
-   "repo": "Weizhena/Deep-Research-skills",
-   "stars": 2632,
-   "pushed": "2026-08-23",
-   "description": "Structured deep research skill for Claude Code/Open Code/Codex with human-in-the-loop control",
-   "query": "topic:claude-code-skills"
-  },
-  {
-   "repo": "cbrock84/headcount",
-   "stars": 2582,
-   "pushed": "2026-11-30",
-   "description": "An agent organization structured as a company — 15+ departments, 125+ skills, each independently installable, citing the standards and regulators that settle th",
-   "query": "topic:claude-code-plugin"
   },
   {
    "repo": "cth9191/animate",
-   "stars": 2541,
+   "stars": 2841,
    "pushed": "2026-10-05",
    "description": "Procedural animation in any style for Claude Code: short single-file canvas videos with story, look and storyboard check-ins. 7 built-in styles or one matched f",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "DozenTwelve/Papermorph",
-   "stars": 2468,
-   "pushed": "2026-11-30",
+   "stars": 2823,
+   "pushed": "2026-12-01",
    "description": "An AI skill that turns books into animated, narrated, interactive web experiences",
    "query": "topic:claude-skills"
   },
   {
-   "repo": "coldteadotai/pr-lens",
-   "stars": 2458,
-   "pushed": "2026-11-24",
-   "description": "The fastest way to understand code",
+   "repo": "nolangz/pixel2motion",
+   "stars": 2769,
+   "pushed": "2026-08-21",
+   "description": "AI logo animation skill: turn raster logos into smooth SVG animation, animated HTML demos, GIF/video previews, and motion QA evidence.",
+   "query": "topic:claude-skill"
+  },
+  {
+   "repo": "Mahanaicoach/google-maps-scraper-kit",
+   "stars": 2756,
+   "pushed": "2026-12-04",
+   "description": "Free, open-source Google Maps scraper for lead generation. Extract business emails, phone numbers, websites, ratings and social links (Instagram, Facebook, Link",
    "query": "topic:claude-skills"
   },
   {
    "repo": "iart-ai/motion-skills",
-   "stars": 2440,
+   "stars": 2750,
    "pushed": "2026-11-18",
    "description": "56 open-source skills that teach your AI coding agent to make motion graphics, animation & video — kinetic typography, data-viz, explainers, TikTok/Reels, WebGL",
    "query": "topic:claude-skills"
   },
   {
-   "repo": "alexgreensh/anidoodle",
-   "stars": 2434,
-   "pushed": "2026-11-05",
-   "description": "Art and animation, written as code. Illustrations, loops, interactive web art, launch-videos and scored films in dozens of styles, identical on every render.",
+   "repo": "amElnagdy/delegate-skills",
+   "stars": 2715,
+   "pushed": "2026-12-07",
+   "description": "Delegate a coding task to a separate coding agent CLI, review the diff, land the commit yourself — one per implementer.",
+   "query": "topic:claude-code-skills"
+  },
+  {
+   "repo": "Weizhena/Deep-Research-skills",
+   "stars": 2671,
+   "pushed": "2026-08-23",
+   "description": "Structured deep research skill for Claude Code/Open Code/Codex with human-in-the-loop control",
+   "query": "topic:claude-code-skills"
+  },
+  {
+   "repo": "romainsimon/paperasse",
+   "stars": 2657,
+   "pushed": "2026-11-12",
+   "description": "🇫🇷  Skills pour agents IA spécialisés dans la bureaucratie française : Comptable, Notaire, ...",
    "query": "topic:claude-skills"
   },
   {
-   "repo": "alchaincyf/huashu-skills",
-   "stars": 2363,
-   "pushed": "2026-11-29",
-   "description": "花叔全部开源 Agent Skills 总目录：16 旗舰 + 14 人物视角 + 22 内置共 52 个 skill，分层分类 + AI Agent 安装协议 + 机器可读 skills.json + 更新检查机制",
-   "query": "topic:claude-code-skills"
-  },
-  {
-   "repo": "JuneYaooo/nihaisha-nishi-tcm",
-   "stars": 2311,
-   "pushed": "2026-11-30",
-   "description": "倪海厦中医课程资料的 Agent Skill：支持课程检索、方证穴位辨析、学习笔记整理与板书截图证据索引。 |  An Agent Skill for Ni Haisha TCM course study, formula-pattern lookup, acupoint reference, and screensh",
-   "query": "topic:claude-code-skills"
+   "repo": "cbrock84/headcount",
+   "stars": 2595,
+   "pushed": "2026-12-01",
+   "description": "An agent organization structured as a company — 15+ departments, 125+ skills, each independently installable, citing the standards and regulators that settle th",
+   "query": "topic:claude-code-plugin"
   },
   {
    "repo": "Claude-Guardian/Claude-Guardian",
-   "stars": 2310,
-   "pushed": "2026-11-30",
+   "stars": 2480,
+   "pushed": "2026-12-07",
    "description": "Claude Guardian is an all-in-one Claude account safety and risk prevention skill.Claude防封实战 It intelligently assesses your device, account history, network envi",
    "query": "topic:claude-skills"
   },
   {
-   "repo": "tractorjuice/arc-kit",
-   "stars": 2292,
-   "pushed": "2026-11-30",
-   "description": "Enterprise architecture governance for Claude Code and other AI coding assistants. 76 commands draft requirements, business cases and design reviews.",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "Illyism/seo-skills",
-   "stars": 2254,
-   "pushed": "2026-11-29",
-   "description": "30 open-source SEO skills (SKILL.md) for Claude Code, Cursor, Codex & AI agents: technical SEO roasts, Ahrefs & DataForSEO SERP workflows, first-hand proof KBs,",
-   "query": "topic:skill-md"
-  },
-  {
-   "repo": "zhuyansen/new-term-radar",
-   "stars": 2250,
-   "pushed": "2026-11-26",
-   "description": "Daily radar for new AI terms: names of new models, products and repos, caught on X, Hugging Face, GitHub and sitemaps before keyword tools list them.",
+   "repo": "coldteadotai/pr-lens",
+   "stars": 2477,
+   "pushed": "2026-12-03",
+   "description": "The fastest way to understand code",
    "query": "topic:claude-skills"
   },
   {
+   "repo": "alchaincyf/huashu-skills",
+   "stars": 2403,
+   "pushed": "2026-12-07",
+   "description": "花叔全部开源 Agent Skills 总目录：16 旗舰 + 14 人物视角 + 22 内置共 52 个 skill，分层分类 + AI Agent 安装协议 + 机器可读 skills.json + 更新检查机制",
+   "query": "topic:claude-code-skills"
+  },
+  {
    "repo": "Jakeschincariol/trader-skill",
-   "stars": 2224,
+   "stars": 2382,
    "pushed": "2026-10-14",
    "description": "11 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, and never place an order without your yes.",
    "query": "topic:claude-skills"
   },
   {
+   "repo": "Illyism/seo-skills",
+   "stars": 2338,
+   "pushed": "2026-12-03",
+   "description": "30 open-source SEO skills (SKILL.md) for Claude Code, Cursor, Codex & AI agents: technical SEO roasts, Ahrefs & DataForSEO SERP workflows, first-hand proof KBs,",
+   "query": "topic:skill-md"
+  },
+  {
+   "repo": "JuneYaooo/nihaisha-nishi-tcm",
+   "stars": 2321,
+   "pushed": "2026-11-30",
+   "description": "倪海厦中医课程资料的 Agent Skill：支持课程检索、方证穴位辨析、学习笔记整理与板书截图证据索引。 |  An Agent Skill for Ni Haisha TCM course study, formula-pattern lookup, acupoint reference, and screensh",
+   "query": "topic:claude-code-skills"
+  },
+  {
+   "repo": "EricJujianZou/rederive",
+   "stars": 2320,
+   "pushed": "2026-11-19",
+   "description": "Explain code that AI wrote for you, in an interview or at work. An open source Claude Code skill that asks how you would build each part of your repo, so you re",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "tractorjuice/arc-kit",
+   "stars": 2295,
+   "pushed": "2026-12-07",
+   "description": "Enterprise architecture governance for Claude Code and other AI coding assistants. 76 commands draft requirements, business cases and design reviews.",
+   "query": "topic:claude-code-plugin"
+  },
+  {
    "repo": "DreambigOu/ELI5",
-   "stars": 2222,
+   "stars": 2277,
    "pushed": "2026-03-18",
    "description": "ELI5 — A Claude Code skill that explains anything to anyone: kids, managers, engineers, parents. Adapts tone, vocabulary, and analogies to match the audience.",
    "query": "topic:claude-skill"
   },
   {
+   "repo": "zhuyansen/new-term-radar",
+   "stars": 2268,
+   "pushed": "2026-11-26",
+   "description": "Daily radar for new AI terms: names of new models, products and repos, caught on X, Hugging Face, GitHub and sitemaps before keyword tools list them.",
+   "query": "topic:claude-skills"
+  },
+  {
    "repo": "morganlinton/BeautifulRust",
-   "stars": 2185,
+   "stars": 2234,
    "pushed": "2026-11-08",
    "description": "Agent Skills that teach coding agents to write, review, and port idiomatic Rust, plus a tested clippy config. Works with Claude Code, Codex, Copilot, Cursor, an",
    "query": "topic:claude-skills"
   },
   {
    "repo": "zanwei/design-dna",
-   "stars": 2179,
+   "stars": 2207,
    "pushed": "2026-08-28",
    "description": "Turn reference UIs (images, screenshots, URLs) into quantified Design DNA JSON—tokens, qualitative style, visual effects—then generate matching UI from your con",
    "query": "topic:claude-skills"
   },
   {
    "repo": "kenryu42/cc-safety-net",
-   "stars": 2130,
-   "pushed": "2026-11-30",
+   "stars": 2194,
+   "pushed": "2026-12-07",
    "description": "A pre-execution guard for AI coding agents. It blocks destructive Git and file system commands, plus common attempts to access sensitive files, before a tool ca",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "oil-oil/beautify-github-readme",
-   "stars": 2029,
-   "pushed": "2026-11-24",
-   "description": "README design skill for Claude Code & Codex. 帮你把 GitHub README 做得好看又好懂。",
-   "query": "topic:claude-skills"
-  },
-  {
-   "repo": "XiaoMaColtAI/math-modeling-skill",
-   "stars": 2014,
-   "pushed": "2026-11-29",
-   "description": "数学建模技能 - 面向 CUMCM、MCM/ICM 等数学建模竞赛的三阶段工作流：建模分析、Python/MATLAB 编程与 DOCX 论文生成。包含丰富的算法资源库(优化/预测/评价/图论/机器学习等)、角色指导文档、论文模板和实用工具脚本",
-   "query": "topic:claude-skills"
-  },
-  {
    "repo": "daveebbelaar/bama",
-   "stars": 2006,
+   "stars": 2189,
    "pushed": "2026-11-05",
    "description": "BAMA: Build Any Mac App. Agent skills to research, clone, design, build, optimize, and test native macOS apps with Swift and SwiftUI.",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "BayramAnnakov/claude-reflect",
-   "stars": 1995,
-   "pushed": "2026-10-03",
-   "description": "A self-learning system for Claude Code that captures corrections, positive feedback, and preferences — then syncs them to CLAUDE.md and AGENTS.md.",
+   "repo": "artemnovitckii/claude-animation-skills",
+   "stars": 2178,
+   "pushed": "2026-12-06",
+   "description": "Eleven Claude Code skills that make animations for reels, no footage needed: low-poly, Minecraft-style voxel, 3D cartoon explainer, Kurzgesagt-style space, Dan ",
+   "query": "topic:claude-skills"
+  },
+  {
+   "repo": "clipy-recorder/clipy",
+   "stars": 2097,
+   "pushed": "2026-12-07",
+   "description": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshot",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "c2g-dev/city2graph",
+   "stars": 2076,
+   "pushed": "2026-12-07",
+   "description": "Transform geospatial relations into graphs for Graph Neural Networks and spatial network analysis",
    "query": "topic:claude-skills"
   },
   {
    "repo": "OpenOSINT/OpenOSINT",
-   "stars": 1980,
-   "pushed": "2026-11-27",
+   "stars": 2069,
+   "pushed": "2026-12-07",
    "description": "Open-source OSINT agent: 21 public-source tools behind natural-language chat, an MCP server and a Claude Code plugin. Passive by default, no keys to start.",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "a5c-ai/babysitter",
-   "stars": 1946,
+   "stars": 1958,
    "pushed": "2026-11-01",
    "description": "Babysitter enforces obedience on agentic workforces and enables them to manage extremely complex tasks and workflows through deterministic, hallucination-free s",
    "query": "topic:claude-code-skills"
   },
   {
-   "repo": "EricJujianZou/rederive",
-   "stars": 1900,
-   "pushed": "2026-11-19",
-   "description": "Explain code that AI wrote for you, in an interview or at work. An open source Claude Code skill that asks how you would build each part of your repo, so you re",
-   "query": "topic:claude-code-plugin"
-  },
-  {
    "repo": "timescale/pg-aiguide",
-   "stars": 1889,
-   "pushed": "2026-11-29",
+   "stars": 1892,
+   "pushed": "2026-12-06",
    "description": "MCP server and Claude plugin for Postgres skills and documentation. Helps AI coding tools generate better PostgreSQL code.",
    "query": "topic:claude-code-plugin"
   },
   {
+   "repo": "kubai087/kubai-icons",
+   "stars": 1886,
+   "pushed": "2026-12-05",
+   "description": "An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 2,600+ open-source icons for React,",
+   "query": "topic:claude-skill"
+  },
+  {
    "repo": "mex-memory/mex",
-   "stars": 1795,
-   "pushed": "2026-11-29",
+   "stars": 1798,
+   "pushed": "2026-12-07",
    "description": "Team memory for engineers and their AI agents. Lives in your repo. Shared through Git.",
    "query": "topic:claude-code-skills"
   },
   {
+   "repo": "devcelio/resume-template",
+   "stars": 1796,
+   "pushed": "2026-12-01",
+   "description": "Agent skills plugin to write, tailor and compile ATS-friendly LaTeX resumes.",
+   "query": "topic:claude-code-plugin"
+  },
+  {
    "repo": "pedrohcgs/claude-code-my-workflow",
-   "stars": 1746,
+   "stars": 1766,
    "pushed": "2026-11-07",
    "description": "A ready-to-fork Claude Code template for academic research — papers, data analysis (R, Stata, Python), slides and teaching — with multi-agent review, enforced q",
    "query": "topic:claude-code-skills"
   },
   {
    "repo": "activeloopai/hivemind",
-   "stars": 1663,
+   "stars": 1668,
    "pushed": "2026-11-11",
    "description": "Hivemind turns your traces into reusable skills across agents",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "hyhmrright/brooks-lint",
-   "stars": 1595,
-   "pushed": "2026-11-30",
-   "description": "Portable AI code quality reviews for Codex, Cursor, Copilot and other coding agents: six Agent Skills for architecture, technical debt, tests and remediation.",
-   "query": "topic:claude-code-plugin"
-  },
-  {
    "repo": "nexscope-ai/eCommerce-Skills",
-   "stars": 1583,
-   "pushed": "2026-11-11",
+   "stars": 1652,
+   "pushed": "2026-12-04",
    "description": "E-commerce skills for AI agents — product research, marketing automation, supply chain optimization, and business analytics for online sellers across Amazon, Sh",
    "query": "topic:claude-code-skills"
   },
   {
-   "repo": "alookai/alook",
-   "stars": 1548,
-   "pushed": "2026-11-30",
-   "description": "Multi-Agent Collaboration for Team and Friends",
-   "query": "topic:claude-code-skills"
+   "repo": "hyhmrright/brooks-lint",
+   "stars": 1605,
+   "pushed": "2026-12-07",
+   "description": "Portable AI code quality reviews for Codex, Cursor, Copilot and other coding agents: Agent Skills for architecture, technical debt, tests, remediation and optio",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "openqodex/openqodex",
+   "stars": 1591,
+   "pushed": "2026-12-07",
+   "description": "Open source AI code review. A separate reviewer checks your change before you push, in Claude Code, Codex, Cursor, Cline and Goose. Reviews pull requests in you",
+   "query": "topic:claude-code-plugin"
   },
   {
    "repo": "jordanrendric/claude-video-vision",
-   "stars": 1547,
+   "stars": 1566,
    "pushed": "2026-10-14",
    "description": "Give Claude the ability to watch and understand videos — Claude Code plugin with frame extraction and multimodal audio analysis",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "snflkd/fluent-korean",
-   "stars": 1546,
+   "stars": 1559,
    "pushed": "2026-08-23",
    "description": "Claude Code가 명확한 한국어를 구사하게 만드는 output-style 플러그인 | Claude Code output-style for clear, fluent Korean",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "kubai087/kubai-icons",
-   "stars": 1538,
-   "pushed": "2026-11-30",
-   "description": "An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 2,600+ open-source icons for React,",
+   "repo": "alookai/alook",
+   "stars": 1557,
+   "pushed": "2026-12-07",
+   "description": "Multi-Agent Collaboration for Team and Friends",
+   "query": "topic:claude-code-skills"
+  },
+  {
+   "repo": "JDhruv14/line-art-animation",
+   "stars": 1556,
+   "pushed": "2026-11-28",
+   "description": "A Claude skill and TypeScript library for animated line-art SVG components: ink figures that walk and react, scenes with a day/night cycle.",
    "query": "topic:claude-skill"
   },
   {
    "repo": "JuneYaooo/gpt-image2-ppt-skills",
-   "stars": 1501,
+   "stars": 1523,
    "pushed": "2026-11-30",
    "description": "Clone any .pptx into your own deck — OpenAI gpt-image-2 mimics the layout, you supply the content. 10 bundled styles. | 把任何 .pptx 模板\"抄\"成你的 PPT：gpt-image-2 仿版式、你",
    "query": "topic:claude-skill"
   },
   {
    "repo": "nagisanzenin/engram",
-   "stars": 1491,
+   "stars": 1497,
    "pushed": "2026-08-27",
    "description": "Evidence-based learning engine — first-principles curricula, free-recall verification with receipts, FSRS-scheduled memory, and explorable artifacts. Learn anyt",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "JDhruv14/line-art-animation",
-   "stars": 1453,
-   "pushed": "2026-11-28",
-   "description": "A Claude skill and TypeScript library for animated line-art SVG components: ink figures that walk and react, scenes with a day/night cycle.",
-   "query": "topic:claude-skill"
-  },
-  {
-   "repo": "specstoryai/getspecstory",
-   "stars": 1382,
-   "pushed": "2026-11-30",
-   "description": "Install our local first extensions for your favorite AI IDE or Terminal Agent. Process your histories into reusable skills with Lore. Sync your conversations to",
-   "query": "topic:claude-code-skills"
-  },
-  {
-   "repo": "alchaincyf/x-mentor-skill",
-   "stars": 1357,
-   "pushed": "2026-10-13",
-   "description": "X导师.skill — 女娲的第一个「非人类」作品。蒸馏6位顶级X创作者方法论 + 开源算法数据，提炼完整的选题-写作-增长操作手册。Made with 女娲.skill",
-   "query": "topic:claude-code-skills"
+   "repo": "LilMGenius/paperthin",
+   "stars": 1493,
+   "pushed": "2026-12-07",
+   "description": "The skillbook for recursive self-improvement (RSI). NVIDIA's latest proof, unpacked with timeless engineering. Distilled from the OpenAI harness engineering hac",
+   "query": "topic:claude-code-plugin"
   },
   {
    "repo": "Paradigm-Study/claude-share",
-   "stars": 1314,
+   "stars": 1399,
    "pushed": "2026-10-30",
    "description": "Multiplayer sessions for Claude Code. Share a link, work together live, and review the same replies, tools and previews.",
    "query": "topic:claude-code-plugin"
   },
   {
+   "repo": "specstoryai/getspecstory",
+   "stars": 1391,
+   "pushed": "2026-12-07",
+   "description": "Install our local first extensions for your favorite AI IDE or Terminal Agent. Process your histories into reusable skills with Lore. Sync your conversations to",
+   "query": "topic:claude-code-skills"
+  },
+  {
+   "repo": "LunarXuan/image-prompt-reverse",
+   "stars": 1386,
+   "pushed": "2026-11-27",
+   "description": "高还原度图片反推提示词 Skill（整图复现 / 画风迁移 / 构图复用 / 成图修词）| High-fidelity AI image-to-prompt reverse-engineering Agent Skill.",
+   "query": "topic:skill-md"
+  },
+  {
+   "repo": "abdiraimov-otabek/dashboard-design-skill",
+   "stars": 1375,
+   "pushed": "2026-12-03",
+   "description": "A Claude Code skill for clean, honest dashboard UI: KPI tiles, charts, date pickers, ranked lists, states, layouts and a screenshot QA pass. Distilled from 127 ",
+   "query": "topic:claude-skill"
+  },
+  {
+   "repo": "alchaincyf/x-mentor-skill",
+   "stars": 1366,
+   "pushed": "2026-12-05",
+   "description": "X导师.skill — 女娲的第一个「非人类」作品。蒸馏6位顶级X创作者方法论 + 开源算法数据，提炼完整的选题-写作-增长操作手册。Made with 女娲.skill",
+   "query": "topic:claude-code-skills"
+  },
+  {
    "repo": "zenstory-ai/novel-to-game",
-   "stars": 1309,
+   "stars": 1355,
    "pushed": "2026-11-27",
    "description": "小说改游戏 Agent 技能包：通读拆书、玩法与美术策划、代码构建与盲玩验收，支持网页、互动影游与微信/抖音/TapTap 小游戏 ｜ Agent skills for adapting novels into playable games",
    "query": "topic:claude-code-skills"
   },
   {
    "repo": "JayPokale/Chisle",
-   "stars": 1298,
+   "stars": 1327,
    "pushed": "2026-11-27",
    "description": "Cut your AI coding agent's token bill on three axes: terse prose, YAGNI-first code, and tool-output compression. Claude Code, Pi, Cursor, Codex, Gemini + 8 more",
    "query": "topic:claude-code-skills"
   },
   {
    "repo": "renezander030/capcut-cli",
-   "stars": 1272,
-   "pushed": "2026-11-29",
+   "stars": 1322,
+   "pushed": "2026-12-07",
    "description": "Independent, unofficial CLI to edit CapCut and JianYing (剪映) projects — subtitles, timing, speed, volume, templates, cut long-form to shorts. No API needed, rea",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "abdiraimov-otabek/dashboard-design-skill",
-   "stars": 1239,
-   "pushed": "2026-11-25",
-   "description": "A Claude Code skill for clean, honest dashboard UI: KPI tiles, charts, date pickers, ranked lists, states, layouts and a screenshot QA pass. Distilled from 127 ",
-   "query": "topic:claude-skill"
-  },
-  {
-   "repo": "openqodex/openqodex",
-   "stars": 1234,
-   "pushed": "2026-11-30",
-   "description": "Open source AI code review for coding agents. A separate reviewer checks every change your agent writes before you push, in Claude Code, Codex, Cursor and Cline",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "fcakyon/claude-codex-settings",
-   "stars": 1223,
-   "pushed": "2026-11-30",
-   "description": "Battle-tested Claude Code, OpenAI Codex, Cursor configs, plugins, hooks and agents with Kimi, MiniMax and GLM API support.",
+   "repo": "mankidev/antialgorithm",
+   "stars": 1295,
+   "pushed": "2026-12-02",
+   "description": "Agent skill that steers the model away from its first, most average pick in creative work: names, ideas, logo, posters, UI.",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "alexeyw/lot-map",
-   "stars": 1220,
-   "pushed": "2026-11-29",
+   "stars": 1272,
+   "pushed": "2026-12-06",
    "description": "Lot Map for Claude Code: a live map beside the chat that shows what the agent is doing. Tool calls, model steps, hooks, skills and subagents light up as they ha",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "LunarXuan/image-prompt-reverse",
-   "stars": 1206,
-   "pushed": "2026-11-27",
-   "description": "高还原度图片反推提示词 Skill（整图复现 / 画风迁移 / 构图复用 / 成图修词）| High-fidelity AI image-to-prompt reverse-engineering Agent Skill.",
-   "query": "topic:skill-md"
+   "repo": "fcakyon/claude-codex-settings",
+   "stars": 1226,
+   "pushed": "2026-12-07",
+   "description": "Battle-tested Claude Code, OpenAI Codex, Cursor configs, plugins, hooks and agents with Kimi, MiniMax and GLM API support.",
+   "query": "topic:claude-code-plugin"
   },
   {
    "repo": "microsoft/power-platform-skills",
-   "stars": 1201,
-   "pushed": "2026-11-30",
+   "stars": 1215,
+   "pushed": "2026-12-07",
    "description": "A plugin marketplace for GitHub Copilot and other AI agents that provides Power Platform development plugins, including reusable skills, agents, and commands fo",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "agentscope-ai/OpenJudge",
-   "stars": 1134,
-   "pushed": "2026-11-30",
-   "description": "OpenJudge: A Unified Framework for Holistic Evaluation and Quality Rewards",
-   "query": "topic:skill-md"
-  },
-  {
    "repo": "Innei/artideck",
-   "stars": 1116,
-   "pushed": "2026-11-30",
+   "stars": 1173,
+   "pushed": "2026-12-07",
    "description": "Artideck — Artifacts for coding agents, made to decide with you. Your agent draws artboards, design docs, whiteboards, decks, and verify reports; you pick, comm",
    "query": "topic:claude-code-plugin"
   },
   {
+   "repo": "everyinfra/seo-skills",
+   "stars": 1160,
+   "pushed": "2026-12-07",
+   "description": "Free global SEO/GEO skill for Claude Code, Codex & 10 agent hosts — 18 market portals, 56 stdlib scripts, 672 golden tests, self-update intel loop, monitoring d",
+   "query": "topic:skill-md"
+  },
+  {
+   "repo": "agentscope-ai/OpenJudge",
+   "stars": 1143,
+   "pushed": "2026-12-07",
+   "description": "OpenJudge: A Unified Framework for Holistic Evaluation and Quality Rewards",
+   "query": "topic:skill-md"
+  },
+  {
    "repo": "Bhanunamikaze/Agentic-SEO-Skill",
-   "stars": 1102,
+   "stars": 1123,
    "pushed": "2026-10-14",
    "description": "An LLM-first SEO analysis skill for Antigravity, Codex, Claude with 16 specialized sub-skills, 10 specialist agents, and 88 optional utility scripts used as evi",
    "query": "topic:claude-skill"
   },
   {
    "repo": "jiweiyeah/Skills-Manager",
-   "stars": 1072,
+   "stars": 1075,
    "pushed": "2026-09-10",
    "description": "Free, open-source desktop manager for AI Agent Skills. Write a skill once, sync it to 32 AI coding tools (Claude Code, Codex, Cursor, Gemini CLI, and more) via ",
    "query": "topic:claude-code-skills"
   },
   {
-   "repo": "mankidev/antialgorithm",
-   "stars": 1042,
-   "pushed": "2026-11-26",
-   "description": "Agent skill that steers the model away from its first, most average pick in creative work: names, ideas, logo, posters, UI.",
+   "repo": "erkamyaman/safe-anything",
+   "stars": 1056,
+   "pushed": "2026-12-07",
+   "description": "Find the holes before someone else does. A security reviewer for your code and your AI agent: 110 rules · 9 languages · 15 lockfile formats · MCP server, Claude",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "0xpili/simplified-technical-english",
-   "stars": 1037,
+   "stars": 1039,
    "pushed": "2026-08-16",
    "description": "An Agent Skill that makes an LLM write in ASD-STE100 Simplified Technical English. Rules, approved word list, and a check tool.",
    "query": "topic:claude-skill"
   },
   {
    "repo": "sno-ai/sno-station",
-   "stars": 1027,
-   "pushed": "2026-11-30",
+   "stars": 1031,
+   "pushed": "2026-12-06",
    "description": "When Claude Code hits its usage limit, Codex picks the task up from the same memory. Sno Station puts Codex, Claude Code, Cursor, Hermes Agent and OpenClaw on o",
    "query": "topic:claude-code-skills"
   },
   {
+   "repo": "mdpsec/bug-bounty-hunting-prompts",
+   "stars": 1012,
+   "pushed": "2026-12-07",
+   "description": "Reusable prompts and installable agent skills (Claude Code, Codex) for a structured, evidence-first bug bounty hunting workflow",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "emotixco/claude-skills-founder",
+   "stars": 997,
+   "pushed": "2026-12-04",
+   "description": "Claude Code skills for startup founders — product briefs, competitor analysis, pricing strategy, pitch decks, and GTM plans from your terminal",
+   "query": "topic:claude-code-plugin"
+  },
+  {
    "repo": "alchaincyf/steve-jobs-skill",
-   "stars": 989,
-   "pushed": "2026-11-15",
+   "stars": 993,
+   "pushed": "2026-12-05",
    "description": "乔布斯.skill — Steve Jobs的认知操作系统。6个心智模型 + 8条决策启发式 + 完整表达DNA。由女娲.skill生成。",
    "query": "topic:claude-code-skills"
   },
   {
    "repo": "dominikmartn/hue",
-   "stars": 970,
+   "stars": 975,
    "pushed": "2026-11-10",
    "description": "open-source skill that learns any brand and turns it into a complete design system. works on claude code and codex. install once, every UI your assistant builds",
    "query": "topic:claude-skill"
   },
   {
    "repo": "hex/claude-council",
-   "stars": 970,
+   "stars": 975,
    "pushed": "2026-11-30",
    "description": "Claude Code plugin that asks several AI coding agents the same question and shows their answers side by side. Gemini, OpenAI, Grok, Perplexity, Kimi and any mod",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "OSideMedia/higgsfield-ai-prompt-skill",
-   "stars": 964,
+   "stars": 969,
    "pushed": "2026-11-18",
    "description": "No longer maintained (final release v3.42.0). Claude AI skill for cinematic Higgsfield AI prompts: 32 sub-skills covering Seedance 2.5 and 2.0, the Hell Grind f",
    "query": "topic:claude-skill"
   },
   {
-   "repo": "emotixco/claude-skills-founder",
-   "stars": 961,
-   "pushed": "2026-11-03",
-   "description": "Claude Code skills for startup founders — product briefs, competitor analysis, pricing strategy, pitch decks, and GTM plans from your terminal",
+   "repo": "unbrowse-ai/unbrowse",
+   "stars": 964,
+   "pushed": "2026-12-05",
+   "description": "Give your AI agent direct access to the entire internet. Search, read, and act on X, Reddit, Amazon, YouTube, LinkedIn, and any site, even logged in. One local ",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "alchaincyf/huashu-md-html",
-   "stars": 954,
-   "pushed": "2026-11-15",
-   "description": "md/html 双向流水线 · 三个能力一站式：万物→md / md→精美html / html→md。封装 markitdown + Pandoc + html-to-markdown + trafilatura。4 套反 AI slop 主题。Claude Code skill.",
-   "query": "topic:claude-code-skills"
-  },
-  {
-   "repo": "unbrowse-ai/unbrowse",
-   "stars": 953,
-   "pushed": "2026-11-30",
-   "description": "Unbrowse - agents use the web faster without a browser",
+   "repo": "keli-wen/agy-staff",
+   "stars": 961,
+   "pushed": "2026-12-03",
+   "description": "Hire Google's Antigravity CLI (agy) as a fast Gemini staffer for Claude Code, OpenAI Codex, and DeepSeek Harness.",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "markfulton/ai-employees",
-   "stars": 950,
+   "stars": 959,
    "pushed": "2026-11-23",
    "description": "Open source AI Employees. 8 scheduled business roles, 60 routines, on Claude Code and 10 other harnesses. They drive your browser the way you do and improve eve",
    "query": "topic:claude-skill"
   },
   {
-   "repo": "keli-wen/agy-staff",
-   "stars": 944,
-   "pushed": "2026-11-28",
-   "description": "Hire Google's Antigravity CLI (agy) as a fast Gemini staffer for Claude Code, OpenAI Codex, and DeepSeek Harness.",
-   "query": "topic:claude-code-plugin"
+   "repo": "alchaincyf/huashu-md-html",
+   "stars": 954,
+   "pushed": "2026-12-05",
+   "description": "md/html 双向流水线 · 三个能力一站式：万物→md / md→精美html / html→md。封装 markitdown + Pandoc + html-to-markdown + trafilatura。4 套反 AI slop 主题。Claude Code skill.",
+   "query": "topic:claude-code-skills"
   },
   {
    "repo": "SethGammon/Citadel",
    "stars": 943,
-   "pushed": "2026-11-26",
+   "pushed": "2026-12-03",
    "description": "The operating layer for Claude Code + OpenAI Codex: persistent project memory, intent routing, safety hooks, cost telemetry, and parallel agent fleets.",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "laolaoshiren/claude-code-skills-zh",
-   "stars": 928,
-   "pushed": "2026-11-30",
+   "stars": 935,
+   "pushed": "2026-12-07",
    "description": "中文开发者首选 Claude Code / Codex / Cursor / Gemini CLI Skills 精选集：452+ 核验资源（含公众号/小红书/飞书/企微）+ 22 个一键安装原创中文技能",
    "query": "topic:claude-code-skills"
   },
   {
-   "repo": "erkamyaman/safe-anything",
-   "stars": 915,
-   "pushed": "2026-11-30",
-   "description": "Find the holes before someone else does. A security reviewer for your code and your AI agent: 110 rules · 9 languages · 15 lockfile formats · MCP server, Claude",
-   "query": "topic:claude-code-plugin"
-  },
-  {
    "repo": "Hao0321/claude-skill-social-post",
-   "stars": 913,
+   "stars": 923,
    "pushed": "2026-11-23",
    "description": "A Claude Code skill by Hao (駱君昊) that learns your Facebook voice and auto-posts to FB / IG / Threads / X with a 14-day content calendar. Mega-viral validated: 8",
    "query": "topic:claude-skill"
   },
   {
    "repo": "danilo-znamerovszkij/draw-your-font",
-   "stars": 893,
+   "stars": 901,
    "pushed": "2026-08-05",
    "description": "Turn a photo of your handwriting into a real font (TTF/WOFF/WOFF2) - free, open source, no uploads. Node CLI + Claude Code skill.",
    "query": "topic:claude-skill"
   },
   {
    "repo": "sno-ai/sno-station-skills",
-   "stars": 875,
-   "pushed": "2026-11-30",
+   "stars": 876,
+   "pushed": "2026-12-07",
    "description": "Sno: Smart agents. Senior habits. Better every day. Open-source skills that make Claude Code, Codex, Cursor and Hermes Agent work like a team that has shipped b",
    "query": "topic:skill-md"
   },
   {
    "repo": "taekchef/claude-code-zh-cn",
-   "stars": 869,
-   "pushed": "2026-11-25",
+   "stars": 873,
+   "pushed": "2026-12-05",
    "description": "Claude Code CLI 简体中文本地化 / 汉化插件；支持 macOS、Linux、WSL、Windows 与新版 native，一行安装，更新后自动修复。",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "keskinonur/claude-code-ios-dev-guide",
-   "stars": 864,
+   "stars": 871,
    "pushed": "2026-01-04",
    "description": "A comprehensive guide for setting up Claude Code CLI with PRD-driven workflows, extended thinking (ultrathink), and planning modes optimized for Swift/SwiftUI i",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "23blocks-OS/ai-maestro",
-   "stars": 861,
-   "pushed": "2026-11-30",
+   "stars": 869,
+   "pushed": "2026-12-07",
    "description": "AI Agent Orchestrator with Skills System - Give AI Agents superpowers: memory search, code graph queries, agent-to-agent messaging. Manage Claude Code, Codex, G",
    "query": "topic:claude-code-skills"
   },
   {
    "repo": "Ark0N/Codeman",
-   "stars": 856,
-   "pushed": "2026-11-27",
+   "stars": 864,
+   "pushed": "2026-12-03",
    "description": "Self-hosted mission control for AI coding agents: run Claude Code, Codex, OpenCode, Gemini, Copilot and 6 more in tmux, 24/7, from any device, with a native Mac",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "chipfighter/context-attachment-manager",
-   "stars": 837,
-   "pushed": "2026-11-30",
-   "description": "Keep long, image-heavy Codex and Claude Code chats fast: earlier images become ID placeholders the model fetches back on demand, even after compaction. Local, c",
+   "stars": 846,
+   "pushed": "2026-12-04",
+   "description": "Keep long, image-heavy AI agent chats fast (Codex, Claude Code, WorkBuddy, Gemini CLI, DeepSeek Harness, Hermes Agent & more): earlier images become ID placehol",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "xiaopu-ai/web-design",
-   "stars": 836,
+   "stars": 839,
    "pushed": "2026-06-24",
    "description": "A Claude Code SKILL for designing beautiful, consistent web pages — spec first, code second. ",
    "query": "topic:claude-skill"
   },
   {
-   "repo": "everyinfra/seo-skills",
-   "stars": 834,
-   "pushed": "2026-11-30",
-   "description": "Free global SEO/GEO skill for Claude Code, Codex & 10 agent hosts — 18 market portals, 56 stdlib scripts, 672 golden tests, self-update intel loop, monitoring d",
-   "query": "topic:skill-md"
+   "repo": "xiaodou-official/xiaodou-open-platform",
+   "stars": 831,
+   "pushed": "2026-12-02",
+   "description": "个人支付接口：小豆支付开放平台——个人支付接口无需营业执照，身份证+银行卡即可接入支付宝、微信支付接口；兼容易支付协议插件零代码迁移，支持聚合收款与分账，已兼容 Sub2API、New API（源码级核对）。RSA2 签名、webhook 验签、持牌机构清算、次日中午前到账。China individual payme",
+   "query": "topic:claude-skill"
   },
   {
    "repo": "Affitor/affiliate-skills",
-   "stars": 823,
+   "stars": 831,
    "pushed": "2026-10-19",
    "description": "50 AI agent skills for affiliate marketing. Research trending content, write data-backed posts, generate infographics, build landing pages, deploy — full flywhe",
    "query": "topic:skill-md"
   },
   {
-   "repo": "ReflexioAI/claude-smart",
-   "stars": 797,
-   "pushed": "2026-11-30",
-   "description": "Turns corrections into Preferences, Project-specific skills, and Shared skills for Claude Code, Codex, and OpenCode.",
-   "query": "topic:claude-code-plugin"
+   "repo": "AirsupHQ/machine-skill",
+   "stars": 808,
+   "pushed": "2026-10-13",
+   "description": "Describe any machine in one line. Claude builds a photoreal, physics based, interactive simulation of it in one HTML file, plus the film to post it. An open sou",
+   "query": "topic:claude-skill"
   },
   {
    "repo": "kitfunso/hippo-memory",
-   "stars": 796,
-   "pushed": "2026-11-30",
+   "stars": 805,
+   "pushed": "2026-12-07",
    "description": "One memory for every agent you'll ever use. Hippo writes what you teach a coding agent into a store in your repo, and your other agents read that same store.",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "learnwithu/mingli-master",
-   "stars": 795,
+   "stars": 804,
    "pushed": "2026-08-15",
    "description": "紫微斗数命盘解读 skill · 基于 iztro-py 精确排盘，生成可视化命盘 HTML",
    "query": "topic:claude-skill"
   },
   {
+   "repo": "ReflexioAI/claude-smart",
+   "stars": 799,
+   "pushed": "2026-12-03",
+   "description": "Turns corrections into Preferences, Project-specific skills, and Shared skills for Claude Code, Codex, and OpenCode.",
+   "query": "topic:claude-code-plugin"
+  },
+  {
    "repo": "kharmanskyi/open-steps",
-   "stars": 793,
-   "pushed": "2026-11-15",
+   "stars": 795,
+   "pushed": "2026-12-02",
    "description": "Plain-language agent skills for Claude Code, Codex, Cursor and Gemini CLI: honest session reports, straight verdicts, steps you can follow. MIT.",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "Storybloq/storybloq",
-   "stars": 790,
-   "pushed": "2026-11-17",
-   "description": "Project memory and workflows for Claude Code and Codex. Keep stories, plans, handovers, and review evidence in your repo. Resume across sessions and follow prog",
-   "query": "topic:claude-skill"
-  },
-  {
    "repo": "agentenatalie/get-job.skill",
-   "stars": 785,
+   "stars": 794,
    "pushed": "2026-08-31",
    "description": "实习.skill — 双非也能拿大厂 offer。帮你改简历、抠面经、准备面试，把真实背景翻译成面试官想要的样子。",
    "query": "topic:claude-skill"
   },
   {
+   "repo": "Storybloq/storybloq",
+   "stars": 791,
+   "pushed": "2026-12-07",
+   "description": "Project memory and workflows for Claude Code and Codex. Keep stories, plans, handovers, and review evidence in your repo. Resume across sessions and follow prog",
+   "query": "topic:claude-skill"
+  },
+  {
    "repo": "decebals/claude-code-java",
-   "stars": 780,
+   "stars": 784,
    "pushed": "2026-10-29",
    "description": "Reusable AI development infrastructure for Java projects, optimized for Claude Code",
    "query": "topic:claude-code-skills"
   },
   {
-   "repo": "dongshuyan/compass-skills",
-   "stars": 775,
-   "pushed": "2026-11-29",
-   "description": "司南：个性化 AI 任务总控 Skills 系统 /COMPASS: Personal Alignment Skills OS for AI Agents",
-   "query": "topic:skill-md"
-  },
-  {
-   "repo": "YeonwooSung/my-claude-code-mods",
-   "stars": 774,
-   "pushed": "2026-11-27",
-   "description": "Custom Claude Code Mods that I need",
+   "repo": "quant-sentiment-ai/claude-equity-research",
+   "stars": 776,
+   "pushed": "2026-12-06",
+   "description": "🔌 Claude Code Plugin for institutional-grade equity research.   Install with /plugin marketplace add. Generates professional   buy/sell recommendations with co",
    "query": "topic:claude-code-plugin"
   },
   {
@@ -1116,108 +1172,122 @@
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "AirsupHQ/machine-skill",
-   "stars": 770,
-   "pushed": "2026-10-13",
-   "description": "Describe any machine in one line. Claude builds a photoreal, physics based, interactive simulation of it in one HTML file, plus the film to post it. An open sou",
-   "query": "topic:claude-skill"
-  },
-  {
-   "repo": "quant-sentiment-ai/claude-equity-research",
-   "stars": 770,
-   "pushed": "2026-11-29",
-   "description": "🔌 Claude Code Plugin for institutional-grade equity research.   Install with /plugin marketplace add. Generates professional   buy/sell recommendations with co",
-   "query": "topic:claude-code-plugin"
-  },
-  {
    "repo": "raiyanyahya/recall",
-   "stars": 770,
+   "stars": 771,
    "pushed": "2026-09-07",
    "description": "Stop wasting tokens and re-explaining your project every session. Recall gives Claude Code , Opencode durable memory — entirely offline.",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "xiaodou-official/xiaodou-open-platform",
-   "stars": 737,
-   "pushed": "2026-11-26",
-   "description": "个人支付接口：小豆支付开放平台——个人可申请的支付宝、微信支付接口。个人支付接口无需营业执照，身份证+银行卡即可接入；RSA2 签名、webhook 验签、持牌机构清算、次日中午前到账。China individual payment API: Alipay + WeChat Pay.",
-   "query": "topic:claude-skill"
+   "repo": "dongshuyan/compass-skills",
+   "stars": 771,
+   "pushed": "2026-12-01",
+   "description": "司南：个性化 AI 任务总控 Skills 系统 /COMPASS: Personal Alignment Skills OS for AI Agents",
+   "query": "topic:skill-md"
   },
   {
-   "repo": "gmickel/flow-next",
-   "stars": 735,
-   "pushed": "2026-11-29",
-   "description": "Faster than your agent alone. And better. A workflow plugin that takes a bug, idea or ticket to a verified pull request: specs, cross-model review by risk, live",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "shinpr/claude-code-workflows",
-   "stars": 725,
-   "pushed": "2026-11-29",
-   "description": "Development workflows for Claude Code that keep broad exploration focused on the outcome you approved.",
+   "repo": "YeonwooSung/my-claude-code-mods",
+   "stars": 770,
+   "pushed": "2026-12-07",
+   "description": "Custom Claude Code Mods that I need",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "bitwize-music-studio/claude-ai-music-skills",
-   "stars": 724,
-   "pushed": "2026-11-26",
+   "stars": 747,
+   "pushed": "2026-12-03",
    "description": "Human + AI music production workflow for Suno - skills, templates, and tools",
    "query": "topic:claude-code-plugin"
   },
   {
+   "repo": "scrolltide/ai-studio-skill",
+   "stars": 739,
+   "pushed": "2026-12-03",
+   "description": "Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds an",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "gmickel/flow-next",
+   "stars": 737,
+   "pushed": "2026-12-06",
+   "description": "Faster than your agent alone. And better. A workflow plugin that takes a bug, idea or ticket to a verified pull request: specs, cross-model review by risk, live",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "WenyuChiou/ai-research-skills",
+   "stars": 732,
+   "pushed": "2026-12-06",
+   "description": "Universal SKILL.md catalog for research workflows: literature review, research design, project memory, manuscript writing, and cross-agent delegation for Claude",
+   "query": "topic:skill-md"
+  },
+  {
    "repo": "assafkip/claudemy",
-   "stars": 720,
+   "stars": 729,
    "pushed": "2026-10-29",
    "description": "Claudemy: an open-source alternative to Udemy and Coursera. Give Claude a topic, it researches the web and builds a course of 2-minute audio lessons with cited ",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "EverMind-AI/SkillCorpus",
-   "stars": 710,
-   "pushed": "2026-11-26",
-   "description": "Open-source infrastructure that turns scattered SKILL.md files into curated, retrieval-ready agent-skill corpora—with retrieval and evaluation tooling included.",
-   "query": "topic:skill-md"
-  },
-  {
-   "repo": "WenyuChiou/ai-research-skills",
-   "stars": 708,
-   "pushed": "2026-11-30",
-   "description": "Universal SKILL.md catalog for research workflows: literature review, research design, project memory, manuscript writing, and cross-agent delegation for Claude",
-   "query": "topic:skill-md"
-  },
-  {
-   "repo": "oss-invisible/playwright_mcp",
-   "stars": 690,
-   "pushed": "2026-11-24",
-   "description": "invisible playwright mcp: Playwright MCP server undetected by anti-bots and captchas: AI agent browses the web on anti-detect stealth Firefox, Python, undetecte",
+   "repo": "shinpr/claude-code-workflows",
+   "stars": 726,
+   "pushed": "2026-12-01",
+   "description": "Development workflows for Claude Code that keep broad exploration focused on the outcome you approved.",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "patch-gg/anymove",
-   "stars": 685,
+   "stars": 714,
    "pushed": "2026-11-13",
    "description": "Motion capture for any creature from one AI video: two cameras in one frame, a DINOv2 joint reader, the rig fitted in both views, a GLB out.",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "bybit-exchange/svg-diagram",
-   "stars": 684,
-   "pushed": "2026-09-03",
-   "description": "Agent skill that draws architecture, flowchart, sequence, data-flow and lifecycle diagrams as hand-placed SVG, to one linted house style.",
-   "query": "topic:claude-skill"
+   "repo": "EverMind-AI/SkillCorpus",
+   "stars": 713,
+   "pushed": "2026-12-03",
+   "description": "Open-source infrastructure that turns scattered SKILL.md files into curated, retrieval-ready agent-skill corpora—with retrieval and evaluation tooling included.",
+   "query": "topic:skill-md"
   },
   {
    "repo": "vladikk/modularity",
-   "stars": 683,
+   "stars": 706,
    "pushed": "2026-08-31",
    "description": "Claude Code plugin for designing modular systems from functional requirements and reviewing existing codebases for modularity problems with actionable improveme",
    "query": "topic:claude-code-plugin"
   },
   {
+   "repo": "bybit-exchange/svg-diagram",
+   "stars": 694,
+   "pushed": "2026-09-03",
+   "description": "Agent skill that draws architecture, flowchart, sequence, data-flow and lifecycle diagrams as hand-placed SVG, to one linted house style.",
+   "query": "topic:claude-skill"
+  },
+  {
+   "repo": "oss-invisible/playwright_mcp",
+   "stars": 694,
+   "pushed": "2026-11-24",
+   "description": "invisible playwright mcp: Playwright MCP server undetected by anti-bots and captchas: AI agent browses the web on anti-detect stealth Firefox, Python, undetecte",
+   "query": "topic:claude-code-plugin"
+  },
+  {
    "repo": "nirholas/XActions",
-   "stars": 671,
-   "pushed": "2026-11-27",
+   "stars": 679,
+   "pushed": "2026-12-06",
    "description": "X/Twitter automation toolkit: scrapers, CLI and an MCP server with approval-gated write actions, no paid API.",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "zenstory-ai/video-recap-skills",
+   "stars": 677,
+   "pushed": "2026-11-27",
+   "description": "AI 视频解说 Agent 技能包：自动切镜、看画面写解说词、配音混音合成成片，可导出剪映/CapCut 草稿，无需 GPU ｜ Agent skills for narrated video recaps & CapCut drafts",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "galleonlabs/hypergrok-trading-desk",
+   "stars": 676,
+   "pushed": "2026-12-02",
+   "description": "Hyperliquid trading desk for AI agents: 7 roles, 17 skills and keyless market tools. Research first; execution requires your API wallet and approved tickets. Gr",
    "query": "topic:claude-code-plugin"
   },
   {
@@ -1228,46 +1298,60 @@
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "zenstory-ai/video-recap-skills",
-   "stars": 661,
-   "pushed": "2026-11-27",
-   "description": "AI 视频解说 Agent 技能包：自动切镜、看画面写解说词、配音混音合成成片，可导出剪映/CapCut 草稿，无需 GPU ｜ Agent skills for narrated video recaps & CapCut drafts",
+   "repo": "kimlawtech/korean-privacy-terms",
+   "stars": 660,
+   "pushed": "2026-08-29",
+   "description": "한국 법령 기반 개인정보처리방침·이용약관 자동 생성 Claude Code 스킬. 2025.4.21 작성지침 및 2026.3 개정 법령 반영.",
+   "query": "topic:claude-skill"
+  },
+  {
+   "repo": "ilyautov/humanizer-ru",
+   "stars": 654,
+   "pushed": "2026-12-06",
+   "description": "humanizer-ru: редактура русского текста для AI-агентов. Убирает канцелярит и шаблонные обороты, сверяет смысл и факты. 67 признаков, 21 жёсткий запрет, сканер, ",
+   "query": "topic:skill-md"
+  },
+  {
+   "repo": "threerocks/article2media",
+   "stars": 652,
+   "pushed": "2026-11-23",
+   "description": "把一篇文章或一条视频（抖音、B 站、YouTube，先转逐字稿）一键做成小红书图文、杂志长图、公众号排版和 AI 配音口播短视频的开源 Claude Code / Codex Skill。21 套主题，自动验收，零 npm 依赖。",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "TexasBedouin/vibe-check",
-   "stars": 646,
+   "stars": 650,
    "pushed": "2026-11-28",
    "description": "By a 12-year product manager who builds 0-to-1: takes a beginner from a vague idea to a buildable plan, then guides the build (GitHub basics, clean-code habits,",
    "query": "topic:claude-skill"
   },
   {
+   "repo": "Sunghwan0112/spritecast",
+   "stars": 642,
+   "pushed": "2026-12-06",
+   "description": "Claude Code plugin: game sprites at your game's exact camera angle, drawn in your art style - props, 8-direction walking characters, characters seated on your o",
+   "query": "topic:claude-code-plugin"
+  },
+  {
    "repo": "nWave-ai/nWave",
-   "stars": 636,
+   "stars": 638,
    "pushed": "2026-11-19",
    "description": "AI agents that guide you from idea to working code, with you in control at every step.",
    "query": "topic:claude-code-skills"
   },
   {
    "repo": "coldteadotai/abide",
-   "stars": 635,
+   "stars": 636,
    "pushed": "2026-10-10",
    "description": "Make your coding agent abide by all your project rules ",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "galleonlabs/hypergrok-trading-desk",
-   "stars": 631,
-   "pushed": "2026-11-30",
-   "description": "Hyperliquid trading desk for AI agents: 7 roles, 17 skills and keyless market tools. Research first; execution requires your API wallet and approved tickets. Gr",
+   "repo": "tuzhechen2005/opus-video-skills",
+   "stars": 626,
+   "pushed": "2026-11-16",
+   "description": "Video-making skills for Claude Opus 5.5 in Claude Code — every frame and note generated in code, one skill per style: hand-painted animation, kinetic-typography",
    "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "ilyautov/humanizer-ru",
-   "stars": 628,
-   "pushed": "2026-11-27",
-   "description": "humanizer-ru: редактура русского текста для AI-агентов. Убирает канцелярит и шаблонные обороты, сверяет смысл и факты. 67 признаков, 21 жёсткий запрет, сканер, ",
-   "query": "topic:skill-md"
   },
   {
    "repo": "sno-ai/mda",
@@ -1278,142 +1362,135 @@
   },
   {
    "repo": "aldefy/compose-skill",
-   "stars": 609,
+   "stars": 608,
    "pushed": "2026-11-07",
    "description": "Jetpack Compose Agent Skill — AI-powered coding guidance with actual androidx/androidx source code receipts. Works with Claude Code, Codex CLI, Gemini CLI, Curs",
    "query": "topic:claude-skill"
   },
   {
-   "repo": "threerocks/article2media",
-   "stars": 604,
-   "pushed": "2026-11-23",
-   "description": "把一篇文章或一条视频（抖音、B 站、YouTube，先转逐字稿）一键做成小红书图文、杂志长图、公众号排版和 AI 配音口播短视频的开源 Claude Code / Codex Skill。21 套主题，自动验收，零 npm 依赖。",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "kimlawtech/korean-privacy-terms",
-   "stars": 600,
-   "pushed": "2026-08-29",
-   "description": "한국 법령 기반 개인정보처리방침·이용약관 자동 생성 Claude Code 스킬. 2025.4.21 작성지침 및 2026.3 개정 법령 반영.",
-   "query": "topic:claude-skill"
-  },
-  {
-   "repo": "levnikolaevich/claude-code-skills",
-   "stars": 598,
-   "pushed": "2026-11-11",
-   "description": "Standalone skills for Claude Code and Codex: product discovery, architecture, implementation, technical foundations, reviews and delivery, with explicit scope a",
-   "query": "topic:claude-code-skills"
-  },
-  {
-   "repo": "tuzhechen2005/opus-video-skills",
-   "stars": 598,
-   "pushed": "2026-11-16",
-   "description": "Video-making skills for Claude Opus 5.5 in Claude Code — every frame and note generated in code, one skill per style: hand-painted animation, kinetic-typography",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "Sunghwan0112/spritecast",
-   "stars": 598,
-   "pushed": "2026-11-30",
-   "description": "Claude Code plugin: game sprites at your game's exact camera angle, drawn in your art style - props, 8-direction walking characters, characters seated on your o",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "Hainrixz/the-architect",
-   "stars": 593,
-   "pushed": "2026-10-25",
-   "description": "A Claude Code plugin that interviews you, designs the whole architecture, and writes a self-contained blueprint another Claude Code instance builds from with ze",
-   "query": "topic:claude-code-plugin"
-  },
-  {
    "repo": "edisonmbli/refactoring-ui-skill",
-   "stars": 590,
+   "stars": 607,
    "pushed": "2026-11-16",
    "description": "Unofficial Claude Skill derived from the book Refactoring UI — a design rulebook and diagnostic layer for web UI. 151 tracked rules, design token generation, an",
    "query": "topic:claude-skill"
   },
   {
+   "repo": "jackson-cmd/claude-multi-desktop",
+   "stars": 601,
+   "pushed": "2026-12-04",
+   "description": "Run multiple Claude Desktop accounts at the same time on Mac: separate sign-ins, custom icons, one shared Claude Code setup, and sessions that message each othe",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "levnikolaevich/claude-code-skills",
+   "stars": 599,
+   "pushed": "2026-11-11",
+   "description": "Standalone skills for Claude Code and Codex: product discovery, architecture, implementation, technical foundations, reviews and delivery, with explicit scope a",
+   "query": "topic:claude-code-skills"
+  },
+  {
+   "repo": "Hainrixz/the-architect",
+   "stars": 599,
+   "pushed": "2026-10-25",
+   "description": "A Claude Code plugin that interviews you, designs the whole architecture, and writes a self-contained blueprint another Claude Code instance builds from with ze",
+   "query": "topic:claude-code-plugin"
+  },
+  {
+   "repo": "alchaincyf/elon-musk-skill",
+   "stars": 595,
+   "pushed": "2026-12-05",
+   "description": "马斯克.skill — Elon Musk的认知操作系统。由女娲.skill生成。",
+   "query": "topic:claude-code-skills"
+  },
+  {
    "repo": "karanb192/claude-code-hooks",
-   "stars": 590,
-   "pushed": "2026-11-26",
+   "stars": 594,
+   "pushed": "2026-12-01",
    "description": "🪝 Claude Code hooks + an installable plugin marketplace: safety, cost, observability, productivity.",
    "query": "topic:claude-code-plugin"
   },
   {
+   "repo": "jnMetaCode/ai-shortfilm-prompts",
+   "stars": 593,
+   "pushed": "2026-12-07",
+   "description": "Claude Code Skill that turns any idea into a cinematic, model-ready video prompt — Sora · Kling · Veo · Seedance. 21 genre templates, 5-stage structure, eval-te",
+   "query": "topic:claude-skill"
+  },
+  {
    "repo": "yanliudesign/offer-toolkit-skill",
-   "stars": 589,
+   "stars": 593,
    "pushed": "2026-10-27",
    "description": "Full job-hunt Claude skill bundle — Job Description decoder + Resume builder (11 templates) + Behavioral Interview / story bank. Three self-contained sub-skills",
    "query": "topic:claude-skill"
   },
   {
-   "repo": "alchaincyf/elon-musk-skill",
-   "stars": 588,
-   "pushed": "2026-11-15",
-   "description": "马斯克.skill — Elon Musk的认知操作系统。由女娲.skill生成。",
-   "query": "topic:claude-code-skills"
+   "repo": "AbubakrChan/product-launch-motion",
+   "stars": 590,
+   "pushed": "2026-10-21",
+   "description": "Claude Code skill for Dribbble-level product launch videos from code. One shape that never cuts, springs, a cursor that drives every change, beat-synced SFX, 60",
+   "query": "topic:claude-skill"
   },
   {
    "repo": "rsmdt/the-startup",
-   "stars": 588,
+   "stars": 590,
    "pushed": "2026-10-26",
    "description": "The Agentic Startup - A collection of Claude Code commands, skills, and agents.",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "oliver-kriska/claude-elixir-phoenix",
-   "stars": 579,
-   "pushed": "2026-11-30",
+   "stars": 580,
+   "pushed": "2026-12-07",
    "description": "Claude Code plugin for Elixir/Phoenix/LiveView — 26 specialist agents, Iron Laws enforcement, and Tidewave MCP integration. Plan features with parallel research",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "shanraisshan/claude-code-hooks",
-   "stars": 574,
+   "stars": 576,
    "pushed": "2026-06-04",
    "description": "claude code hooks - adding voice on each hook",
    "query": "topic:claude-code-skills"
   },
   {
-   "repo": "jnMetaCode/ai-shortfilm-prompts",
-   "stars": 573,
-   "pushed": "2026-11-30",
-   "description": "Claude Code Skill that turns any idea into a cinematic, model-ready video prompt — Sora · Kling · Veo · Seedance. 21 genre templates, 5-stage structure, eval-te",
-   "query": "topic:claude-skill"
-  },
-  {
-   "repo": "jackson-cmd/claude-multi-desktop",
+   "repo": "yuting0624/antigravity-for-claude-code",
    "stars": 571,
-   "pushed": "2026-11-27",
-   "description": "Run multiple Claude Desktop accounts at the same time on Mac: separate sign-ins, custom icons, one shared Claude Code setup, and sessions that message each othe",
+   "pushed": "2026-12-07",
+   "description": "Claude Code plugin: run the Antigravity CLI (Gemini) as a collaborating sub-agent with intelligent model routing across the SDLC. Community project; not affilia",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "Ikalus1988/MisakaNet",
-   "stars": 567,
-   "pushed": "2026-11-30",
-   "description": "Re-debugging Solved Failures? No Way. 1000+ Evidence-graded fix lessons, One MCP Call-->https://misakanet.org",
+   "stars": 569,
+   "pushed": "2026-12-07",
+   "description": "Failure-memory MCP server for coding agents: 1.2k+ verified lessons, a provenance gate in CI, and an open benchmark corpus.",
    "query": "topic:claude-code-plugin"
   },
   {
    "repo": "tzachbon/smart-ralph",
-   "stars": 565,
+   "stars": 567,
    "pushed": "2026-10-28",
    "description": "Spec-driven development with smart compaction. Claude Code plugin combining Ralph Wiggum loop with structured specification workflow.",
    "query": "topic:claude-code-plugin"
   },
   {
+   "repo": "diego3g/craft",
+   "stars": 567,
+   "pushed": "2026-11-23",
+   "description": "Design skills for AI agents: /craft-setup writes your design brief, /craft designs screens with every state from your design system and reviews them. Works with",
+   "query": "topic:claude-code-plugin"
+  },
+  {
    "repo": "Lifecycle-Innovations-Limited/claude-ops",
-   "stars": 565,
-   "pushed": "2026-11-29",
+   "stars": 567,
+   "pushed": "2026-12-07",
    "description": "Business operating system for Claude Code — 57 skills, 21 agents, smart daemon. Unified inbox (WhatsApp/Email/Slack/Telegram), autonomous PR merge, full-AWS mon",
    "query": "topic:claude-code-plugin"
   },
   {
-   "repo": "AbubakrChan/product-launch-motion",
-   "stars": 561,
-   "pushed": "2026-10-21",
-   "description": "Claude Code skill for Dribbble-level product launch videos from code. One shape that never cuts, springs, a cursor that drives every change, beat-synced SFX, 60",
+   "repo": "xixihhhh/hotclip",
+   "stars": 560,
+   "pushed": "2026-12-07",
+   "description": "免费开源的 AI 剪辑 / 直播切片工具:长视频、直播回放、播客一键切成爆款竖屏短视频,直发抖音/快手/B站/小红书/视频号——AI 找高光金句、弹幕热度进爆点判断、自动加字幕、横屏转竖屏,本地运行无水印不上传 | Free open-source Opus Clip alternative, 100% local: ",
    "query": "topic:claude-skill"
   },
   {
@@ -1425,129 +1502,87 @@
   },
   {
    "repo": "me2resh/apexyard",
-   "stars": 555,
-   "pushed": "2026-11-30",
+   "stars": 556,
+   "pushed": "2026-12-07",
    "description": "Your AI engineering org, governed. Ship agent-built code safely to production.",
    "query": "topic:claude-code-skills"
   },
   {
-   "repo": "yuting0624/antigravity-for-claude-code",
-   "stars": 543,
-   "pushed": "2026-11-30",
-   "description": "Claude Code plugin: run the Antigravity CLI (Gemini) as a collaborating sub-agent with intelligent model routing across the SDLC. Community project; not affilia",
-   "query": "topic:claude-code-plugin"
-  },
-  {
    "repo": "op7418/guizang-yingzao-skill",
-   "stars": 542,
+   "stars": 546,
    "pushed": "2026-09-03",
    "description": "🏯 Claude Code / Codex skill — transform Chinese architecture, cultural places & travel photos into art-directed editorial posters with GPT Image. 中国古建筑与在地文化照片 ",
    "query": "topic:claude-skill"
   },
   {
-   "repo": "diego3g/craft",
-   "stars": 536,
-   "pushed": "2026-11-23",
-   "description": "Design skills for AI agents: /craft-setup writes your design brief, /craft designs screens with every state from your design system and reviews them. Works with",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "xixihhhh/hotclip",
-   "stars": 532,
+   "repo": "ddkbs/sketchy",
+   "stars": 542,
    "pushed": "2026-11-30",
-   "description": "免费开源的 AI 剪辑 / 直播切片工具:长视频、直播回放、播客一键切成爆款竖屏短视频,直发抖音/快手/B站/小红书/视频号——AI 找高光金句、弹幕热度进爆点判断、自动加字幕、横屏转竖屏,本地运行无水印不上传 | Free open-source Opus Clip alternative, 100% local: ",
+   "description": "A layout engine for AI diagrams: the model says what to draw, Sketchy figures out where. Hand-drawn, interactive, in Claude, Cursor and VS Code.",
    "query": "topic:claude-skill"
   },
   {
    "repo": "sunchaokun/PPT-Design-Skill",
-   "stars": 531,
+   "stars": 541,
    "pushed": "2026-09-16",
    "description": "Precision PPT design skill for OpenCode/Claude Code/Codex, with 40,000+ styles, pixel-perfect Build Mode control, AI image generation, and fully editable PPTX. ",
    "query": "topic:claude-code-skills"
   },
   {
    "repo": "LukasNiessen/terrashark",
-   "stars": 529,
-   "pushed": "2026-11-30",
+   "stars": 532,
+   "pushed": "2026-12-07",
    "description": "Terraform Skill for Claude Code and Codex. LLMs hallucinate a lot with Terraform - TerraShark fixes this. It eliminates hallucinations, is designed for modular ",
    "query": "topic:claude-code-skills"
   },
   {
-   "repo": "ddkbs/sketchy",
-   "stars": 529,
-   "pushed": "2026-11-30",
-   "description": "A layout engine for AI diagrams: the model says what to draw, Sketchy figures out where. Hand-drawn, interactive, in Claude, Cursor and VS Code.",
-   "query": "topic:claude-skill"
-  },
-  {
-   "repo": "aerovato/operator-memory",
-   "stars": 529,
-   "pushed": "2026-11-26",
-   "description": "The self-improving context engine for coding agents.",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "NahumLitvin/prismantis",
-   "stars": 520,
-   "pushed": "2026-11-30",
-   "description": "Colorful, themeable Claude Code replies: tables, code, diagrams, charts and tool rows in 15 themes, with copy buttons. A Claude Code mod.",
-   "query": "topic:claude-code-plugin"
-  },
-  {
-   "repo": "mxyhi/ok-skills",
-   "stars": 518,
-   "pushed": "2026-11-20",
-   "description": "Curated AI coding agent skills and AGENTS.md playbooks for Codex, Claude Code, Cursor, OpenClaw, and other SKILL.md-compatible tools.",
-   "query": "topic:claude-code-skills"
-  },
-  {
    "repo": "gcpdev/llm-council-skill",
-   "stars": 516,
+   "stars": 525,
    "pushed": "2026-01-08",
    "description": "A skill to claude code that enables brainstorming with other LLMs (ChatGPT, Gemini) before presenting the implementation plan to the user",
    "query": "topic:claude-code-skills"
   },
   {
-   "repo": "alchaincyf/huashu-report",
-   "stars": 511,
-   "pushed": "2026-11-15",
-   "description": "机构级研究报告 Agent Skill · 规范从 2026 年顶级机构报告实物反向提炼，42 份采集／41 份进量化基线（Stanford/McKinsey/BCG/OpenAI/PwC/World Bank 等）· 六种报告原型 + 8 种图表模式 + 可复用生产流水线 · 跨 agent 通用",
-   "query": "topic:claude-code-skills"
-  },
-  {
-   "repo": "tizzy916/humanities-writing-companion",
-   "stars": 510,
-   "pushed": "2026-09-22",
-   "description": "End-to-end humanities writing assistant — an Agent Skill (open SKILL.md format). 11 modes from Socratic research-question sharpening through AI-use disclosure. ",
-   "query": "topic:claude-skill"
-  },
-  {
-   "repo": "VikashLoomba/copilot-mcp",
-   "stars": 508,
-   "pushed": "2026-06-15",
-   "description": "A VSCode extension that lets you find and install Agent Skills and MCP Apps to use with GitHub Copilot, Claude Code, and Codex CLI.",
+   "repo": "mxyhi/ok-skills",
+   "stars": 519,
+   "pushed": "2026-11-20",
+   "description": "Curated AI coding agent skills and AGENTS.md playbooks for Codex, Claude Code, Cursor, OpenClaw, and other SKILL.md-compatible tools.",
    "query": "topic:claude-code-skills"
   },
   {
    "repo": "rediumvex/ai-video-generator-claude",
-   "stars": 507,
+   "stars": 518,
    "pushed": "2026-08-11",
    "description": "10 Claude skills that generate studio-quality AI video prompts for Seedance 2.0 on Higgsfield. Viral hooks, SaaS demos, personal brand, faceless content, luxury",
    "query": "topic:claude-skill"
   },
   {
-   "repo": "wenlan-app/wenlan",
-   "stars": 502,
-   "pushed": "2026-11-30",
-   "description": "The living library your AI tools work from. Docs, wiki, skills and rules, kept current and in sync. Open source.",
-   "query": "topic:claude-code-plugin"
+   "repo": "tizzy916/humanities-writing-companion",
+   "stars": 517,
+   "pushed": "2026-09-22",
+   "description": "End-to-end humanities writing assistant — an Agent Skill (open SKILL.md format). 11 modes from Socratic research-question sharpening through AI-use disclosure. ",
+   "query": "topic:claude-skill"
   },
   {
-   "repo": "umputun/cc-thingz",
+   "repo": "alchaincyf/huashu-report",
+   "stars": 516,
+   "pushed": "2026-12-05",
+   "description": "机构级研究报告 Agent Skill · 规范从 2026 年顶级机构报告实物反向提炼，42 份采集／41 份进量化基线（Stanford/McKinsey/BCG/OpenAI/PwC/World Bank 等）· 六种报告原型 + 8 种图表模式 + 可复用生产流水线 · 跨 agent 通用",
+   "query": "topic:claude-code-skills"
+  },
+  {
+   "repo": "VikashLoomba/copilot-mcp",
+   "stars": 507,
+   "pushed": "2026-06-15",
+   "description": "A VSCode extension that lets you find and install Agent Skills and MCP Apps to use with GitHub Copilot, Claude Code, and Codex CLI.",
+   "query": "topic:claude-code-skills"
+  },
+  {
+   "repo": "danjdewhurst/story-skills",
    "stars": 502,
-   "pushed": "2026-11-19",
-   "description": "various things for claude code",
-   "query": "topic:claude-code-plugin"
+   "pushed": "2026-12-05",
+   "description": "Agent Skills for end-to-end story writing in markdown, packaged as Codex and Claude Code plugins.",
+   "query": "topic:skill-md"
   }
  ]
 }

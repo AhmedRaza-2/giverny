@@ -1,6 +1,6 @@
 # Giverny: Claude Skills Directory
 
-> Giverny is a searchable directory of 10,868 free, open-source Claude skills (Agent Skills / SKILL.md) for Claude Code, collected from 316 public GitHub repos and refreshed weekly. Each skill page explains what the skill does and how to install it; on the site, people copy one prompt and Claude Code installs the skill.
+> Giverny is a searchable directory of 10,977 free, open-source Claude skills (Agent Skills / SKILL.md) for Claude Code, collected from 316 public GitHub repos and refreshed weekly. Each skill page explains what the skill does and how to install it; on the site, people copy one prompt and Claude Code installs the skill.
 
 ## What are Claude skills?
 
@@ -20,11 +20,11 @@ Claude skills are folders of instructions, scripts and resources that Claude loa
 
 ## Browse by section
 
-- [Claude Skills for Design and UI](https://giverny-two.vercel.app/claude-skills/design): 1,164 skills. Claude design skills teach Claude to build interfaces with real taste: a committed aesthetic instead of a template, solid design systems, motion that feels hand-made, accessibility checks, and platform rules for iOS, Android and the web. Use them in Claude Code whenever you build or polish UI.
-- [Claude Skills for Video, Images and Audio](https://giverny-two.vercel.app/claude-skills/video): 850 skills. Claude video and media skills let Claude edit footage with FFmpeg, build motion graphics in code with Remotion and HyperFrames, generate images, video and music with models from fal.ai, MiniMax and others, and handle voice and audio with ElevenLabs.
-- [Claude Code Skills for Developers](https://giverny-two.vercel.app/claude-skills/coding): 6,199 skills. Claude Code skills for developers add proven engineering workflows (planning, test-driven development, debugging, code review) and deep knowledge of specific stacks: security audits, performance, authentication, databases, cloud and mobile. Many come straight from the teams behind the tools, like Stripe, Supabase, Cloudflare, Sentry and Vercel.
-- [Claude Skills for Marketing and SEO](https://giverny-two.vercel.app/claude-skills/marketing): 1,009 skills. Claude marketing skills cover SEO and AI search (GEO), copywriting, conversion rate optimisation, paid ads, email, social media and growth strategy, so Claude can audit pages, write campaigns and plan launches like a seasoned marketer.
-- [Claude Skills for Documents and Productivity](https://giverny-two.vercel.app/claude-skills/productivity): 1,646 skills. Claude productivity skills handle Word, Excel, PowerPoint and PDF files, product management, research, writing, notes and business analysis, so Claude turns raw material into finished deliverables.
+- [Claude Skills for Design and UI](https://giverny-two.vercel.app/claude-skills/design): 1,195 skills. Claude design skills teach Claude to build interfaces with real taste: a committed aesthetic instead of a template, solid design systems, motion that feels hand-made, accessibility checks, and platform rules for iOS, Android and the web. Use them in Claude Code whenever you build or polish UI.
+- [Claude Skills for Video, Images and Audio](https://giverny-two.vercel.app/claude-skills/video): 858 skills. Claude video and media skills let Claude edit footage with FFmpeg, build motion graphics in code with Remotion and HyperFrames, generate images, video and music with models from fal.ai, MiniMax and others, and handle voice and audio with ElevenLabs.
+- [Claude Code Skills for Developers](https://giverny-two.vercel.app/claude-skills/coding): 6,259 skills. Claude Code skills for developers add proven engineering workflows (planning, test-driven development, debugging, code review) and deep knowledge of specific stacks: security audits, performance, authentication, databases, cloud and mobile. Many come straight from the teams behind the tools, like Stripe, Supabase, Cloudflare, Sentry and Vercel.
+- [Claude Skills for Marketing and SEO](https://giverny-two.vercel.app/claude-skills/marketing): 1,013 skills. Claude marketing skills cover SEO and AI search (GEO), copywriting, conversion rate optimisation, paid ads, email, social media and growth strategy, so Claude can audit pages, write campaigns and plan launches like a seasoned marketer.
+- [Claude Skills for Documents and Productivity](https://giverny-two.vercel.app/claude-skills/productivity): 1,652 skills. Claude productivity skills handle Word, Excel, PowerPoint and PDF files, product management, research, writing, notes and business analysis, so Claude turns raw material into finished deliverables.
 - [Full directory](https://giverny-two.vercel.app/claude-skills)
 - [Search](https://giverny-two.vercel.app/?q=)
 
