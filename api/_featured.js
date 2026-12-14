@@ -3,7 +3,7 @@
  * These sit on top of the automatic index (api/_index.js) and rank first.
  * Fields: id, name, by, repo, path?, section, cat, official?, desc, cmd, alt?, plugin? { add, install }, note?, kind?, ask, stars
  */
-export const UPDATED = "2026-12-07";
+export const UPDATED = "2026-12-14";
 export const FEATURED = [
  {
   "id": "frontend-design",
@@ -21,7 +21,7 @@ export const FEATURED = [
    "install": "frontend-design@claude-plugins-official"
   },
   "ask": "Use frontend-design to build a landing page for my bakery.",
-  "stars": 205437,
+  "stars": 208070,
   "section": "design",
   "featured": true
  },
@@ -38,7 +38,7 @@ export const FEATURED = [
    "install": "ui-ux-pro-max@ui-ux-pro-max-skill"
   },
   "ask": "Generate a design system for a fintech dashboard, then build the overview screen.",
-  "stars": 160361,
+  "stars": 163751,
   "section": "design",
   "featured": true
  },
@@ -55,7 +55,7 @@ export const FEATURED = [
    "install": "taste-skill@taste-skill"
   },
   "ask": "Redesign my homepage with taste-skill and check it in the browser.",
-  "stars": 126699,
+  "stars": 129296,
   "section": "design",
   "featured": true
  },
@@ -72,7 +72,7 @@ export const FEATURED = [
    "install": "impeccable@impeccable"
   },
   "ask": "Run an impeccable critique on this page, then polish it.",
-  "stars": 123415,
+  "stars": 126545,
   "section": "design",
   "featured": true
  },
@@ -85,7 +85,7 @@ export const FEATURED = [
   "desc": "Opinionated constraints for design engineers: a baseline UI ruleset, accessibility and motion-performance fixes, metadata, and DESIGN.md creation.",
   "cmd": "npx skills add ibelick/ui-skills",
   "ask": "Apply baseline-ui to this component and fix the accessibility issues.",
-  "stars": 11901,
+  "stars": 12202,
   "section": "design",
   "featured": true
  },
@@ -102,7 +102,7 @@ export const FEATURED = [
    "install": "interface-design@interface-design"
   },
   "ask": "Set up interface-design for this project and build the settings screen.",
-  "stars": 6102,
+  "stars": 6131,
   "section": "design",
   "featured": true
  },
@@ -115,7 +115,7 @@ export const FEATURED = [
   "desc": "Recommends one clear visual direction and refines it against real browser screenshots, or explores three distinct directions side by side when you want to compare.",
   "cmd": "npx skills add oil-oil/oil-ui",
   "ask": "Show me three directions for my pricing page with oil-ui.",
-  "stars": 4389,
+  "stars": 4597,
   "section": "design",
   "featured": true
  },
@@ -132,7 +132,7 @@ export const FEATURED = [
    "install": "superdesign@superdesign"
   },
   "ask": "Use superdesign to draft three versions of my onboarding flow.",
-  "stars": 1121,
+  "stars": 1148,
   "section": "design",
   "featured": true
  },
@@ -149,7 +149,7 @@ export const FEATURED = [
    "install": "styleseed@styleseed"
   },
   "ask": "Use styleseed to rebuild this dashboard and score the result.",
-  "stars": 1088,
+  "stars": 1098,
   "section": "design",
   "featured": true
  },
@@ -180,7 +180,7 @@ export const FEATURED = [
   "cmd": "curl -o DESIGN.md https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/linear.app/DESIGN.md",
   "kind": "file",
   "ask": "Read DESIGN.md and build my settings page in that style.",
-  "stars": 136615,
+  "stars": 140543,
   "section": "design",
   "featured": true
  },
@@ -195,7 +195,7 @@ export const FEATURED = [
   "desc": "Writes a DESIGN.md for your project: a plain-text design system in Google Stitch's format that any coding agent can follow.",
   "cmd": "npx skills add google-labs-code/stitch-skills --skill design-md",
   "ask": "Create a DESIGN.md from my current site's styles.",
-  "stars": 17148,
+  "stars": 18098,
   "section": "design",
   "featured": true
  },
@@ -212,7 +212,7 @@ export const FEATURED = [
    "install": "ui-design@designer-skills"
   },
   "ask": "Use the ui-design skills to define a type scale and spacing system for my app.",
-  "stars": 3628,
+  "stars": 3705,
   "section": "design",
   "featured": true
  },
@@ -225,7 +225,7 @@ export const FEATURED = [
   "desc": "67 ready-made style skills, from bento and neon to enterprise and minimal. Pull one into your project and Claude designs in that style.",
   "cmd": "npx typeui.sh pull bento",
   "ask": "Use the bento style skill to lay out my features section.",
-  "stars": 3932,
+  "stars": 4054,
   "section": "design",
   "featured": true
  },
@@ -242,7 +242,7 @@ export const FEATURED = [
    "install": "dembrandt@dembrandt"
   },
   "ask": "Review my component library for consistency with dembrandt.",
-  "stars": 255,
+  "stars": 260,
   "section": "design",
   "featured": true
  },
@@ -257,7 +257,7 @@ export const FEATURED = [
   "desc": "Ten preset color and font themes Claude can apply to slides, docs, reports and landing pages, or a new theme generated on the spot.",
   "cmd": "npx skills add anthropics/skills --skill theme-factory",
   "ask": "Apply a theme-factory theme to my quarterly report.",
-  "stars": 205437,
+  "stars": 208070,
   "section": "design",
   "featured": true
  },
@@ -272,7 +272,7 @@ export const FEATURED = [
   "desc": "A working example of a brand skill. Fork it, swap in your colors and type, and Claude keeps every artifact on brand.",
   "cmd": "npx skills add anthropics/skills --skill brand-guidelines",
   "ask": "Turn brand-guidelines into a skill for my company's brand.",
-  "stars": 205437,
+  "stars": 208070,
   "section": "design",
   "featured": true
  },
@@ -285,7 +285,7 @@ export const FEATURED = [
   "desc": "20 skills from the maker of Sonner and Vaul: animate, choreograph, gestures, animation reviews, Apple-style design and design-engineering taste.",
   "cmd": "npx skills@latest add emilkowalski/skills",
   "ask": "Find animation opportunities in this page and choreograph them.",
-  "stars": 63478,
+  "stars": 65366,
   "section": "design",
   "featured": true
  },
@@ -303,7 +303,7 @@ export const FEATURED = [
    "install": "gsap-skills@gsap-skills"
   },
   "ask": "Add a ScrollTrigger reveal to the hero with GSAP.",
-  "stars": 19642,
+  "stars": 19954,
   "section": "design",
   "featured": true
  },
@@ -316,7 +316,7 @@ export const FEATURED = [
   "desc": "The small details that make UI feel crafted: animation, typography, icons, hover states, optical alignment, concentric radii, shadows and hit areas.",
   "cmd": "npx skills add jakubkrehel/make-interfaces-feel-better",
   "ask": "Make this card component feel better.",
-  "stars": 4508,
+  "stars": 4622,
   "section": "design",
   "featured": true
  },
@@ -331,7 +331,7 @@ export const FEATURED = [
   "desc": "Native-feeling page and element transitions using React's View Transitions API.",
   "cmd": "npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions",
   "ask": "Add a view transition between the list and detail pages.",
-  "stars": 35609,
+  "stars": 35928,
   "section": "design",
   "featured": true
  },
@@ -346,7 +346,7 @@ export const FEATURED = [
   "desc": "Audits your UI code against Vercel's Web Interface Guidelines: 100+ rules for accessibility, focus, forms, motion and performance.",
   "cmd": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
   "ask": "Review my UI against the web design guidelines.",
-  "stars": 35609,
+  "stars": 35928,
   "section": "design",
   "featured": true
  },
@@ -365,7 +365,7 @@ export const FEATURED = [
    "install": "design@knowledge-work-plugins"
   },
   "ask": "Critique this screen and write the handoff spec.",
-  "stars": 37705,
+  "stars": 38073,
   "section": "design",
   "featured": true
  },
@@ -382,7 +382,7 @@ export const FEATURED = [
    "install": "web-quality-skills@addy-web-quality-skills"
   },
   "ask": "Run a web quality audit on my site and fix the top issues.",
-  "stars": 3182,
+  "stars": 3289,
   "section": "coding",
   "featured": true
  },
@@ -399,7 +399,7 @@ export const FEATURED = [
    "install": "playwright-skill@playwright-skill"
   },
   "ask": "Open localhost:3000, screenshot every page at mobile width and list layout bugs.",
-  "stars": 3349,
+  "stars": 3366,
   "section": "coding",
   "featured": true
  },
@@ -414,7 +414,7 @@ export const FEATURED = [
   "desc": "Anthropic's Playwright toolkit for local web apps: verify behaviour, capture screenshots and read browser logs.",
   "cmd": "npx skills add anthropics/skills --skill webapp-testing",
   "ask": "Test the signup flow on my local app and show me screenshots.",
-  "stars": 205437,
+  "stars": 208070,
   "section": "coding",
   "featured": true
  },
@@ -431,7 +431,7 @@ export const FEATURED = [
    "install": "ux-design@wondelai-skills"
   },
   "ask": "Review this page using Refactoring UI principles.",
-  "stars": 3106,
+  "stars": 3454,
   "section": "design",
   "featured": true
  },
@@ -444,7 +444,7 @@ export const FEATURED = [
   "desc": "Color science on tap: OKLCH and OKLAB, palette generation, APCA and WCAG contrast, and color naming.",
   "cmd": "npx skills add meodai/skill.color-expert",
   "ask": "Build an accessible OKLCH palette from my brand blue.",
-  "stars": 688,
+  "stars": 702,
   "section": "design",
   "featured": true
  },
@@ -457,7 +457,7 @@ export const FEATURED = [
   "desc": "300+ rules from Apple HIG, Material Design 3 and WCAG 2.2, with one skill per platform from iOS and Android to visionOS and the web.",
   "cmd": "npx skills add ehmo/platform-design-skills",
   "ask": "Check my Android screens against Material Design 3.",
-  "stars": 679,
+  "stars": 699,
   "section": "design",
   "featured": true
  },
@@ -474,7 +474,7 @@ export const FEATURED = [
    "install": "apple-hig-skills@apple-hig-skills"
   },
   "ask": "Audit my iOS app's controls against the HIG.",
-  "stars": 176,
+  "stars": 183,
   "section": "design",
   "featured": true
  },
@@ -492,7 +492,7 @@ export const FEATURED = [
    "install": "chrome-devtools-mcp@claude-plugins-official"
   },
   "ask": "Record a performance trace of my homepage and explain the slow parts.",
-  "stars": 49361,
+  "stars": 49882,
   "section": "coding",
   "featured": true
  },
@@ -507,7 +507,7 @@ export const FEATURED = [
   "desc": "Vercel's rules for fast React and Next.js: rendering, data fetching, bundle size and unnecessary re-renders.",
   "cmd": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices",
   "ask": "Review this Next.js page for performance problems.",
-  "stars": 35609,
+  "stars": 35928,
   "section": "coding",
   "featured": true
  },
@@ -522,7 +522,7 @@ export const FEATURED = [
   "desc": "Component APIs that scale: compound components, slots, and an end to boolean-prop sprawl.",
   "cmd": "npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns",
   "ask": "Refactor my Modal component with composition patterns.",
-  "stars": 35609,
+  "stars": 35928,
   "section": "coding",
   "featured": true
  },
@@ -537,7 +537,7 @@ export const FEATURED = [
   "desc": "Builds with shadcn/ui the intended way: installing, composing and theming components instead of rewriting them.",
   "cmd": "npx skills add google-labs-code/stitch-skills --skill shadcn-ui",
   "ask": "Build a settings form with shadcn/ui components.",
-  "stars": 17148,
+  "stars": 18098,
   "section": "coding",
   "featured": true
  },
@@ -555,7 +555,7 @@ export const FEATURED = [
    "install": "modern-web-guidance@claude-plugins-official"
   },
   "ask": "Use modern CSS features to simplify this layout.",
-  "stars": 49361,
+  "stars": 49882,
   "section": "coding",
   "featured": true
  },
@@ -568,7 +568,7 @@ export const FEATURED = [
   "desc": "13 skills for 3D on the web: scenes, geometry, materials, shaders, lighting, post-processing and React Three Fiber.",
   "cmd": "npx skills add cloudai-x/threejs-skills",
   "ask": "Add an interactive 3D product viewer with Three.js.",
-  "stars": 4954,
+  "stars": 5248,
   "section": "coding",
   "featured": true
  },
@@ -587,7 +587,7 @@ export const FEATURED = [
    "install": "expo@claude-plugins-official"
   },
   "ask": "Build a native-feeling tab layout in my Expo app.",
-  "stars": 4340,
+  "stars": 4408,
   "section": "coding",
   "featured": true
  },
@@ -602,7 +602,7 @@ export const FEATURED = [
   "desc": "Vercel's React Native guidance for performant lists, animations and native-feeling UI.",
   "cmd": "npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills",
   "ask": "Fix the jank in my React Native feed.",
-  "stars": 35609,
+  "stars": 35928,
   "section": "coding",
   "featured": true
  },
@@ -615,7 +615,7 @@ export const FEATURED = [
   "desc": "Callstack's React Native performance and best-practice skills, plus navigation and upgrade guides.",
   "cmd": "npx skills@latest add callstackincubator/agent-skills --skill react-native-best-practices",
   "ask": "Profile and speed up my React Native app's startup.",
-  "stars": 1725,
+  "stars": 1736,
   "section": "coding",
   "featured": true
  },
@@ -632,7 +632,7 @@ export const FEATURED = [
    "install": "swiftui-pro@swiftui-agent-skill"
   },
   "ask": "Review my SwiftUI views with swiftui-pro.",
-  "stars": 6721,
+  "stars": 6777,
   "section": "coding",
   "featured": true
  },
@@ -649,7 +649,7 @@ export const FEATURED = [
    "install": "swiftui-expert@swiftui-expert-skill"
   },
   "ask": "Adopt Liquid Glass in my app's toolbar.",
-  "stars": 3957,
+  "stars": 3974,
   "section": "coding",
   "featured": true
  },
@@ -667,7 +667,7 @@ export const FEATURED = [
    "install": "frontend-slides@frontend-slides"
   },
   "ask": "Make a 10-slide pitch deck for my startup.",
-  "stars": 34016,
+  "stars": 34493,
   "section": "design",
   "featured": true
  },
@@ -684,7 +684,7 @@ export const FEATURED = [
    "install": "visual-explainer@visual-explainer-marketplace"
   },
   "ask": "Explain this pull request as a visual page.",
-  "stars": 11599,
+  "stars": 11749,
   "section": "design",
   "featured": true
  },
@@ -698,7 +698,7 @@ export const FEATURED = [
   "desc": "Make videos with React: product promos, captions, animated maps and renders, all in code.",
   "cmd": "npx skills add remotion-dev/skills",
   "ask": "Make a 20-second promo video of my app with Remotion.",
-  "stars": 8935,
+  "stars": 9383,
   "section": "media",
   "featured": true
  },
@@ -711,7 +711,7 @@ export const FEATURED = [
   "desc": "Hand-drawn Excalidraw diagrams whose shapes mirror the idea: fan-outs, timelines and convergence instead of uniform box grids.",
   "cmd": "npx skills add coleam00/excalidraw-diagram-skill",
   "ask": "Draw our checkout architecture as an Excalidraw diagram.",
-  "stars": 5409,
+  "stars": 5441,
   "section": "design",
   "featured": true
  },
@@ -726,7 +726,7 @@ export const FEATURED = [
   "desc": "Posters and visual art as PNG or PDF, built from a written design philosophy first.",
   "cmd": "npx skills add anthropics/skills --skill canvas-design",
   "ask": "Design a poster for our product launch.",
-  "stars": 205437,
+  "stars": 208070,
   "section": "design",
   "featured": true
  },
@@ -741,7 +741,7 @@ export const FEATURED = [
   "desc": "Generative art with p5.js: seeded randomness, flow fields and parameters you can tune live.",
   "cmd": "npx skills add anthropics/skills --skill algorithmic-art",
   "ask": "Create a generative flow-field background for my hero.",
-  "stars": 205437,
+  "stars": 208070,
   "section": "design",
   "featured": true
  },
@@ -756,7 +756,7 @@ export const FEATURED = [
   "desc": "Multi-component HTML artifacts with React, Tailwind and shadcn/ui, bundled into a single file.",
   "cmd": "npx skills add anthropics/skills --skill web-artifacts-builder",
   "ask": "Build an interactive pricing calculator as a single-file artifact.",
-  "stars": 205437,
+  "stars": 208070,
   "section": "design",
   "featured": true
  },
@@ -774,7 +774,7 @@ export const FEATURED = [
    "install": "playground@claude-plugins-official"
   },
   "ask": "Make a playground to tune the border radius and shadows of my buttons.",
-  "stars": 49361,
+  "stars": 49882,
   "section": "design",
   "featured": true
  },
@@ -792,7 +792,7 @@ export const FEATURED = [
    "install": "figma@claude-plugins-official"
   },
   "ask": "Implement this Figma frame as a React component.",
-  "stars": 2486,
+  "stars": 2631,
   "section": "design",
   "featured": true
  },
@@ -806,7 +806,7 @@ export const FEATURED = [
   "desc": "Works with Google Stitch: generate screens, extract a DESIGN.md, and turn designs into React or React Native code.",
   "cmd": "npx skills add google-labs-code/stitch-skills",
   "ask": "Generate a dashboard in Stitch and export it to React.",
-  "stars": 17148,
+  "stars": 18098,
   "section": "design",
   "featured": true
  },
@@ -824,7 +824,7 @@ export const FEATURED = [
    "install": "canva@claude-plugins-official"
   },
   "ask": "Resize my Canva launch post for Instagram and LinkedIn.",
-  "stars": 49361,
+  "stars": 49882,
   "section": "design",
   "featured": true
  },
@@ -842,7 +842,7 @@ export const FEATURED = [
    "install": "mobbin@mobbin"
   },
   "ask": "Find how top apps design paywalls and redesign mine.",
-  "stars": 99,
+  "stars": 120,
   "section": "design",
   "featured": true
  },
@@ -860,7 +860,7 @@ export const FEATURED = [
    "install": "adobe-for-creativity@claude-plugins-official"
   },
   "ask": "Remove the background from these product photos.",
-  "stars": 49361,
+  "stars": 49882,
   "section": "design",
   "featured": true
  },
@@ -880,7 +880,7 @@ export const FEATURED = [
    "install": "superpowers@claude-plugins-official"
   },
   "ask": "Use superpowers to plan and build the settings page with tests.",
-  "stars": 334319
+  "stars": 337851
  },
  {
   "featured": true,
@@ -898,7 +898,7 @@ export const FEATURED = [
    "install": "mattpocock-skills@claude-plugins-official"
   },
   "ask": "Grill me on this plan before we build it.",
-  "stars": 341819
+  "stars": 347146
  },
  {
   "featured": true,
@@ -911,7 +911,7 @@ export const FEATURED = [
   "desc": "Garry Tan's Claude Code setup: opinionated tools that act as CEO, designer, eng manager, QA and release engineer. Needs Bun.",
   "cmd": "git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup",
   "ask": "Use gstack to review my plan as the eng manager.",
-  "stars": 142798
+  "stars": 144026
  },
  {
   "featured": true,
@@ -928,7 +928,7 @@ export const FEATURED = [
    "install": null
   },
   "ask": "Audit this repo's dependencies for supply-chain risk.",
-  "stars": 8700,
+  "stars": 8821,
   "note": "Then open /plugin in Claude Code and pick the security plugins you want."
  },
  {
@@ -943,7 +943,7 @@ export const FEATURED = [
   "desc": "A multi-phase security audit whose findings are independently verified and machine-checked before they reach you.",
   "cmd": "npx skills add https://github.com/cloudflare/security-audit-skill",
   "ask": "Run a security audit on this codebase.",
-  "stars": 83012
+  "stars": 87630
  },
  {
   "featured": true,
@@ -961,7 +961,7 @@ export const FEATURED = [
    "install": "stripe@claude-plugins-official"
   },
   "ask": "Add Stripe subscriptions to my app.",
-  "stars": 2116
+  "stars": 2134
  },
  {
   "featured": true,
@@ -980,7 +980,7 @@ export const FEATURED = [
    "install": "supabase@supabase-agent-skills"
   },
   "ask": "Design the database schema for my app in Supabase.",
-  "stars": 3202
+  "stars": 3238
  },
  {
   "featured": true,
@@ -994,7 +994,7 @@ export const FEATURED = [
   "desc": "Add authentication the right way: email and password, organisations, two-factor auth and security best practices.",
   "cmd": "npx skills add better-auth/skills",
   "ask": "Add login with email, password and 2FA.",
-  "stars": 234
+  "stars": 235
  },
  {
   "featured": true,
@@ -1012,7 +1012,7 @@ export const FEATURED = [
    "install": "sentry-skills@sentry-skills"
   },
   "ask": "Find bugs in my latest changes.",
-  "stars": 1231
+  "stars": 1249
  },
  {
   "featured": true,
@@ -1029,7 +1029,7 @@ export const FEATURED = [
    "install": null
   },
   "ask": "Show me the plugins available and install the Python ones.",
-  "stars": 43318,
+  "stars": 43581,
   "note": "Then open /plugin in Claude Code and choose the plugins for your stack."
  },
  {
@@ -1048,7 +1048,7 @@ export const FEATURED = [
    "install": "hyperframes@hyperframes"
   },
   "ask": "Make a 30-second launch video for my app.",
-  "stars": 96993
+  "stars": 103970
  },
  {
   "featured": true,
@@ -1061,7 +1061,7 @@ export const FEATURED = [
   "desc": "Make videos with Claude Code: script, AI voiceover, music, clips and a final render, all on open-source tools.",
   "cmd": "git clone https://github.com/digitalsamba/claude-code-video-toolkit.git && cd claude-code-video-toolkit",
   "ask": "Make a 60-second product explainer with a voiceover.",
-  "stars": 2971,
+  "stars": 3034,
   "note": "It's a project you open in Claude Code; its README covers the one-time setup."
  },
  {
@@ -1076,7 +1076,7 @@ export const FEATURED = [
   "desc": "Text to speech, speech to text, dubbing, music, sound effects, voice changing and voice agents with ElevenLabs.",
   "cmd": "npx skills add elevenlabs/skills",
   "ask": "Turn this script into a voiceover.",
-  "stars": 614
+  "stars": 626
  },
  {
   "featured": true,
@@ -1090,7 +1090,7 @@ export const FEATURED = [
   "desc": "36 skills for generating images, video, audio and 3D with fal.ai: product photography, characters, commercials and cinematic shots.",
   "cmd": "npx skills add fal-ai-community/skills",
   "ask": "Generate product photos of my mug on a marble table.",
-  "stars": 292
+  "stars": 297
  },
  {
   "featured": true,
@@ -1104,7 +1104,7 @@ export const FEATURED = [
   "desc": "Multimodal skills from MiniMax: music generation, images, vision, GIF stickers, slides and office documents.",
   "cmd": "npx skills add MiniMax-AI/skills",
   "ask": "Compose a 30-second background track for my video.",
-  "stars": 13975
+  "stars": 14017
  },
  {
   "featured": true,
@@ -1122,7 +1122,7 @@ export const FEATURED = [
    "install": "baoyu-skills@baoyu-skills"
   },
   "ask": "Make a cover image for my blog post.",
-  "stars": 28272
+  "stars": 28421
  },
  {
   "featured": true,
@@ -1135,7 +1135,7 @@ export const FEATURED = [
   "desc": "Viral animated story shorts with 2D characters in a 3D world, built with three.js and Remotion.",
   "cmd": "npx skills add mromidev/claude-animated-shorts",
   "ask": "Make a 20-second animated short about a cat who learns to code.",
-  "stars": 6473
+  "stars": 6999
  },
  {
   "featured": true,
@@ -1153,7 +1153,7 @@ export const FEATURED = [
    "install": "marketing-skills@marketingskills"
   },
   "ask": "Audit my homepage for conversion and rewrite the hero.",
-  "stars": 64948
+  "stars": 66324
  },
  {
   "featured": true,
@@ -1170,7 +1170,7 @@ export const FEATURED = [
    "install": "claude-seo@agricidaniel-claude-seo"
   },
   "ask": "Run a full SEO audit on my site.",
-  "stars": 35039
+  "stars": 35842
  },
  {
   "featured": true,
@@ -1183,7 +1183,7 @@ export const FEATURED = [
   "desc": "Get found in AI answers: optimise your site for ChatGPT, Perplexity and Google AI Overviews, plus classic SEO.",
   "cmd": "git clone https://github.com/zubair-trabzada/geo-seo-claude.git && cd geo-seo-claude && ./install.sh",
   "ask": "Check how visible my site is in AI search.",
-  "stars": 12185
+  "stars": 12318
  },
  {
   "featured": true,
@@ -1196,7 +1196,7 @@ export const FEATURED = [
   "desc": "77 open-source marketing skills covering SEO, content, social, email, ads and growth experiments.",
   "cmd": "npx skills add OpenClaudia/openclaudia-skills",
   "ask": "Plan a month of LinkedIn content for my product.",
-  "stars": 764
+  "stars": 772
  },
  {
   "featured": true,
@@ -1209,7 +1209,7 @@ export const FEATURED = [
   "desc": "Direct-response advertising: paid ads, ad creative, offers, funnels and conversion paths.",
   "cmd": "npx skills add realkimbarrett/advertising-skills",
   "ask": "Write five Meta ad variations for my course.",
-  "stars": 793
+  "stars": 795
  },
  {
   "featured": true,
@@ -1222,7 +1222,7 @@ export const FEATURED = [
   "desc": "Plans, writes and audits email marketing, from the founder of SmartrMail.",
   "cmd": "npx skills add CosmoBlk/email-marketing-bible",
   "ask": "Write a 5-email welcome sequence for my store.",
-  "stars": 393
+  "stars": 397
  },
  {
   "featured": true,
@@ -1240,7 +1240,7 @@ export const FEATURED = [
    "install": "document-skills@anthropic-agent-skills"
   },
   "ask": "Turn this data into a formatted Excel report.",
-  "stars": 205437
+  "stars": 208070
  },
  {
   "featured": true,
@@ -1258,7 +1258,7 @@ export const FEATURED = [
    "install": null
   },
   "ask": "Install the finance plugin and review this budget.",
-  "stars": 37705,
+  "stars": 38073,
   "note": "Then open /plugin in Claude Code and pick the plugins for your role."
  },
  {
@@ -1276,7 +1276,7 @@ export const FEATURED = [
    "install": "pm-discover@pm-skills"
   },
   "ask": "Help me run discovery interviews for a new feature.",
-  "stars": 8299
+  "stars": 8372
  },
  {
   "featured": true,
@@ -1293,7 +1293,7 @@ export const FEATURED = [
    "install": "pm-execution@pm-skills"
   },
   "ask": "Write a PRD for this feature.",
-  "stars": 28595
+  "stars": 28762
  },
  {
   "featured": true,
@@ -1306,7 +1306,7 @@ export const FEATURED = [
   "desc": "Turn Claude into a research scientist: 170+ skills for biology, chemistry, data analysis and literature review.",
   "cmd": "npx skills add K-Dense-AI/scientific-agent-skills",
   "ask": "Summarise the recent literature on CRISPR delivery methods.",
-  "stars": 59848
+  "stars": 60554
  },
  {
   "featured": true,
@@ -1320,7 +1320,7 @@ export const FEATURED = [
   "desc": "Work with Gmail, Drive, Docs, Sheets and Calendar through the Google Workspace CLI.",
   "cmd": "npx skills add https://github.com/googleworkspace/cli",
   "ask": "Summarise my unread emails from today.",
-  "stars": 32656
+  "stars": 32775
  },
  {
   "featured": true,
@@ -1333,6 +1333,6 @@ export const FEATURED = [
   "desc": "Runs a decision past five AI advisors who review each other's answers before giving you a verdict.",
   "cmd": "npx skills add aiwithremy/claude-skills-llm-council",
   "ask": "Should I raise money or bootstrap? Ask the council.",
-  "stars": 3505
+  "stars": 3605
  }
 ];
