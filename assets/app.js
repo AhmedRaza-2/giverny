@@ -17,12 +17,8 @@
   const secLabel = {}, catLabel = {};
   const byId = new Map(); // every skill shown so far, for copy and details
 
-  /* ---------------- access (decided by the server only) ---------------- */
-  // Nothing in this file can unlock a skill. Prompts and commands only come from /api/reveal,
-  // which checks the GitHub sign-in, star and follow on every request.
-  const auth = { loaded: false, configured: true, signedIn: false, login: null, following: false, starred: false, unlocked: false, requireFollow: true, error: null };
-  const isLocked = () => !auth.unlocked;
-  const shown = new Map(); // commands already revealed, for display in open rows only
+  // Install commands are retrieved from the public reveal API.
+  const shown = new Map();
 
   async function api(path) {
     let r;
@@ -36,54 +32,6 @@
     }
     return body;
   }
-
-  // Remember (in this browser only) that this visitor had unlocked, so if they later unfollow or unstar
-  // we can tell them why copying is locked again, even on their next visit.
-  const UNLOCKED_KEY = "giverny.unlocked";
-  let hadAccess = (() => { try { return localStorage.getItem(UNLOCKED_KEY) === "1"; } catch { return false; } })();
-  const rememberAccess = v => { hadAccess = v; try { v ? localStorage.setItem(UNLOCKED_KEY, "1") : localStorage.removeItem(UNLOCKED_KEY); } catch {} };
-
-  function applyAuth(b) {
-    const was = auth.unlocked;
-    if (b && typeof b.signedIn === "boolean") {
-      for (const k of ["configured", "signedIn", "login", "following", "starred", "unlocked", "requireFollow"]) if (k in b) auth[k] = b[k];
-    }
-    auth.loaded = true;
-    if (!auth.unlocked) shown.clear();
-    if (!was && auth.unlocked) track("unlocked", {});
-    updateChrome();
-    if (was !== auth.unlocked) render();
-    if (auth.unlocked) { if (!hadAccess) rememberAccess(true); }
-    else if (hadAccess && auth.signedIn && !auth.error) { rememberAccess(false); lostAccess(); }
-  }
-
-  let lastStatus = 0;
-  async function refreshStatus() {
-    lastStatus = Date.now();
-    try { auth.error = null; applyAuth(await api("/api/status")); }
-    catch (e) { auth.error = e.message; applyAuth(e.body); }
-    return auth;
-  }
-
-  // Back to the starting state: every copy button locked, commands hidden, and the unlock popup explaining what changed.
-  function lostAccess() {
-    const noFollow = auth.requireFollow && !auth.following, noStar = !auth.starred;
-    const what = noFollow && noStar ? `unfollowed @${OWNER} and removed your star` : noFollow ? `unfollowed @${OWNER}` : "removed your star from the repo";
-    const fix = noFollow && noStar ? "Follow and star again" : noFollow ? `Follow @${OWNER} again` : "Star the repo again";
-    track("access_lost", { following: auth.following, starred: auth.starred });
-    toast("Copying is locked again.");
-    openGate(null, `You ${what}, so copying is locked again. ${fix} to unlock every skill.`);
-  }
-
-  // Re-check access when the visitor comes back to the tab (e.g. from GitHub) and every minute while it's open.
-  function recheck(minGap) {
-    if (!auth.signedIn || document.hidden || Date.now() - lastStatus < minGap) return;
-    if ($("#gate").open && !auth.unlocked) return; // the open popup runs its own check
-    refreshStatus();
-  }
-  setInterval(() => recheck(55000), 60000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) recheck(5000); });
-  window.addEventListener("focus", () => recheck(5000));
 
   /* ---------------- formatting ---------------- */
   const fmtStars = n => n >= 1000 ? (n >= 100000 ? Math.round(n / 1000) : (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")) + "k" : String(n);
@@ -100,7 +48,6 @@
 
   const icon = {
     copy: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>',
-    lock: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>',
     check: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>',
     star: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg>'
   };
@@ -137,23 +84,19 @@
   }
 
   function cmdBlock(text, label, kind, state) {
-    const locked = state === "locked";
-    const cls = locked ? "blur" : state === "loading" ? "loading" : "";
-    return `<div class="cmd"><code class="${cls}" ${locked ? 'aria-hidden="true"' : ""}>${esc(text)}</code>` +
-      (state === "loading" ? "" : `<button type="button" data-copy="${kind}" aria-label="${locked ? "Unlock to copy" : "Copy " + esc(label)}">${locked ? "Unlock" : "Copy"}</button>`) + `</div>`;
+    const loading = state === "loading";
+    return `<div class="cmd"><code class="${loading ? "loading" : ""}">${esc(text)}</code>` +
+      (loading ? "" : `<button type="button" data-copy="${kind}" aria-label="Copy ${esc(label)}">Copy</button>`) + `</div>`;
   }
 
   function detailHtml(s) {
     const blocks = [];
     const title = s.kind === "file" ? "Download command" : "Install command";
     const r = shown.get(s.id);
-    if (isLocked()) {
-      blocks.push(`<div><h4>${title}</h4>${cmdBlock("npx skills add ••••••••/••••••••••", "command", "cmd", "locked")}</div>`);
-      blocks.push(`<p class="d-ask">Sign in with GitHub, follow and star to see and copy the install commands.</p>`);
-    } else if (r && r.error) {
-      blocks.push(`<p class="d-ask">Couldn’t check your GitHub access just now. Close this row and open it again to retry.</p>`);
+    if (r && r.error) {
+      blocks.push(`<p class="d-ask">Couldn’t load the install command just now. Close this row and open it again to retry.</p>`);
     } else if (!r) {
-      blocks.push(`<div><h4>${title}</h4>${cmdBlock("Checking your GitHub access…", "command", "cmd", "loading")}</div>`);
+      blocks.push(`<div><h4>${title}</h4>${cmdBlock("Loading install command…", "command", "cmd", "loading")}</div>`);
     } else {
       blocks.push(`<div><h4>${title}</h4>${cmdBlock(r.cmd, "command", "cmd")}</div>`);
       if (r.slash) blocks.push(`<div><h4>Or inside Claude Code</h4>${cmdBlock(r.slash, "plugin commands", "slash")}</div>`);
@@ -167,14 +110,11 @@
   }
 
   function rowHtml(s) {
-    const locked = isLocked();
     const open = openId === s.id;
     const stars = s.repo === OFFICIAL_DIR
       ? `<span class="r-stars dir" title="Listed in Anthropic's official plugin directory">Official directory</span>`
       : `<span class="r-stars" title="${fmtNum(s.stars)} GitHub stars on ${esc(s.repo)}">${icon.star}${fmtStars(s.stars)}</span>`;
-    const primary = locked
-      ? `<button type="button" class="btn locked" data-act="prompt">${icon.lock}<span>Unlock<span class="label-long"> to copy</span></span></button>`
-      : `<button type="button" class="btn" data-act="prompt">${icon.copy}<span>Copy<span class="label-long"> prompt</span></span></button>`;
+    const primary = `<button type="button" class="btn" data-act="prompt">${icon.copy}<span>Copy<span class="label-long"> prompt</span></span></button>`;
     const badges = [
       s.official ? '<span class="badge off" title="Made by the company behind the tool">Official</span>' : "",
       s.featured ? '<span class="badge pick" title="Hand-picked, with a checked install command">Pick</span>' : "",
@@ -206,7 +146,7 @@
     $("#empty").hidden = view.loading || view.error || view.results.length > 0;
     $("#empty-q").textContent = q;
     $("#more").hidden = view.results.length >= view.total || !view.results.length;
-    if (openId && !isLocked() && !shown.has(openId) && byId.has(openId)) loadDetail(openId);
+    if (openId && !shown.has(openId) && byId.has(openId)) loadDetail(openId);
     if (!openId) for (const [k, v] of shown) if (v.error) shown.delete(k);
   }
 
@@ -234,7 +174,7 @@
       view.results = [];
       $("#result-line").textContent = e.message === "no_api" ? "The skill index runs on the live site, giverny-two.vercel.app." : "Couldn’t load skills. Check your connection and try again.";
     } finally {
-      if (seq === reqSeq) { view.loading = false; listEl.classList.remove("loading"); renderTabs(); renderFilters(); render(); renderMeta(); syncUrl(); if (auth.loaded) updateChrome(); field.update(); }
+      if (seq === reqSeq) { view.loading = false; listEl.classList.remove("loading"); renderTabs(); renderFilters(); render(); renderMeta(); syncUrl(); field.update(); }
     }
   }
 
@@ -253,10 +193,8 @@
     try {
       const r = await api(`/api/reveal?id=${encodeURIComponent(id)}`);
       shown.set(id, r);
-      applyAuth(r);
     } catch (e) {
-      if (e.message !== "signin" && e.message !== "locked") shown.set(id, { error: true });
-      denied(e, byId.get(id), true);
+      shown.set(id, { error: true });
     } finally {
       loadingId = null;
       if (openId === id) render();
@@ -308,24 +246,34 @@
     $("#manual-text").select();
   }
   $("#manual-copy").addEventListener("click", async () => {
-    if (await writeText($("#manual-text").value)) { toast("Copied. Paste it into Claude Code."); manual.close(); }
+    if (await writeText($("#manual-text").value)) { toast("Copied. Paste it into Claude Code."); manual.close(); track("copy_manual", {}); showSupport("manual"); }
     else $("#manual-text").select();
   });
 
-  function denied(e, skill, quiet) {
-    const code = e && e.message;
-    if (code === "signin" || code === "locked") {
-      const wasOpen = $("#gate").open;
-      applyAuth(e.body);
-      if ((!quiet || openId) && !( $("#gate").open && !wasOpen )) openGate(skill);
-      return;
-    }
-    if (quiet) return;
-    toast(code === "not_configured" ? "GitHub sign-in isn’t set up on this site yet."
-      : code === "no_api" ? "Copying works on the live site, giverny-two.vercel.app."
-      : code === "rate" ? "GitHub is rate-limiting checks right now. Try again in a minute."
-      : "Couldn’t check your GitHub access. Try again in a moment.");
+  function copyError(e) {
+    toast(e.message === "no_api" ? "Copying works on the live site, giverny-two.vercel.app." : "Couldn’t load the prompt. Check your connection and try again.");
   }
+
+  // Ask for support only once per browser session, after a verified copy.
+  const support = $("#support-card");
+  const supportKey = "giverny.support_seen";
+  let supportSeen = (() => { try { return sessionStorage.getItem(supportKey) === "1"; } catch { return false; } })();
+  function showSupport(kind) {
+    if (supportSeen) return;
+    supportSeen = true;
+    try { sessionStorage.setItem(supportKey, "1"); } catch {}
+    support.hidden = false;
+    track("support_prompt_shown", { kind });
+  }
+  function closeSupport() {
+    support.hidden = true;
+    track("support_prompt_dismissed", {});
+  }
+  $("#support-close").addEventListener("click", closeSupport);
+  $("#support-skip").addEventListener("click", closeSupport);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !support.hidden) closeSupport();
+  });
 
   const copyLabels = { prompt: "Prompt copied. Paste it into Claude Code.", cmd: "Command copied.", slash: "Plugin commands copied. Paste them into Claude Code.", alt: "Command copied." };
 
@@ -348,15 +296,15 @@
     }
     let r;
     try { r = await req; }
-    catch (e) { btn.removeAttribute("aria-busy"); denied(e, s); return; }
+    catch (e) { btn.removeAttribute("aria-busy"); copyError(e); return; }
     btn.removeAttribute("aria-busy");
-    applyAuth(r);
     shown.set(s.id, r);
     if (!copied) copied = await writeText(r[kind]);
     if (!copied) { showManual(r[kind]); return; }
     flash(btn, "Copied");
     toast(copyLabels[kind]);
     track(kind === "prompt" ? "copy_prompt" : "copy_command", { skill: s.id, category: s.cat, kind, searched: !!qEl.value.trim() });
+    showSupport(kind);
   }
 
   listEl.addEventListener("click", e => {
@@ -375,7 +323,6 @@
     }
     const act = e.target.closest("[data-act], [data-copy]");
     if (!act || act.getAttribute("aria-busy")) return;
-    if (isLocked()) { track("locked_click", { skill: s.id }); openGate(s); return; }
     copyFromServer(s, act.dataset.act === "prompt" ? "prompt" : act.dataset.copy, act);
   });
 
@@ -462,10 +409,9 @@
 
   /* ---------------- GitHub links ---------------- */
   document.addEventListener("click", e => {
-    const a = e.target.closest("a[href^='https://github.com'], a[href^='/api/auth/login']");
+    const a = e.target.closest("a[href^='https://github.com']");
     if (!a) return;
     const row = a.closest(".row");
-    if (a.id === "signin-btn") return track("signin_click", {});
     track("github_click", { target: a.id || (row ? "skill_repo" : "link"), skill: row ? row.dataset.id : undefined });
   });
   const ownerUrl = `https://github.com/${OWNER}`;
@@ -477,10 +423,6 @@
   $("#foot-repo").href = repoHome;
   const footOwner = $("#foot-owner");
   footOwner.href = ownerUrl; footOwner.textContent = `Made by @${OWNER}`;
-  $("#follow-btn").href = ownerUrl; $("#follow-btn").textContent = `Follow @${OWNER}`;
-  $("#starrepo-btn").href = repoHome; $("#starrepo-btn").textContent = `Star ${REPO.split("/")[1]}`;
-  $("#signin-btn").href = `/api/auth/login?return=${encodeURIComponent(location.pathname)}`;
-
   (async function starCount() {
     const KEY = "giverny.stars";
     let cached = null;
@@ -497,89 +439,6 @@
     const el = $("#star-count");
     el.textContent = fmtStars(n); el.hidden = false;
   })();
-
-  /* ---------------- gate ---------------- */
-  const gate = $("#gate");
-  const msgEl = $("#gate-msg");
-  const verifyBtn = $("#verify-btn");
-  let lastAuto = 0;
-
-  function setStatus(id, state, text) {
-    const el = $(id);
-    el.dataset.state = state; el.textContent = text;
-    el.closest("li").classList.toggle("ok", state === "ok");
-  }
-  function setMsg(text, kind) { msgEl.textContent = text; msgEl.className = "gate-msg" + (kind ? " " + kind : ""); }
-
-  function paintGate() {
-    const si = $("#signin-btn");
-    if (auth.signedIn) {
-      setStatus("#st-signin", "ok", `@${auth.login}`);
-      si.textContent = "Signed in with GitHub"; si.setAttribute("aria-disabled", "true"); si.style.pointerEvents = "none";
-      setStatus("#st-follow", auth.following ? "ok" : "no", auth.following ? "Following" : "Not yet");
-      setStatus("#st-star", auth.starred ? "ok" : "no", auth.starred ? "Starred" : "Not yet");
-    } else {
-      setStatus("#st-signin", "idle", "Not signed in");
-      si.textContent = "Sign in with GitHub"; si.removeAttribute("aria-disabled"); si.style.pointerEvents = "";
-      setStatus("#st-follow", "idle", "After sign-in");
-      setStatus("#st-star", "idle", "After sign-in");
-    }
-    $("#follow-btn").closest("li").hidden = !auth.requireFollow;
-  }
-
-  function gateMessage() {
-    if (!auth.configured) return setMsg("GitHub sign-in isn’t set up on this site yet.", "err");
-    if (auth.error === "no_api") return setMsg("Unlocking works on the live site, giverny-two.vercel.app.", "err");
-    if (auth.error && auth.error !== "signin") return setMsg("Couldn’t reach GitHub to check. Try again in a moment.", "err");
-    if (!auth.signedIn) return setMsg("Start by signing in with GitHub. You’ll come straight back here.");
-    if (auth.unlocked) return setMsg(`Unlocked. Thanks, @${auth.login}.`, "ok");
-    if (!auth.starred && !auth.following && auth.requireFollow) return setMsg("Now follow and star, then come back to this tab. We check again automatically.");
-    if (!auth.starred) return setMsg("Now star the repo and come back to this tab.");
-    return setMsg(`Starred. Now follow @${OWNER} and come back to this tab.`);
-  }
-
-  function openGate(skill, lede) {
-    const total = fmtNum(view.all || 0);
-    $("#gate-lede").textContent = lede || `${skill ? `To copy “${skill.name}” and all ${total} skills,` : `To copy all ${total} skills,`} sign in with GitHub, ${auth.requireFollow ? `follow @${OWNER} and ` : ""}star the repo. It’s free. We check this every time you copy.`;
-    track("gate_open", { skill: skill ? skill.id : undefined, signed_in: auth.signedIn });
-    paintGate(); gateMessage();
-    if (!gate.open) { if (typeof gate.showModal === "function") gate.showModal(); else gate.setAttribute("open", ""); }
-    (auth.signedIn ? (auth.following || !auth.requireFollow ? $("#starrepo-btn") : $("#follow-btn")) : $("#signin-btn")).focus();
-  }
-  document.querySelectorAll("[data-open-gate]").forEach(b => b.addEventListener("click", () => openGate()));
-
-  async function checkNow(auto) {
-    verifyBtn.disabled = true; verifyBtn.textContent = "Checking GitHub…";
-    await refreshStatus();
-    verifyBtn.disabled = false; verifyBtn.textContent = "Check again";
-    paintGate(); gateMessage();
-    track("unlock_check", { following: auth.following, starred: auth.starred, auto: !!auto });
-    if (auth.unlocked) setTimeout(() => { if (gate.open) gate.close(); toast("Every skill is unlocked."); }, 900);
-  }
-  verifyBtn.addEventListener("click", () => checkNow(false));
-  // Coming back from the GitHub tab re-checks without a click.
-  window.addEventListener("focus", () => {
-    if (!gate.open || !auth.signedIn || auth.unlocked) return;
-    if (Date.now() - lastAuto < 4000) return;
-    lastAuto = Date.now();
-    setTimeout(() => checkNow(true), 600);
-  });
-
-  function updateChrome() {
-    const bar = $("#launch");
-    const me = $("#me");
-    me.hidden = !auth.signedIn;
-    $("#me-login").textContent = auth.signedIn ? `@${auth.login}` : "";
-    if (auth.unlocked || !auth.loaded) { bar.hidden = true; }
-    else {
-      $("#launch-text").textContent = auth.signedIn
-        ? `Signed in as @${auth.login}. ${auth.requireFollow ? "Follow and star" : "Star the repo"} on GitHub to finish unlocking.`
-        : `Sign in with GitHub, ${auth.requireFollow ? "follow and star" : "star the repo"} to copy any ${view.all ? `of the ${fmtNum(view.all)} skills` : "skill"}.`;
-      bar.querySelector("[data-open-gate]").textContent = auth.signedIn ? "Finish unlocking" : "Unlock";
-      bar.hidden = false;
-    }
-    if (gate.open) { paintGate(); gateMessage(); }
-  }
 
   /* ---------------- the skill field: one dot per skill, lit by your search ---------------- */
   const field = (() => {
@@ -689,17 +548,4 @@
     load(false);
   })();
 
-  const signin = params.get("signin");
-  if (signin) {
-    params.delete("signin");
-    history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params : "") + location.hash);
-  }
-  refreshStatus().then(() => {
-    if (signin === "ok") {
-      track("signed_in", { unlocked: auth.unlocked });
-      if (auth.unlocked) toast(`Signed in as @${auth.login}. Every skill is unlocked.`);
-      else openGate();
-    } else if (signin === "cancelled") toast("Sign-in was cancelled.");
-    else if (signin === "failed" || signin === "expired") toast("Sign-in didn’t finish. Try again.");
-  });
 })();

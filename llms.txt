@@ -11,7 +11,7 @@ Claude skills are folders of instructions, scripts and resources that Claude loa
 - One command in a terminal: `npx skills add owner/repo --skill skill-name`
 - As a Claude Code plugin: `/plugin marketplace add owner/repo` then `/plugin install plugin@marketplace`
 - By hand: copy the skill folder into `~/.claude/skills/`
-- On Giverny: sign in with GitHub, copy the skill's prompt, paste it into Claude Code.
+- On Giverny: copy the skill's prompt, paste it into Claude Code.
 
 ## Free tools
 

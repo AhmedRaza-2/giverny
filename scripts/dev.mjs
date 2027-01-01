@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Local server that mirrors Vercel: static files from the project root, /api/* from the api/ folder.
-// Usage: GITHUB_CLIENT_ID=... GITHUB_CLIENT_SECRET=... SESSION_SECRET=... node scripts/dev.mjs [port]
+// Usage: node scripts/dev.mjs [port]
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const port = Number(process.argv[2] || process.env.PORT || 3000);
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain", ".mjs": "text/javascript; charset=utf-8", ".woff2": "font/woff2", ".wasm": "application/wasm", ".pfb": "application/octet-stream", ".bcmap": "application/octet-stream", ".ttf": "font/ttf", ".mp4": "video/mp4", ".m3u8": "application/vnd.apple.mpegurl", ".ts": "video/mp2t", ".m4s": "video/iso.segment", ".aac": "audio/aac", ".pdf": "application/pdf" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain", ".mjs": "text/javascript; charset=utf-8", ".woff2": "font/woff2", ".wasm": "application/wasm", ".pfb": "application/octet-stream", ".bcmap": "application/octet-stream", ".ttf": "font/ttf", ".mp4": "video/mp4", ".m3u8": "application/vnd.apple.mpegurl", ".ts": "video/mp2t", ".m4s": "video/iso.segment", ".aac": "audio/aac", ".pdf": "application/pdf" };
 
 // Apply vercel.json rewrites (":param" segments) so pretty URLs work locally like on Vercel.
 const vercel = JSON.parse(await readFile(join(root, "vercel.json"), "utf8").catch(() => "{}"));

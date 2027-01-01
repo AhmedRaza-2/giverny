@@ -43,11 +43,10 @@ The key is public by design (it can only send events, not read them), so committ
 | `skill_open` | A skill row is expanded | `skill`, `category` |
 | `search` | A search settles for a second | `query`, `results` |
 | `filter` | A category chip is clicked | `category` |
-| `locked_click` | Someone clicks a locked skill | `skill` |
-| `gate_open` | The unlock dialog opens | `skill`, `gate_on` |
-| `unlock_check` | The follow and star check runs | `following`, `starred`, `auto` |
-| `unlocked` | A visitor unlocks everything | `gate_on` |
-| `unlock_error` | The check fails | `reason` |
+| `support_prompt_shown` | Optional support card appears after a verified copy | `kind` |
+| `support_prompt_dismissed` | Visitor dismisses the card | — |
+| `support_click` | Visitor clicks a social link | `target`, `placement` |
+| `copy_manual` | Automatic copy failed; manual Copy succeeds | — |
 | `github_click` | Any GitHub link is clicked | `target`, `skill` |
 
 GitHub usernames are never sent. Visitors stay anonymous.
@@ -56,7 +55,7 @@ GitHub usernames are never sent. Visitors stay anonymous.
 
 - **Top skills:** Insights, then Trends, event `copy_prompt`, breakdown by `skill`.
 - **Launch traffic:** Web analytics tab, then filter by UTM source (`instagram`, `linkedin`).
-- **Unlock funnel:** Insights, then Funnels: `$pageview`, then `gate_open`, then `unlock_check`, then `unlocked`.
+- **Support funnel:** Insights, then Funnels: `$pageview`, then `copy_prompt`, then `support_prompt_shown`, then `support_click` (filter by target and placement). Clicks are not confirmed stars; verify actual stars on GitHub.
 - **What people want but can't find:** Trends on `search` broken down by `query`, filtered to `results = 0`. This is your list of skills to add next.
 
 ## 3. GitHub (who followed and starred)

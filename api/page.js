@@ -63,7 +63,7 @@ function sectionPage(res, sec) {
   const best = top.slice(0, 3).map(x => x.name);
   const qas = [
     [`What are the best Claude skills for ${lower(s.label)}?`, `Popular picks are ${listNames(best)}. Giverny lists ${fmt(counts[sec])} ${lower(s.label)} skills for Claude Code, ranked by editor picks and GitHub popularity.`],
-    [`How do I install a Claude ${lower(s.label)} skill?`, "Open the skill on Giverny, sign in with GitHub, copy its install prompt and paste it into Claude Code. Claude runs the install command and confirms the skill loaded."]
+    [`How do I install a Claude ${lower(s.label)} skill?`, "Open the skill on Giverny, copy its install prompt and paste it into Claude Code. Claude runs the install command and confirms the skill loaded."]
   ];
   const body = `
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/claude-skills">Claude skills</a><span>/</span><span>${esc(s.label)}</span></nav>
@@ -114,7 +114,7 @@ function skillPage(res, s) {
   const manual = s.path ? `clone <a href="https://github.com/${esc(s.repo)}">${esc(s.repo)}</a> and copy the <code>${esc(s.path)}</code> folder into <code>~/.claude/skills/</code>` : `clone <a href="https://github.com/${esc(s.repo)}">${esc(s.repo)}</a> and follow its README`;
   const qas = [
     [`What is the ${s.name} Claude skill?`, `${s.name} is a Claude skill by ${s.by}. ${s.desc}`],
-    [`How do I install ${s.name} in Claude Code?`, `On Giverny, sign in with GitHub, copy the ${s.name} install prompt and paste it into Claude Code; Claude runs the install command from ${s.repo} for you. You can also install it by hand from https://github.com/${s.repo}.`],
+    [`How do I install ${s.name} in Claude Code?`, `On Giverny, copy the ${s.name} install prompt and paste it into Claude Code; Claude runs the install command from ${s.repo} for you. You can also install it by hand from https://github.com/${s.repo}.`],
     [`Is ${s.name} free?`, `Yes. ${s.name} is open source on GitHub (${s.repo}); check the repo’s license for terms.`]
   ];
   const body = `
@@ -125,7 +125,7 @@ function skillPage(res, s) {
 <div class="prose">
 <h2>What ${esc(s.name)} does</h2><p>${esc(about)}</p>
 <h2>How to install ${esc(s.name)} in Claude Code</h2>
-<p>Giverny gives you a ready prompt with the exact install command from <a href="${esc(repoUrl(s))}">${esc(s.repo)}</a>. Sign in with GitHub, copy the prompt and paste it into Claude Code; Claude installs the skill and confirms it loaded. To install by hand, ${manual}.</p>
+<p>Giverny gives you a ready prompt with the exact install command from <a href="${esc(repoUrl(s))}">${esc(s.repo)}</a>. Copy the prompt and paste it into Claude Code; Claude installs the skill and confirms it loaded. To install by hand, ${manual}.</p>
 <h2>How to use it</h2><p>Once installed, Claude loads ${esc(s.name)} on its own whenever your request matches what the skill does. You can also ask for it by name, for example: “${esc(s.ask || `Use the ${s.skill || s.name} skill on my project.`)}”</p>
 <h2>More Claude skills for ${esc(lower(c.label))}</h2></div>
 <ul class="cards">${related.map(card).join("")}</ul>`;

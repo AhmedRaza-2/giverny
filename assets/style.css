@@ -353,3 +353,31 @@ code { font: .9em var(--mono); background: var(--line-2); padding: .1em .35em; b
 .site-tabs a { flex: none; text-decoration: none; padding: 8px 15px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); border: 1px solid transparent; transition: background .2s, color .2s; }
 .site-tabs a:hover { color: var(--ink); background: var(--line-2); }
 .site-tabs a[aria-current="page"] { color: var(--primary-ink); background: var(--primary); }
+
+/* ---------- creator links & optional post-copy support ---------- */
+.creator-links { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; padding-left: 12px; border-left: 1px solid var(--line); }
+.creator-icon, .creator-linkedin { height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); text-decoration: none; transition: border-color .2s, transform .2s var(--ease); }
+.creator-icon { width: 38px; }
+.creator-icon svg, .creator-linkedin svg { width: 18px; height: 18px; flex-shrink: 0; }
+.creator-linkedin svg { color: #0A66C2; }
+.creator-links a:hover { transform: translateY(-2px); border-color: var(--focus); }
+.creator-avatar { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; background: var(--line-2); flex-shrink: 0; }
+.support-card { position: fixed; z-index: 65; right: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: min(365px, calc(100vw - 32px)); max-height: calc(100dvh - 36px); overflow: auto; padding: 20px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--surface); box-shadow: var(--shadow), 0 20px 60px -28px rgba(10,15,31,.6); }
+.support-card[hidden] { display: none; }
+.support-card:not([hidden]) { animation: pop .25s var(--ease); }
+.support-close { position: absolute; top: 8px; right: 8px; }
+.support-head { display: flex; align-items: center; gap: 10px; padding-right: 24px; }
+.support-head .creator-avatar { width: 44px; height: 44px; box-shadow: 0 0 0 2px var(--line); }
+.support-eyebrow { margin: 0 0 4px; color: var(--ink-3); font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+.support-head h2 { margin: 0; font: 600 15px/1.4 var(--display); letter-spacing: -.02em; }
+.support-card > p { margin: 13px 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+.support-actions { display: grid; grid-template-columns: 1fr; gap: 7px; }
+.support-actions .btn { justify-content: center; text-decoration: none; font-size: 13px; }
+.support-actions svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+.support-actions .btn-primary svg { fill: #FFB020; }
+.support-follow { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--ink-2); font-size: 12.5px; text-decoration: none; }
+.support-follow:hover, .support-skip:hover { text-decoration: underline; }
+.support-skip { display: block; margin: 9px auto 0; padding: 3px 8px; background: none; border: 0; color: var(--ink-3); font-size: 12px; cursor: pointer; }
+@media (max-width: 760px) { .top-nav { gap: 8px; } .creator-links { border: 0; padding-left: 0; gap: 5px; } .creator-icon, .creator-linkedin { height: 34px; padding: 0 5px; } .creator-icon { width: 34px; } .creator-avatar { width: 24px; height: 24px; } .creator-icon svg, .creator-linkedin svg { width: 16px; height: 16px; } }
+@media (max-width: 420px) { .top { gap: 8px; } .brand { gap: 6px; font-size: 17px; } .star-btn { gap: 4px; padding: 6px 8px; font-size: 12px; } .star-count { padding-left: 4px; } .creator-links { gap: 4px; } .creator-linkedin { gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .support-card:not([hidden]) { animation: none; } .creator-links a { transition: none; } }

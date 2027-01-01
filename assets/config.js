@@ -2,14 +2,11 @@
  * Giverny settings. This is the only file you need to edit to launch.
  */
 window.GIVERNY_CONFIG = {
-  // Your GitHub username. Visitors follow this account to unlock.
+  // Your GitHub username. Visitors can optionally follow this account.
   owner: "AhmedRaza-2",
 
-  // The repository visitors star to unlock (owner/name).
+  // The repository visitors can optionally star (owner/name).
   repo: "AhmedRaza-2/giverny",
-
-  // Unlocking is enforced on the server (api/), which checks GitHub on every copy.
-  // The owner and repo it checks are set there too (GIVERNY_OWNER / GIVERNY_REPO env vars on Vercel).
 
   // Stats. See ANALYTICS.md for the two-minute setup.
   analytics: {

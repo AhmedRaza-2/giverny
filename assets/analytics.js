@@ -50,5 +50,10 @@
     } catch { /* analytics must never break the page */ }
   }
 
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-support-target]");
+    if (a) track("support_click", { target: a.dataset.supportTarget, placement: a.closest("#support-card") ? "post_copy" : "header" });
+  });
+
   window.giverny = Object.assign(window.giverny || {}, { track });
 })();

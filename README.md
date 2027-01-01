@@ -24,7 +24,7 @@
 ```
 data/sources.json ──► scripts/index-skills.mjs ──► api/_index.js ─┐
  (repos to read)      (reads every SKILL.md)       (auto index)    ├─► api/_skills.js ─► /api/search  (results, no commands)
-                                                    api/_featured.js ┘                  ─► /api/reveal  (commands, after GitHub check)
+                                                    api/_featured.js ┘                  ─► /api/reveal  (public commands)
                                                     (hand-written picks)
 ```
 
@@ -91,55 +91,24 @@ Each **Copy prompt** button gives Claude Code everything it needs:
 No build step. The dev server runs the API the same way Vercel does:
 
 ```bash
-GITHUB_CLIENT_ID=... GITHUB_CLIENT_SECRET=... SESSION_SECRET=... node scripts/dev.mjs 3000
+node scripts/dev.mjs 3000
 ```
-
-For local sign-in, make a second OAuth app with callback `http://localhost:3000/api/auth/callback`.
 
 ## Deploy
 
-Vercel: import the repo with framework preset **Other**, no build command, and `./` as the output directory. Then do the one-time setup under Unlocking.
+Vercel: import the repo with framework preset **Other**, no build command, and `./` as the output directory.
 
 ## Analytics
 
 See [ANALYTICS.md](ANALYTICS.md) for visits, clicks and copies.
 
-## Unlocking (strict)
+## Free copying and optional support
 
-Every skill is locked until a visitor signs in with GitHub, follows the owner and stars the repo.
+No GitHub sign-in, follow or star is required to use Giverny. Copy any skill's prompt or install command directly. After the first successful copy in a browser session, a dismissible support card links to the repository, the maker's GitHub and LinkedIn. Stars and follows are completely optional.
 
-- **Real identity.** Visitors sign in with GitHub OAuth (no scopes, public profile only), so nobody can claim someone else's username.
-- **Checked on every copy.** `/api/reveal` asks GitHub live, each time, whether the signed-in user stars the repo and follows the owner. Un-star or un-follow and the next copy is refused.
-- **Nothing to copy in the page.** Install commands and prompts live only on the server (`api/`). Search results carry names and descriptions only.
-- **Sessions** are AES-256-GCM encrypted, HttpOnly, SameSite=Lax cookies. Sign-in uses a CSRF state check and refuses open redirects.
+Search results stay compact: the public `/api/reveal` endpoint retrieves the selected skill's commands. GitHub Pages cannot run this API; use the Vercel deployment.
 
-### One-time setup (Vercel)
-
-1. **Create a GitHub OAuth app** at https://github.com/settings/applications/new
-   - Application name: `Giverny`
-   - Homepage URL: `https://giverny-two.vercel.app`
-   - Authorization callback URL: `https://giverny-two.vercel.app/api/auth/callback`
-   - Click **Register application**, copy the **Client ID**, then **Generate a new client secret** and copy it.
-2. **Add environment variables** in Vercel (Project, then Settings, then Environment Variables):
-
-   | Name | Value |
-   |---|---|
-   | `GITHUB_CLIENT_ID` | the Client ID |
-   | `GITHUB_CLIENT_SECRET` | the client secret |
-   | `SESSION_SECRET` | any random string, 32+ characters (e.g. `openssl rand -base64 48`) |
-   | `GIVERNY_OWNER` | optional, defaults to `AhmedRaza-2` |
-   | `GIVERNY_REPO` | optional, defaults to `AhmedRaza-2/giverny` |
-   | `GIVERNY_REQUIRE_FOLLOW` | optional, set to `false` to require the star only |
-
-3. **Redeploy** (Deployments, then the latest one, then Redeploy).
-
-Until these are set, the site loads and browses fine, but copying says sign-in isn't set up. GitHub Pages can't run the API, so use the Vercel deployment.
-
-### Editing skills
-
-Hand-written picks live in `api/_featured.js`; everything else comes from the indexer. Run `node scripts/test-gate.mjs` to test search and the whole unlock flow against a fake GitHub.
-
-The original skill repos are public, and so is this repo's source. The gate controls Giverny's one-click copy, not the open-source skills themselves.
+Hand-written picks live in `api/_featured.js`; everything else comes from the indexer. Run `npm test` to check the public copy flow, support prompt, search and tools.
 
 ## Settings
 
