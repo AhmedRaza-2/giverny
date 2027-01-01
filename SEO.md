@@ -8,12 +8,16 @@ These are qualitative search-result and intent observations, not measured monthl
 
 | Search intent | Target page | What a visitor gets |
 |---|---|---|
-| Claude Code skills directory, Agent Skills directory, free Claude Code skills | /claude-skills and / | Searchable catalog with source and install routes |
+| Claude Code skills directory, Agent Skills directory, free Claude Code skills, Claude skills marketplace, where to find Claude skills, list of Claude skills | /claude-skills and / | Searchable directory with scope, free access, independent-vs-official distinction, source and install routes |
 | best Claude Code skills 2027, top Claude skills by task | /guides/best-claude-code-skills-2027 | Editorial picks, a use-case comparison, examples and checks |
 | how to install Claude Code skills, SKILL.md, npx skills add, Claude skills vs plugins vs MCP | /guides/how-to-install-claude-code-skills | Three install approaches, scope, safety and official references |
 | Claude UI design skills, frontend skills, coding skills, DevOps and cloud skills, SEO skills | /claude-skills/<section>/<category> | Actual categorized skills, crawlable numbered pages and source links |
 | specific skill name + Claude Code install | /skills/<id> | Original source, public command, example and context |
 | new Claude Code skills, updated agent skills | /updates | Dated index change counts and named examples |
+
+## Additional query research
+
+January 1 search-result review found the official Claude unified directory, independent Agent Skills directories, cross-agent SKILL.md installation resources, and editorial 2027 lists. These show four distinct intents: discovery, official marketplace navigation, compatibility/installation, and editorial selection. The homepage answers discovery directly, distinguishes Giverny from Anthropic, and links to the two practical guides. Avoid unsupported “all skills”, “largest”, or “best” claims about coverage or performance; users can verify the current count and original source. No reliable query volumes are available without a keyword-planning account.
 
 ## Search readiness
 

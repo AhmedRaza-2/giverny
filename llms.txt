@@ -1,6 +1,10 @@
 # Giverny: Claude Skills Directory
 
-> Giverny is a searchable directory of 11,745 free, open-source Claude skills (Agent Skills / SKILL.md) for Claude Code, collected from 315 public GitHub repos and refreshed weekly. Each skill page explains what the skill does and how to install it; on the site, people copy one prompt and Claude Code installs the skill.
+> Giverny is a searchable directory of 11,745 Claude Code skills (Agent Skills / SKILL.md) from 315 public GitHub repos and refreshed weekly. Each skill page explains what the skill does and how to install it; on the site, people copy one prompt and Claude Code installs the skill.
+
+## Where can I find Claude Code skills?
+
+[Browse the Giverny directory](https://giverny-two.vercel.app/claude-skills) to discover public GitHub skills by name, task or category. Browsing and copying install prompts are free without an account. Giverny is independent, not the official Claude marketplace, and the index cannot include all private or unpublished skills. Check source licensing and tool compatibility.
 
 ## What are Claude skills?
 

@@ -75,7 +75,11 @@ const top = (sec, n) => search({ section: sec, limit: n }).results;
 const line = s => `- [${s.name}](${url.skill(s.id)}): ${s.desc} (by ${s.by})`;
 const llms = `# Giverny: Claude Skills Directory
 
-> Giverny is a searchable directory of ${fmt(total)} free, open-source Claude skills (Agent Skills / SKILL.md) for Claude Code, collected from ${fmt(repos)} public GitHub repos and refreshed weekly. Each skill page explains what the skill does and how to install it; on the site, people copy one prompt and Claude Code installs the skill.
+> Giverny is a searchable directory of ${fmt(total)} Claude Code skills (Agent Skills / SKILL.md) from ${fmt(repos)} public GitHub repos and refreshed weekly. Each skill page explains what the skill does and how to install it; on the site, people copy one prompt and Claude Code installs the skill.
+
+## Where can I find Claude Code skills?
+
+[Browse the Giverny directory](${url.hub()}) to discover public GitHub skills by name, task or category. Browsing and copying install prompts are free without an account. Giverny is independent, not the official Claude marketplace, and the index cannot include all private or unpublished skills. Check source licensing and tool compatibility.
 
 ## What are Claude skills?
 
@@ -138,6 +142,7 @@ put("jsonld", jsonld({ "@context": "https://schema.org", "@graph": [ORG, WEBSITE
   { "@type": "ItemList", name: "Popular Claude skills", itemListElement: picks.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: url.skill(s.id), name: s.name })) },
   { "@type": "CollectionPage", "@id": `${SITE}/#home`, url: `${SITE}/`, name: "Claude Skills Directory", isPartOf: { "@id": `${SITE}/#website` }, about: { "@type": "Thing", name: "Claude skills" }, dateModified: latest(UPDATED,CONTENT_UPDATED) }] }));
 html = html.replace(/(<title>Claude Skills Directory: )[\d,]+\+?( Claude Code Skills)/, `$1${fmt(Math.floor(total / 1000) * 1000)}+$2`);
+html = html.replace(/Search [\d,]+\+ Claude Code and Agent Skills/g, `Search ${fmt(Math.floor(total / 1000) * 1000)}+ Claude Code and Agent Skills`);
 await writeFile(new URL("index.html", root), html);
 
 /* ---------- IndexNow key ---------- */

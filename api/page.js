@@ -41,18 +41,18 @@ function hub(res) {
   const body = `
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Claude skills</span></nav>
 <div class="page-head"><h1>Claude Skills Directory</h1>
-<p>Browse ${fmt(total)} free Claude skills (Agent Skills) for Claude Code, organised by what they help you do. Every skill comes from a public GitHub repo and installs with one prompt.</p>
+<p>Giverny is an independent, searchable catalog of ${fmt(total)} Claude Code skills and Agent Skills (SKILL.md) from public GitHub repositories. Browse by task, compare sources, and copy install prompts for free without signing in.</p>
 <div class="page-actions"><a class="btn" href="/">Search all skills</a><a class="btn ghost" href="/guides">Read skill guides</a><a class="btn ghost" href="/updates">Latest updates</a></div></div>
 <ul class="sec-grid">${secs}</ul>
 <div class="prose"><h2>What are Claude skills?</h2>
 <p>Claude skills are folders of instructions, scripts and resources that Claude loads when a task needs them. Each one has a <code>SKILL.md</code> file with a name and a description. Claude reads the description, and when your request matches, it loads the full instructions, so a skill can teach Claude specialist work like distinctive UI design, video editing, security audits or SEO.</p>
-<h2>Editor’s picks</h2></div>
+<h2>Where can I find Claude Code skills in one place?</h2><p>Use Giverny to explore public Agent Skills by name or category. The catalog is refreshed weekly but does not include every private or unpublished skill. If you are starting out, see the <a href="/guides/best-claude-code-skills-2027">best Claude Code skills in 2027</a> and <a href="/guides/how-to-install-claude-code-skills">how to install skills</a> guides. Agent Skills can be portable across tools, but commands, permissions and integrations differ; inspect the source before installing.</p><h2>Editor’s picks</h2></div>
 <ul class="cards">${picks.map(card).join("")}</ul>
 ${SECTIONS.map(s => `<div class="prose"><h2><a href="${url.section(s.id)}">${esc(SEC_TITLE[s.id])}</a></h2><p>${esc(SEC_INTRO[s.id])}</p></div>
 <ul class="sec-grid">${s.cats.filter(c => counts[`${s.id}/${c.id}`]).map(c => `<li><a href="${url.cat(s.id, c.id)}" style="--c:${COLOR[s.id]}"><span>${esc(c.label)}</span><small>${fmt(counts[`${s.id}/${c.id}`])}</small></a></li>`).join("")}</ul>`).join("")}`;
   send(res, 200, layout({
     title: `Claude Skills Directory: ${fmt(total)} Claude Code Skills by Category | Giverny`,
-    description: `Browse ${fmt(total)} free Claude skills for design, video, coding, marketing and productivity. Find the best Claude Code skill for any job and install it with one prompt.`,
+    description: `Search ${fmt(total)} Claude Code and Agent Skills from public GitHub repositories. Explore software development, design, marketing and more; copy install prompts for free.`,
     canonical: url.hub(), body,
     ld: [{ "@type": "CollectionPage", name: "Claude Skills Directory", url: url.hub(), isPartOf: { "@id": `${SITE}/#website` } }, itemList(picks, "Editor’s picks"), crumbs([{ name: "Home", url: url.home() }, { name: "Claude skills", url: url.hub() }])]
   }));
