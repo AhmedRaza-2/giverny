@@ -114,7 +114,7 @@ await step("SEO: skill, category, section and directory pages render real HTML w
     assert.match(html, new RegExp(`<h1>${h1}`), `${path} h1`);
     assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+">/, `${path} canonical`);
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
-    assert.ok(!/npx skills add [a-z]/i.test(html.replace(/owner\/repo/g, "")), `${path} leaks an install command`);
+    if (path.startsWith("/skills/")) assert.match(html, /class="skill-command"/, "public install route missing");
   }
   assert.equal((await fetch(SITE + "/skills/not-a-real-skill")).status, 404);
 });
@@ -151,6 +151,17 @@ await step("PDF editor opens a document in the browser and edits export", async 
 await step("video downloader explains that YouTube links can't be downloaded and offers nothing for them", async () => {
   await page.goto(SITE + "/video-downloader"); await page.fill("#vd-input", "https://www.youtube.com/watch?v=abc"); await page.click("#vd-go"); await page.waitForSelector("#vd-list .vi-help");
   assert.equal(await page.locator("#vd-list .opt").count(), 0); assert.match(await page.textContent("#vd-list .vi-help"), /can’t be downloaded here/);
+});
+await step("SEO: guides, update report, pagination and canonicals", async () => {
+  for (const p of ["/guides","/guides/best-claude-code-skills-2027","/guides/how-to-install-claude-code-skills","/updates","/claude-skills/coding/general?page=2"]) {
+    const r=await fetch(SITE+p); const html=await r.text(); assert.equal(r.status,200,p);
+    assert.ok(html.includes("https://giverny-two.vercel.app"+p), "canonical missing "+p);
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+  }
+  assert.equal((await fetch(SITE+"/claude-skills/coding/general?page=99999")).status,404);
+  const sm = await (await fetch(SITE+"/sitemap-content.xml")).text();
+  assert.match(sm,/\/guides\/best-claude-code-skills-2027/);
+  assert.match(sm,/\/claude-skills\/coding\/general\?page=2/);
 });
 await step("no page errors", async () => { assert.deepEqual(errors, []); });
 

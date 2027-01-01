@@ -4,8 +4,9 @@
 import { SKILLS } from "./_skills.js";
 import { search } from "./_search.js";
 import { query } from "./_lib.js";
+import { guidesHub, guidePage, updatesPage } from "./_guides.js";
 import {
-  SITE, SECTIONS, SEC_SLUG, SLUG_SEC, SEC_TITLE, SEC_INTRO, COLOR, url, slug, catSlug, section, catOf,
+  SITE, SECTIONS, SEC_SLUG, SLUG_SEC, SEC_TITLE, SEC_INTRO, COLOR, PAGE_SIZE, url, slug, catSlug, section, catOf,
   esc, fmt, layout, crumbs, faqLd
 } from "./_seo.js";
 
@@ -41,7 +42,7 @@ function hub(res) {
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Claude skills</span></nav>
 <div class="page-head"><h1>Claude Skills Directory</h1>
 <p>Browse ${fmt(total)} free Claude skills (Agent Skills) for Claude Code, organised by what they help you do. Every skill comes from a public GitHub repo and installs with one prompt.</p>
-<div class="page-actions"><a class="btn" href="/">Search all skills</a></div></div>
+<div class="page-actions"><a class="btn" href="/">Search all skills</a><a class="btn ghost" href="/guides">Read skill guides</a><a class="btn ghost" href="/updates">Latest updates</a></div></div>
 <ul class="sec-grid">${secs}</ul>
 <div class="prose"><h2>What are Claude skills?</h2>
 <p>Claude skills are folders of instructions, scripts and resources that Claude loads when a task needs them. Each one has a <code>SKILL.md</code> file with a name and a description. Claude reads the description, and when your request matches, it loads the full instructions, so a skill can teach Claude specialist work like distinctive UI design, video editing, security audits or SEO.</p>
@@ -83,26 +84,37 @@ function sectionPage(res, sec) {
   }));
 }
 
-function catPage(res, sec, cat) {
+function catPage(res, sec, cat, pageValue) {
   const s = section(sec), c = catOf(sec, cat);
-  const top = search({ section: sec, cat, limit: 100 }).results;
-  const best = top.slice(0, 3).map(x => x.name);
+  const total = counts[`${sec}/${cat}`] || 0;
+  const page = pageValue === null ? 1 : Number(pageValue);
+  const pages = Math.ceil(total / PAGE_SIZE);
+  if (!total || !Number.isSafeInteger(page) || page < 1 || page > pages || (pageValue !== null && String(page) !== pageValue)) return notFound(res);
+  const offset = (page - 1) * PAGE_SIZE;
+  const entries = search({ section: sec, cat, offset, limit: PAGE_SIZE }).results;
   const label = c.id === "general" ? `general ${lower(s.label)}` : lower(c.label);
-  const qas = [[`What is the best Claude skill for ${label}?`, `Top picks are ${listNames(best)}. There are ${fmt(counts[`${sec}/${cat}`])} Claude skills for ${label} on Giverny, ranked by editor picks and GitHub popularity.`]];
+  const titleLabel = c.id === "general" ? s.label : c.label;
+  const base = url.cat(sec, cat);
+  const canonical = url.catPage(sec, cat, page);
+  const firstPage = page === 1;
+  const qas = [[`What are some useful Claude skills for ${label}?`, `Editorial picks and popular starting points include ${listNames(entries.slice(0, 3).map(x => x.name))}. Giverny lists ${fmt(total)} Claude skills for ${label}. Repository popularity is a discovery signal, not a quality or security rating.`]];
+  const pagination = pages > 1 ? `<nav class="pagination" aria-label="Skill category pages">${page > 1 ? `<a rel="prev" href="${url.catPage(sec, cat, page - 1)}">← Previous</a>` : ""}${Array.from({length:pages},(_,i)=>i+1).map(p => p===page ? `<span aria-current="page">${p}</span>` : `<a href="${url.catPage(sec, cat, p)}" aria-label="Page ${p}">${p}</a>`).join("")}${page < pages ? `<a rel="next" href="${url.catPage(sec, cat, page + 1)}">Next →</a>` : ""}</nav>` : "";
+  const heading = firstPage ? `Best Claude Skills for ${titleLabel}` : `Claude Skills for ${titleLabel} — Page ${page}`;
   const body = `
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/claude-skills">Claude skills</a><span>/</span><a href="${url.section(sec)}">${esc(s.label)}</a><span>/</span><span>${esc(c.label)}</span></nav>
-<div class="page-head" style="--c:${COLOR[sec]}"><h1>Best Claude Skills for ${esc(c.id === "general" ? s.label : c.label)}</h1>
-<p>${fmt(counts[`${sec}/${cat}`])} Claude Code skills for ${esc(label)}, ranked by editor picks and popularity. Open any skill to see what it does and get its one-prompt install.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/claude-skills">Claude skills</a><span>/</span><a href="${url.section(sec)}">${esc(s.label)}</a><span>/</span>${firstPage ? `<span>${esc(c.label)}</span>` : `<a href="${base}">${esc(c.label)}</a><span>/</span><span>Page ${page}</span>`}</nav>
+<div class="page-head" style="--c:${COLOR[sec]}"><h1>${esc(heading)}</h1>
+<p>${fmt(total)} Claude Code skills for ${esc(label)}. Browse the catalog by editorial picks and repository popularity. Showing ${fmt(offset+1)}–${fmt(offset+entries.length)} of ${fmt(total)}.</p>
 <div class="page-actions"><a class="btn" href="/?tab=${sec}&amp;cat=${cat}">Search these skills</a><a class="btn ghost" href="${url.section(sec)}">All ${esc(lower(s.label))} skills</a></div></div>
-<ul class="cards">${top.map(card).join("")}</ul>
-<div class="prose">${qas.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join("")}<h2>More ${esc(lower(s.label))} categories</h2></div>
+<ul class="cards">${entries.map(card).join("")}</ul>${pagination}
+<div class="prose">${firstPage ? qas.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join("") : ""}<h2>More ${esc(lower(s.label))} categories</h2></div>
 <ul class="sec-grid">${s.cats.filter(x => x.id !== cat && counts[`${sec}/${x.id}`]).map(x => `<li><a href="${url.cat(sec, x.id)}" style="--c:${COLOR[sec]}"><span>${esc(x.label)}</span><small>${fmt(counts[`${sec}/${x.id}`])}</small></a></li>`).join("")}</ul>`;
+  const trail = [{ name: "Home", url: url.home() }, { name: "Claude skills", url: url.hub() }, { name: s.label, url: url.section(sec) }, { name: c.label, url: base }];
+  if (!firstPage) trail.push({name:`Page ${page}`,url:canonical});
   send(res, 200, layout({
-    title: `Best Claude Skills for ${c.id === "general" ? s.label : c.label} (${fmt(counts[`${sec}/${cat}`])}) | Giverny`,
-    description: `The best Claude Code skills for ${label}: ${listNames(best)} and ${fmt(Math.max(0, counts[`${sec}/${cat}`] - 3))} more. Free, open source, one-prompt install.`,
-    canonical: url.cat(sec, cat), body,
-    ld: [{ "@type": "CollectionPage", name: `Claude skills for ${c.label}`, url: url.cat(sec, cat) }, itemList(top.slice(0, 50), `Claude skills for ${c.label}`),
-      crumbs([{ name: "Home", url: url.home() }, { name: "Claude skills", url: url.hub() }, { name: s.label, url: url.section(sec) }, { name: c.label, url: url.cat(sec, cat) }]), faqLd(qas)]
+    title: `${heading} (${fmt(total)}) | Giverny`,
+    description: firstPage ? `Explore ${fmt(total)} Claude Code skills for ${label}: ${listNames(entries.slice(0,3).map(x=>x.name))} and more. Find source links and install prompts.` : `Browse Claude Code skills ${fmt(offset+1)}–${fmt(offset+entries.length)} for ${label}, with descriptions and source links. Page ${page} of ${pages}.`,
+    canonical, body,
+    ld: [{ "@type": "CollectionPage", name: heading, url: canonical }, itemList(entries, heading), crumbs(trail), ...(firstPage ? [faqLd(qas)] : [])]
   }));
 }
 
@@ -115,7 +127,7 @@ function skillPage(res, s) {
   const qas = [
     [`What is the ${s.name} Claude skill?`, `${s.name} is a Claude skill by ${s.by}. ${s.desc}`],
     [`How do I install ${s.name} in Claude Code?`, `On Giverny, copy the ${s.name} install prompt and paste it into Claude Code; Claude runs the install command from ${s.repo} for you. You can also install it by hand from https://github.com/${s.repo}.`],
-    [`Is ${s.name} free?`, `Yes. ${s.name} is open source on GitHub (${s.repo}); check the repo’s license for terms.`]
+    [`Is ${s.name} free?`, `Giverny is free to browse and copy from. The source is public on GitHub (${s.repo}); check its license, dependencies and any provider charges before installing.`]
   ];
   const body = `
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/claude-skills">Claude skills</a><span>/</span><a href="${url.section(s.section)}">${esc(sec.label)}</a><span>/</span><a href="${url.cat(s.section, s.cat)}">${esc(c.label)}</a></nav>
@@ -125,17 +137,19 @@ function skillPage(res, s) {
 <div class="prose">
 <h2>What ${esc(s.name)} does</h2><p>${esc(about)}</p>
 <h2>How to install ${esc(s.name)} in Claude Code</h2>
-<p>Giverny gives you a ready prompt with the exact install command from <a href="${esc(repoUrl(s))}">${esc(s.repo)}</a>. Copy the prompt and paste it into Claude Code; Claude installs the skill and confirms it loaded. To install by hand, ${manual}.</p>
+${s.cmd ? `<p>Install route listed in the catalog (review the original instructions first):</p><pre class="skill-command"><code>${esc(s.cmd)}</code></pre>` : ""}
+<p>Giverny gives you a ready prompt with the exact install command from <a href="${esc(repoUrl(s))}">${esc(s.repo)}</a>. Copy the prompt and paste it into Claude Code; review the proposed actions and confirm it loaded. To install by hand, ${manual}.</p>
 <h2>How to use it</h2><p>Once installed, Claude loads ${esc(s.name)} on its own whenever your request matches what the skill does. You can also ask for it by name, for example: “${esc(s.ask || `Use the ${s.skill || s.name} skill on my project.`)}”</p>
+<h2>Common questions</h2>${qas.map(([q,a])=>`<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}<p><a href="/guides/how-to-install-claude-code-skills">Read the installation and safety guide</a>.</p>
 <h2>More Claude skills for ${esc(lower(c.label))}</h2></div>
 <ul class="cards">${related.map(card).join("")}</ul>`;
   send(res, 200, layout({
     title: `${s.name} Claude Skill by ${s.by}: What It Does & How to Install | Giverny`,
-    description: `${s.desc} ${s.name} is a free Claude Code skill by ${s.by}. See what it does and install it with one prompt.`.slice(0, 300),
+    description: `${s.desc} ${s.name} is a Claude Code skill by ${s.by}. See its source, use case and install route.`.slice(0, 300),
     canonical: url.skill(s.id), body,
     ld: [{
       "@type": "SoftwareSourceCode", name: s.name, description: about.slice(0, 500), url: url.skill(s.id), codeRepository: `https://github.com/${s.repo}`,
-      author: { "@type": "Organization", name: s.by }, isAccessibleForFree: true, keywords: ["Claude skill", "Claude Code", "Agent Skills", c.label, sec.label].join(", "),
+      keywords: ["Claude skill", "Claude Code", "Agent Skills", c.label, sec.label].join(", "),
       applicationCategory: "DeveloperApplication", runtimePlatform: "Claude Code", ...(updated ? { dateModified: updated } : {})
     }, crumbs([{ name: "Home", url: url.home() }, { name: "Claude skills", url: url.hub() }, { name: sec.label, url: url.section(s.section) }, { name: c.label, url: url.cat(s.section, s.cat) }, { name: s.name, url: url.skill(s.id) }]), faqLd(qas)]
   }));
@@ -145,13 +159,16 @@ export default function handler(req, res) {
   const q = query(req);
   const type = q.get("type");
   if (type === "hub") return hub(res);
+  if (type === "guides") return send(res,200,guidesHub());
+  if (type === "guide") { const html = guidePage(q.get("id") || ""); return html ? send(res,200,html) : notFound(res); }
+  if (type === "updates") return send(res,200,updatesPage());
   if (type === "skill") { const s = byId.get(q.get("id") || ""); return s ? skillPage(res, s) : notFound(res); }
   const sec = SLUG_SEC[q.get("section") || ""];
   if (!sec) return notFound(res);
   if (type === "section") return sectionPage(res, sec);
   if (type === "cat") {
     const c = section(sec).cats.find(x => catSlug(x) === q.get("cat"));
-    return c ? catPage(res, sec, c.id) : notFound(res);
+    return c ? catPage(res, sec, c.id, q.get("page")) : notFound(res);
   }
   notFound(res);
 }

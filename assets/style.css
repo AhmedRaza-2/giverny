@@ -381,3 +381,25 @@ code { font: .9em var(--mono); background: var(--line-2); padding: .1em .35em; b
 @media (max-width: 760px) { .top-nav { gap: 8px; } .creator-links { border: 0; padding-left: 0; gap: 5px; } .creator-icon, .creator-linkedin { height: 34px; padding: 0 5px; } .creator-icon { width: 34px; } .creator-avatar { width: 24px; height: 24px; } .creator-icon svg, .creator-linkedin svg { width: 16px; height: 16px; } }
 @media (max-width: 420px) { .top { gap: 8px; } .brand { gap: 6px; font-size: 17px; } .star-btn { gap: 4px; padding: 6px 8px; font-size: 12px; } .star-count { padding-left: 4px; } .creator-links { gap: 4px; } .creator-linkedin { gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { .support-card:not([hidden]) { animation: none; } .creator-links a { transition: none; } }
+
+/* ---------- indexable guides and category pagination ---------- */
+.guide-home { max-width: var(--max); margin: 34px auto; padding: 24px var(--gutter); }
+.guide-home h2 { margin: 0 0 5px; font: 600 clamp(19px, 3vw, 24px)/1.25 var(--display); letter-spacing: -.025em; }
+.guide-home p { margin: 0 0 14px; color: var(--ink-2); }
+.guide-home-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.guide-home-links a, .pagination a, .pagination span { background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: 9px 12px; border-radius: 12px; font-size: 14px; text-decoration: none; font-weight: 600; }
+.guide-home-links a:hover, .pagination a:hover { border-color: var(--focus); }
+.pagination { display: flex; flex-wrap: wrap; gap: 7px; margin: 24px 0; }
+.pagination [aria-current="page"] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.guide-copy { max-width: 88ch; margin: 0 auto 42px; }
+.guide-copy h3, .prose h3 { color: var(--ink); font-size: 16px; margin: 20px 0 6px; }
+.guide-copy li { margin-bottom: 7px; }
+.guide-table-wrap { overflow-x: auto; margin: 16px 0 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.guide-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; text-align: left; }
+.guide-table th, .guide-table td { padding: 12px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.guide-table th { background: var(--line-2); color: var(--ink); font-weight: 600; }
+.guide-table tr:last-child td { border-bottom: 0; }
+.guide-callout { border: 1px solid var(--line); border-left: 4px solid var(--c-coding); border-radius: 10px; padding: 12px 16px; background: var(--surface); }
+.guide-copy pre, .skill-command { overflow-x: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.guide-copy pre code, .skill-command code { padding: 0; background: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.update-list small { color: var(--ink-3); }

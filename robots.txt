@@ -75,4 +75,4 @@ User-agent: Amazonbot
 Allow: /
 Disallow: /api/
 
-Sitemap: https://giverny-two.vercel.app/sitemap.xml
+Sitemap: https://giverny-two.vercel.app/sitemap-index.xml

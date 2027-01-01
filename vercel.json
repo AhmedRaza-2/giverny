@@ -58,6 +58,18 @@
     {
       "source": "/skills/:id",
       "destination": "/api/page?type=skill&id=:id"
+    },
+    {
+      "source": "/guides",
+      "destination": "/api/page?type=guides"
+    },
+    {
+      "source": "/guides/:id",
+      "destination": "/api/page?type=guide&id=:id"
+    },
+    {
+      "source": "/updates",
+      "destination": "/api/page?type=updates"
     }
   ]
 }

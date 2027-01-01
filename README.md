@@ -64,6 +64,8 @@ Third-party code is vendored in `assets/vendor/` (see `NOTICE.md`).
 
 ## Search engines and AI answers (SEO, AEO, GEO)
 
+See [SEO.md](SEO.md) for the keyword intent map, measurement plan and domain migration checklist. The public [guides](https://giverny-two.vercel.app/guides) and [catalog updates](https://giverny-two.vercel.app/updates) are reachable from the site navigation. Category listings have crawlable numbered pages, and skill detail pages include their source and public install route. Search and AI discovery are not guaranteed by sitemap or structured data alone.
+
 Every skill and category has its own server-rendered page, so Google, Bing and AI answer engines (ChatGPT, Claude, Perplexity, Google AI Overviews) can read and cite them without running JavaScript.
 
 | URL | What it is |
@@ -72,11 +74,13 @@ Every skill and category has its own server-rendered page, so Google, Bing and A
 | `/claude-skills/<section>` | e.g. `/claude-skills/design`, `/claude-skills/video`, `/claude-skills/coding` |
 | `/claude-skills/<section>/<category>` | e.g. `/claude-skills/coding/security`, `/claude-skills/marketing/seo-and-ai-search` |
 | `/skills/<id>` | One page per skill: what it does, how to install it, related skills |
-| `/sitemap.xml` | Every page above |
+| `/guides`, `/guides/<id>` | Practical articles and editorial selection guidance |
+| `/updates` | Last recorded catalog refresh and change counts |
+| `/sitemap-index.xml` | Catalog and supplemental sitemaps (guides, updates, pagination) |
 | `/llms.txt`, `/llms-full.txt` | Plain-text guides for LLMs |
 | `/robots.txt` | Allows search and AI crawlers |
 
-Each page has a unique title and description, a canonical URL, Open Graph tags, breadcrumbs, and JSON-LD (`WebSite` with `SearchAction`, `Organization`, `FAQPage`, `ItemList`, `CollectionPage`, `SoftwareSourceCode`, `BreadcrumbList`). The home page ships 24 pre-rendered skills and a visible FAQ written to be quoted by answer engines. `node scripts/build-public.mjs` regenerates all of it; the weekly Action also pings IndexNow (Bing, and through it ChatGPT search) with new and updated pages.
+Each page has a unique title and description, a canonical URL, Open Graph tags, breadcrumbs, and JSON-LD (`WebSite` with `SearchAction`, `Organization`, `FAQPage`, `ItemList`, `CollectionPage`, `SoftwareSourceCode`, `BreadcrumbList`). The home page ships 24 pre-rendered skills and a visible FAQ written to be quoted by answer engines. `node scripts/build-public.mjs` regenerates all of it; the weekly Action also notifies IndexNow-participating engines of new, updated or removed URLs.
 
 ## How a copied prompt works
 
@@ -108,7 +112,7 @@ No GitHub sign-in, follow or star is required to use Giverny. Copy any skill's p
 
 Search results stay compact: the public `/api/reveal` endpoint retrieves the selected skill's commands. GitHub Pages cannot run this API; use the Vercel deployment.
 
-Hand-written picks live in `api/_featured.js`; everything else comes from the indexer. Run `npm test` to check the public copy flow, support prompt, search and tools.
+Hand-written picks live in `api/_featured.js`; everything else comes from the indexer. Run `npm test` to check the public copy flow, support prompt, search and tools; `npm run test:seo` verifies crawlable coverage and structured-data routes without a browser.
 
 ## Settings
 

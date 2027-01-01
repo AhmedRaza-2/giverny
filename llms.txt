@@ -13,6 +13,13 @@ Claude skills are folders of instructions, scripts and resources that Claude loa
 - By hand: copy the skill folder into `~/.claude/skills/`
 - On Giverny: copy the skill's prompt, paste it into Claude Code.
 
+## Practical guides and catalog updates
+
+- [Best Claude Code Skills in 2027: 9 Picks by Task](https://giverny-two.vercel.app/guides/best-claude-code-skills-2027): Find nine useful Claude Code skills for design, coding, testing, SEO, video and documents. Compare what each does, how to use it and what to verify.
+- [How to Install Claude Code Skills: A Practical Guide](https://giverny-two.vercel.app/guides/how-to-install-claude-code-skills): Install Claude Code skills with a copy prompt, the skills CLI or SKILL.md. Learn project vs personal scope, plugins, MCP and safe verification.
+- [Latest catalog updates](https://giverny-two.vercel.app/updates): added, changed and removed skills from the last index run.
+- [Guides](https://giverny-two.vercel.app/guides): editorial selection methodology and links to source material.
+
 ## Free tools
 
 - [PDF editor](https://giverny-two.vercel.app/pdf-editor): free browser-based PDF editor. Edit text, fonts and colors, replace images, add shapes, reorder pages. Files never leave the device.
@@ -106,5 +113,5 @@ Claude skills are folders of instructions, scripts and resources that Claude loa
 ## Optional
 
 - [Complete category list with top skills](https://giverny-two.vercel.app/llms-full.txt)
-- [Sitemap of every skill page](https://giverny-two.vercel.app/sitemap.xml)
+- [Sitemap index](https://giverny-two.vercel.app/sitemap-index.xml)
 - [Source code](https://github.com/AhmedRaza-2/giverny)

@@ -2,10 +2,13 @@
   "name": "giverny",
   "private": true,
   "type": "module",
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build:data": "node scripts/build-public.mjs",
-    "test": "node scripts/test-gate.mjs"
+    "test": "node scripts/test-gate.mjs",
+    "test:seo": "node scripts/test-seo.mjs"
   }
 }

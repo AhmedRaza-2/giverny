@@ -17,7 +17,8 @@ for (const old of ["data/skills.js", "data/skills.json"]) await rm(new URL(old, 
 const { SKILLS, UPDATED } = await import("../api/_skills.js");
 const { search } = await import("../api/_search.js");
 const seo = await import("../api/_seo.js");
-const { SITE, SECTIONS, SEC_TITLE, SEC_INTRO, url, esc, fmt, jsonld, ORG, WEBSITE, faqLd, footLinks, COLOR } = seo;
+const { SITE, SECTIONS, SEC_TITLE, SEC_INTRO, url, esc, fmt, jsonld, ORG, WEBSITE, faqLd, footLinks, COLOR, GUIDES, PAGE_SIZE, CONTENT_UPDATED } = seo;
+const latest = (...dates) => dates.filter(Boolean).sort().at(-1);
 const { INDEXNOW_KEY } = await import("./indexnow.mjs");
 
 const total = SKILLS.length;
@@ -35,10 +36,26 @@ const urls = [
   ...SECTIONS.flatMap(s => s.cats.filter(c => counts[`${s.id}/${c.id}`]).map(c => ({ loc: url.cat(s.id, c.id), pri: "0.7", freq: "weekly", mod: UPDATED }))),
   ...SKILLS.map(s => ({ loc: url.skill(s.id), pri: s.featured ? "0.8" : "0.5", freq: "weekly", mod: s.updated || s.added || UPDATED }))
 ];
-await writeFile(new URL("sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?>
+const extra = [
+  { loc: url.guides(), pri: "0.9", freq: "monthly", mod: CONTENT_UPDATED },
+  { loc: url.updates(), pri: "0.9", freq: "weekly", mod: latest(UPDATED, CONTENT_UPDATED) },
+  ...GUIDES.map(g => ({loc: url.guide(g.id), pri:"0.9",freq:"monthly",mod:g.date})),
+  ...SECTIONS.flatMap(s => s.cats.filter(c => counts[`${s.id}/${c.id}`] > PAGE_SIZE).flatMap(c => Array.from({length:Math.ceil(counts[`${s.id}/${c.id}`]/PAGE_SIZE)-1}, (_,i)=>({ loc: url.catPage(s.id,c.id,i+2), pri:"0.7", freq:"weekly", mod:latest(UPDATED,CONTENT_UPDATED) }))))
+];
+function sitemap(items) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `<url><loc>${esc(u.loc)}</loc><lastmod>${u.mod}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri}</priority></url>`).join("\n")}
+${items.map(u => `<url><loc>${esc(u.loc)}</loc><lastmod>${u.mod}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri}</priority></url>`).join("\n")}
 </urlset>
+`;
+}
+await writeFile(new URL("sitemap.xml", root), sitemap(urls));
+await writeFile(new URL("sitemap-content.xml", root), sitemap(extra));
+await writeFile(new URL("sitemap-index.xml", root), `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap><loc>${SITE}/sitemap.xml</loc></sitemap>
+<sitemap><loc>${SITE}/sitemap-content.xml</loc></sitemap>
+</sitemapindex>
 `);
 
 /* ---------- robots ---------- */
@@ -50,7 +67,7 @@ Disallow: /api/
 
 ${AI_BOTS.map(b => `User-agent: ${b}\nAllow: /\nDisallow: /api/`).join("\n\n")}
 
-Sitemap: ${SITE}/sitemap.xml
+Sitemap: ${SITE}/sitemap-index.xml
 `);
 
 /* ---------- llms.txt ---------- */
@@ -71,6 +88,12 @@ Claude skills are folders of instructions, scripts and resources that Claude loa
 - By hand: copy the skill folder into \`~/.claude/skills/\`
 - On Giverny: copy the skill's prompt, paste it into Claude Code.
 
+## Practical guides and catalog updates
+
+${GUIDES.map(g=>`- [${g.title}](${url.guide(g.id)}): ${g.description}`).join("\n")}
+- [Latest catalog updates](${url.updates()}): added, changed and removed skills from the last index run.
+- [Guides](${url.guides()}): editorial selection methodology and links to source material.
+
 ## Free tools
 
 - [PDF editor](${SITE}/pdf-editor): free browser-based PDF editor. Edit text, fonts and colors, replace images, add shapes, reorder pages. Files never leave the device.
@@ -87,7 +110,7 @@ ${SECTIONS.map(s => `## Best ${SEC_TITLE[s.id]}\n\n${top(s.id, 12).map(line).joi
 ## Optional
 
 - [Complete category list with top skills](${SITE}/llms-full.txt)
-- [Sitemap of every skill page](${SITE}/sitemap.xml)
+- [Sitemap index](${SITE}/sitemap-index.xml)
 - [Source code](https://github.com/${seo.REPO})
 `;
 await writeFile(new URL("llms.txt", root), llms);
@@ -113,11 +136,11 @@ put("footlinks", footLinks());
 const faq = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map(m => [m[1], m[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()]);
 put("jsonld", jsonld({ "@context": "https://schema.org", "@graph": [ORG, WEBSITE, faqLd(faq),
   { "@type": "ItemList", name: "Popular Claude skills", itemListElement: picks.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: url.skill(s.id), name: s.name })) },
-  { "@type": "CollectionPage", "@id": `${SITE}/#home`, url: `${SITE}/`, name: "Claude Skills Directory", isPartOf: { "@id": `${SITE}/#website` }, about: { "@type": "Thing", name: "Claude skills" }, dateModified: UPDATED }] }));
+  { "@type": "CollectionPage", "@id": `${SITE}/#home`, url: `${SITE}/`, name: "Claude Skills Directory", isPartOf: { "@id": `${SITE}/#website` }, about: { "@type": "Thing", name: "Claude skills" }, dateModified: latest(UPDATED,CONTENT_UPDATED) }] }));
 html = html.replace(/(<title>Claude Skills Directory: )[\d,]+\+?( Claude Code Skills)/, `$1${fmt(Math.floor(total / 1000) * 1000)}+$2`);
 await writeFile(new URL("index.html", root), html);
 
 /* ---------- IndexNow key ---------- */
 await writeFile(new URL(`${INDEXNOW_KEY}.txt`, root), INDEXNOW_KEY);
 
-console.log(`Built: sitemap (${fmt(urls.length)} URLs), robots.txt, llms.txt (${(llms.length / 1024).toFixed(0)} KB), llms-full.txt (${(full.length / 1024).toFixed(0)} KB), index.html pre-render (${picks.length} skills, ${faq.length} FAQs). Catalog: ${fmt(total)} skills.`);
+console.log(`Built: sitemaps (${fmt(urls.length+extra.length)} URLs), robots.txt, llms.txt (${(llms.length / 1024).toFixed(0)} KB), llms-full.txt (${(full.length / 1024).toFixed(0)} KB), index.html pre-render (${picks.length} skills, ${faq.length} FAQs). Catalog: ${fmt(total)} skills.`);
