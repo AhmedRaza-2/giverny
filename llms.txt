@@ -21,6 +21,9 @@ Claude skills are folders of instructions, scripts and resources that Claude loa
 
 - [Best Claude Code Skills in 2027: 9 Picks by Task](https://giverny-two.vercel.app/guides/best-claude-code-skills-2027): Find nine useful Claude Code skills for design, coding, testing, SEO, video and documents. Compare what each does, how to use it and what to verify.
 - [How to Install Claude Code Skills: A Practical Guide](https://giverny-two.vercel.app/guides/how-to-install-claude-code-skills): Install Claude Code skills with a copy prompt, the skills CLI or SKILL.md. Learn project vs personal scope, plugins, MCP and safe verification.
+- [Best Claude Code Skills for UI and Frontend Design](https://giverny-two.vercel.app/guides/best-claude-code-skills-for-ui-design): Compare six useful design and frontend skills for landing pages, redesigns, React UI, accessibility and browser testing, with a practical review checklist.
+- [Claude Code Skills for Developers: Planning, Testing and Code Review](https://giverny-two.vercel.app/guides/claude-code-skills-for-developers): Build a small Claude Code workflow for software engineering, debugging, TDD, React performance and browser QA. Find skills by task with practical examples.
+- [Claude Code Skills for SEO, AEO and AI Search (GEO)](https://giverny-two.vercel.app/guides/claude-code-skills-for-seo-and-ai-search): Choose Claude skills for technical SEO audits, structured content, conversion and AI search visibility. Includes a measurable checklist and limitations.
 - [Latest catalog updates](https://giverny-two.vercel.app/updates): added, changed and removed skills from the last index run.
 - [Guides](https://giverny-two.vercel.app/guides): editorial selection methodology and links to source material.
 

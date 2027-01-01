@@ -19,6 +19,13 @@ These are qualitative search-result and intent observations, not measured monthl
 
 January 1 search-result review found the official Claude unified directory, independent Agent Skills directories, cross-agent SKILL.md installation resources, and editorial 2027 lists. These show four distinct intents: discovery, official marketplace navigation, compatibility/installation, and editorial selection. The homepage answers discovery directly, distinguishes Giverny from Anthropic, and links to the two practical guides. Avoid unsupported “all skills”, “largest”, or “best” claims about coverage or performance; users can verify the current count and original source. No reliable query volumes are available without a keyword-planning account.
 
+## Long-tail content expansion
+Qualitative SERP review on Jan 1 found dedicated comparison guides for frontend design/UI work, engineering workflows and SEO-specific skills. Three additional guides target distinct user intents rather than duplicating the general 2027 list:
+- /guides/best-claude-code-skills-for-ui-design: Claude Code UI design skills, frontend design skills, landing page and React UI review.
+- /guides/claude-code-skills-for-developers: Claude Code skills for developers, TDD, debugging, code review and QA.
+- /guides/claude-code-skills-for-seo-and-ai-search: Claude Code SEO skills, AEO/GEO workflow, technical audit and content.
+Each provides task selection, upstream documentation, example requests, acceptance checks and category links. No fake testing claims, invented keyword volumes or promises of citations. Evaluate using observed Search Console queries after the crawl.
+
 ## Search readiness
 
 - Server-rendered HTML, consistent self-canonical URL, title, human-readable answers and internal links on every article/category.

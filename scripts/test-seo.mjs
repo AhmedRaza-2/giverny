@@ -64,6 +64,17 @@ for(const guide of GUIDES){
   const {status,body}=get({type:"guide",id:guide.id});assert.equal(status,200);canon(body,url.guide(guide.id));assert.ok(sitemap.has(url.guide(guide.id)));assert.ok(body.includes("Editorial")||body.includes("editorial"));assert.match(body,/<article/);
   assert.ok(jsonld(body)[0]["@graph"].some(x=>x["@type"]==="Article"));
   assert.ok(body.includes("code.claude.com/docs/en/skills"));
+  if(guide.section) {
+    const sectionPage=get({type:"section",section:SEC_SLUG[guide.section]});
+    assert.equal(sectionPage.status,200);
+    assert.ok(sectionPage.body.includes(url.guide(guide.id)));
+    const skillIds=[...new Set([...body.matchAll(/href="https:\/\/giverny-two\.vercel\.app\/skills\/([^"]+)"/g)].map(m=>m[1]))];
+    assert.ok(skillIds.length>=3,guide.id+" requires at least three valid skills");
+    for(const id of skillIds) assert.ok(indexed.has(id),id);
+    assert.match(body,/Upstream source/);
+    assert.match(body,/Example request/);
+    assert.match(body,/Check the result/);
+  }
 }
 for(const [type,canonical] of [["guides",url.guides()],["updates",url.updates()]]){
   const {status,body}=get({type});assert.equal(status,200);canon(body,canonical);assert.ok(sitemap.has(canonical));jsonld(body);
@@ -76,4 +87,4 @@ for(const page of ["0","-1","999999","1.5","abc"]){
 }
 assert.equal(get({type:"guide",id:"bad"}).status,404);
 const home=readFileSync(new URL("index.html",root),"utf8");assert.ok(home.includes('href="/guides/best-claude-code-skills-2027"'));assert.ok(home.includes('href="/guides/how-to-install-claude-code-skills"'));
-console.log("PASS: public install instructions, two article guides, update counts, structured data, crawler rules and invalid routes");
+console.log("PASS: public install instructions, all article guides, update counts, structured data, crawler rules and invalid routes");

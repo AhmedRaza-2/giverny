@@ -10,7 +10,10 @@ export const PAGE_SIZE = 100;
 export const CONTENT_UPDATED = "2027-01-01";
 export const GUIDES = [
   { id: "best-claude-code-skills-2027", title: "Best Claude Code Skills in 2027: 9 Picks by Task", description: "Find nine useful Claude Code skills for design, coding, testing, SEO, video and documents. Compare what each does, how to use it and what to verify.", date: "2027-01-01" },
-  { id: "how-to-install-claude-code-skills", title: "How to Install Claude Code Skills: A Practical Guide", description: "Install Claude Code skills with a copy prompt, the skills CLI or SKILL.md. Learn project vs personal scope, plugins, MCP and safe verification.", date: "2027-01-01" }
+  { id: "how-to-install-claude-code-skills", title: "How to Install Claude Code Skills: A Practical Guide", description: "Install Claude Code skills with a copy prompt, the skills CLI or SKILL.md. Learn project vs personal scope, plugins, MCP and safe verification.", date: "2027-01-01" },
+  { id: "best-claude-code-skills-for-ui-design", title: "Best Claude Code Skills for UI and Frontend Design", description: "Compare six useful design and frontend skills for landing pages, redesigns, React UI, accessibility and browser testing, with a practical review checklist.", date: "2027-01-01", section: "design" },
+  { id: "claude-code-skills-for-developers", title: "Claude Code Skills for Developers: Planning, Testing and Code Review", description: "Build a small Claude Code workflow for software engineering, debugging, TDD, React performance and browser QA. Find skills by task with practical examples.", date: "2027-01-01", section: "coding" },
+  { id: "claude-code-skills-for-seo-and-ai-search", title: "Claude Code Skills for SEO, AEO and AI Search (GEO)", description: "Choose Claude skills for technical SEO audits, structured content, conversion and AI search visibility. Includes a measurable checklist and limitations.", date: "2027-01-01", section: "marketing" }
 ];
 export const SECTIONS = TAX.sections;
 export const SEC_SLUG = { design: "design", media: "video", coding: "coding", marketing: "marketing", productivity: "productivity" };

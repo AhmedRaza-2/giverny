@@ -6,7 +6,7 @@ import { search } from "./_search.js";
 import { query } from "./_lib.js";
 import { guidesHub, guidePage, updatesPage } from "./_guides.js";
 import {
-  SITE, SECTIONS, SEC_SLUG, SLUG_SEC, SEC_TITLE, SEC_INTRO, COLOR, PAGE_SIZE, url, slug, catSlug, section, catOf,
+  SITE, SECTIONS, SEC_SLUG, SLUG_SEC, SEC_TITLE, SEC_INTRO, COLOR, PAGE_SIZE, GUIDES, url, slug, catSlug, section, catOf,
   esc, fmt, layout, crumbs, faqLd
 } from "./_seo.js";
 
@@ -72,6 +72,7 @@ function sectionPage(res, sec) {
 <div class="meta-row"><span>${fmt(counts[sec])} skills</span><span>Updated weekly</span></div>
 <div class="page-actions"><a class="btn" href="/?tab=${sec}">Search ${esc(lower(s.label))} skills</a></div></div>
 <ul class="sec-grid">${s.cats.filter(c => counts[`${sec}/${c.id}`]).map(c => `<li><a href="${url.cat(sec, c.id)}" style="--c:${COLOR[sec]}"><span>${esc(c.label)}</span><small>${fmt(counts[`${sec}/${c.id}`])}</small></a></li>`).join("")}</ul>
+${GUIDES.filter(g=>g.section===sec).map(g=>`<div class="prose"><h2>Practical guide</h2><p><a href="${url.guide(g.id)}">${esc(g.title)}</a> — ${esc(g.description)}</p></div>`).join("")}
 <div class="prose"><h2>Top Claude skills for ${esc(lower(s.label))}</h2></div>
 <ul class="cards">${top.map(card).join("")}</ul>
 <div class="prose">${qas.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join("")}</div>`;
