@@ -434,10 +434,11 @@ code { font: .9em var(--mono); background: var(--line-2); padding: .1em .35em; b
 /* Homepage contrast frame. The original dark skill field, search, and category
    design remain intact; only the space above and around it is explicitly white.
    This deliberate white surround stays white even when the catalog uses dark mode. */
-.skills-home .site-shell {
+.site-shell {
   display: flow-root;
-  background: #FFFFFF;
+  background: #F8F8F5;
   color: #0B1020;
+  position: relative; z-index: 21;
   color-scheme: light;
   --surface: #FFFFFF;
   --ink: #0B1020;
@@ -449,12 +450,12 @@ code { font: .9em var(--mono); background: var(--line-2); padding: .1em .35em; b
   --primary-ink: #FFFFFF;
   --focus: #6D5CFF;
 }
-.skills-home .site-shell .top .brand-wordmark {
+.site-shell .compact-top .brand .brand-wordmark {
   content: url("/assets/brand/giverny-wordmark-ink.svg");
 }
 .skills-home .hero-frame {
   display: flow-root;
-  background: #FFFFFF;
+  background: #F8F8F5;
   padding: 4px clamp(16px, 3vw, 46px) 28px;
 }
 .skills-home .hero-frame .hero {
@@ -470,3 +471,68 @@ code { font: .9em var(--mono); background: var(--line-2); padding: .1em .35em; b
   .skills-home .hero-frame { padding: 4px 12px 16px; }
   .skills-home .hero-frame .hero { border-radius: 18px; }
 }
+
+/* Single-row site navigation, with compact touch/keyboard disclosures on smaller
+   screens. This is intentionally separate from the existing central hero. */
+.compact-top { gap: clamp(12px, 2vw, 24px); flex-wrap: nowrap; padding-top: 15px; padding-bottom: 15px; min-height: 72px; }
+.compact-nav { flex: 1; min-width: 0; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 12px; }
+.nav-primary, .nav-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; }
+.nav-primary { margin-inline: auto; }
+.nav-actions { flex: 0 0 auto; gap: 9px; }
+.compact-nav .nav-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0;
+  padding: 9px 12px; min-height: 42px; border-radius: 10px; border: 1px solid transparent;
+  color: #384252; background: transparent; font: 500 14px/1.3 var(--sans); text-decoration: none;
+  white-space: nowrap; cursor: pointer; transition: color .18s, background-color .18s, border-color .18s;
+}
+.compact-nav .nav-link:hover,
+.compact-nav .nav-drop[open] > .nav-link { background: #ECEDE8; color: #0B1020; }
+.compact-nav .nav-link[aria-current="page"],
+.compact-nav .nav-link[data-active="true"], .compact-nav .nav-drop[data-active="true"] > summary {
+  background: #E7EAE3; color: #0B1020; font-weight: 600;
+}
+.compact-nav .nav-link:focus-visible, .compact-nav .nav-panel a:focus-visible { outline: 2px solid #6D5CFF; outline-offset: 2px; }
+.nav-drop { position: relative; flex: 0 0 auto; }
+.nav-drop summary { list-style: none; user-select: none; }
+.nav-drop summary::-webkit-details-marker { display: none; }
+.nav-chevron, .nav-menu-icon { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.nav-chevron { width: 14px; height: 14px; transition: transform .18s; }
+.nav-menu-icon { width: 18px; height: 18px; }
+.nav-drop[open] .nav-chevron { transform: rotate(180deg); }
+.compact-nav .nav-panel {
+  position: absolute; z-index: 24; top: calc(100% + 8px); left: 0; min-width: 210px; padding: 7px;
+  border: 1px solid #DDE1DB; background: #FFFFFF; border-radius: 14px;
+  box-shadow: 0 14px 40px -18px rgba(11,16,32,.38); display: grid; gap: 2px;
+}
+.compact-nav .nav-drop:not([open]) > .nav-panel { display: none; }
+.compact-nav .nav-drop[open] > .nav-panel { animation: compact-nav-in .16s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes compact-nav-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.compact-nav .nav-panel a {
+  display: block; text-decoration: none; color: #384252; padding: 10px 12px;
+  border-radius: 8px; font-size: 14px; line-height: 1.3; transition: background-color .18s, color .18s;
+}
+.compact-nav .nav-panel a:hover, .compact-nav .nav-panel a[aria-current="page"], .compact-nav .nav-panel a[data-active="true"] { background: #EEF1EB; color: #14391F; }
+.compact-nav .creator-links { gap: 6px; padding-left: 0; border-left: 0; }
+.compact-nav .creator-icon, .compact-nav .creator-linkedin {
+  height: 40px; width: 40px; padding: 0; border-radius: 11px; background: transparent; border-color: #DDE1DB;
+  transition: color .18s, background-color .18s, border-color .18s, transform .18s;
+}
+.compact-nav .creator-links a:hover { background: #EDEFE9; border-color: #C7CEC3; transform: translateY(-1px); }
+.compact-nav .star-btn { border-radius: 11px; padding: 8px 11px; min-height: 40px; }
+.compact-nav .nav-mobile { display: none; }
+@media (max-width: 900px) {
+  .compact-top { min-height: 65px; }
+  .compact-nav { justify-content: flex-end; }
+  .compact-nav .nav-primary, .compact-nav .nav-actions > .star-btn { display: none; }
+  .compact-nav .nav-mobile { display: block; }
+  .compact-nav .nav-mobile > .nav-panel { left: auto; right: 0; width: min(280px, calc(100vw - 32px)); max-height: calc(100dvh - 88px); overflow: auto; }
+  .compact-nav .nav-menu-toggle { min-height: 40px; border-color: #DDE1DB; padding: 8px 10px; }
+}
+@media (max-width: 420px) {
+  .compact-top { gap: 8px; }
+  .compact-nav, .nav-actions { gap: 6px; }
+  .compact-nav .creator-links { gap: 5px; }
+  .compact-nav .creator-icon, .compact-nav .creator-linkedin { height: 36px; width: 36px; }
+  .compact-nav .nav-menu-toggle { padding: 7px 9px; font-size: 13px; min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .compact-nav .nav-panel, .compact-nav .nav-chevron, .compact-nav .creator-links a { animation: none !important; transition: none !important; } }

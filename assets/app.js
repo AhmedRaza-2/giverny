@@ -427,8 +427,8 @@
   const ownerUrl = `https://github.com/${OWNER}`;
   const repoHome = `https://github.com/${REPO}`;
   const submitUrl = `${repoHome}/issues/new?title=${encodeURIComponent("Add skill: ")}&body=${encodeURIComponent("Repo URL:\nInstall command:\nWhat it makes Claude do (one sentence):\n")}`;
-  $("#star-btn").href = repoHome;
-  $("#submit-link").href = submitUrl;
+  document.querySelectorAll("[data-nav-star]").forEach(link => { link.href = repoHome; });
+  document.querySelectorAll("[data-nav-submit]").forEach(link => { link.href = submitUrl; });
   $("#empty-submit").href = submitUrl;
   $("#foot-repo").href = repoHome;
   const footOwner = $("#foot-owner");

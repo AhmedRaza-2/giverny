@@ -115,9 +115,7 @@ await step("selected wordmark renders on all layouts and has no flower spin", as
       const mark=await head.evaluate(img=>({loaded:img.complete&&img.naturalWidth>0, content:getComputedStyle(img).content, width:img.getBoundingClientRect().width}));
       assert.ok(mark.loaded);
       assert.ok(mark.width>=100);
-      if(path==="/") assert.match(mark.content,/giverny-wordmark-ink\.svg/);
-      else if(theme==="dark") assert.match(mark.content,/giverny-wordmark\.svg/);
-      else assert.equal(mark.content,"normal");
+      assert.match(mark.content,/giverny-wordmark-ink\.svg/);
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow "+path);
     }
     await p.setViewportSize({width:1280,height:900});
@@ -143,7 +141,7 @@ await step("white outer frame surrounds the original dark hero at both viewport 
         const shell=document.querySelector(".site-shell"), frame=document.querySelector(".hero-frame"), hero=document.querySelector(".hero"), line=document.querySelector(".hero h1 .line:last-child");
         return {shell:getComputedStyle(shell).backgroundColor,frame:getComputedStyle(frame).backgroundColor,hero:getComputedStyle(hero).backgroundImage,radius:getComputedStyle(hero).borderRadius,left:hero.getBoundingClientRect().left,right:innerWidth-hero.getBoundingClientRect().right,gradient:getComputedStyle(line).backgroundImage,search:getComputedStyle(document.querySelector(".search")).backgroundColor};
       });
-      assert.equal(styles.shell,"rgb(255, 255, 255)");assert.equal(styles.frame,"rgb(255, 255, 255)");
+      assert.equal(styles.shell,"rgb(248, 248, 245)");assert.equal(styles.frame,"rgb(248, 248, 245)");
       assert.ok(styles.left>=12&&styles.right>=12);assert.ok(parseInt(styles.radius)>0);
       assert.match(styles.hero,/rgb\(24, 33, 74\)/);
       assert.match(styles.gradient,/rgb\(61, 214, 245\)/);
@@ -154,7 +152,7 @@ await step("white outer frame surrounds the original dark hero at both viewport 
     await context.close();
   }
 });
-await step("header social links and avatar are visible on mobile and desktop", async () => {
+await step("header social icons are visible without the profile photo on mobile and desktop", async () => {
   for (const size of [{width: 1280,height: 800}, {width: 360,height: 800}]) {
     await page.setViewportSize(size);
     for (const path of ["/", "/skills/frontend-design", "/claude-skills", "/pdf-editor", "/video-downloader"]) {
@@ -163,12 +161,51 @@ await step("header social links and avatar are visible on mobile and desktop", a
       assert.ok(await nav.isVisible(), path);
       assert.equal(await nav.locator("[data-support-target='github_profile']").getAttribute("href"), "https://github.com/AhmedRaza-2");
       assert.ok(await nav.locator("[data-support-target='linkedin_profile']").isVisible());
-      await nav.locator("img").evaluate(img => img.decode());
+      assert.equal(await nav.locator("img").count(),0);
+      assert.equal(await nav.locator("[data-support-target='linkedin_profile']").getAttribute("href"),"https://www.linkedin.com/in/ahmed-r-43b6a1266/");
       const rect = await nav.boundingBox();
       assert.ok(rect.x + rect.width <= size.width + 1, path + " header overflow");
     }
   }
   await page.setViewportSize({width: 1280,height: 800});
+});
+await step("compact navigation stays in one row; desktop disclosures and touch menu expose all links", async () => {
+  for(const width of [1440,1024,900,768,390,320]){
+    await page.setViewportSize({width,height:850});
+    await page.goto(SITE+"/");
+    const logo=await page.locator(".top .brand").boundingBox(), actions=await page.locator(".nav-actions").boundingBox();
+    assert.ok(Math.abs((logo.y+logo.height/2)-(actions.y+actions.height/2))<5,"single row at "+width);
+    assert.equal(await page.locator(".site-tabs").count(),0);
+    assert.equal(await page.locator(".top .creator-avatar").count(),0);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow at "+width);
+    const mobile=width<=900;
+    assert.equal(await page.locator(".nav-primary").isVisible(),!mobile);
+    assert.equal(await page.locator(".nav-mobile").isVisible(),mobile);
+    const activating=mobile?page.locator(".nav-mobile summary"):page.locator('summary[aria-controls="nav-tools"]');
+    await activating.focus(); await page.keyboard.press("Enter");
+    await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-expanded")==="true");
+    const panel=page.locator(mobile?"#nav-mobile-panel":"#nav-tools");
+    assert.ok(await panel.locator('a[href="/pdf-editor"]').isVisible());assert.ok(await panel.locator('a[href="/video-downloader"]').isVisible());
+    if(mobile){for(const path of ["/","/claude-skills","/guides","/updates","/#faq"])assert.ok(await panel.locator('a[href="'+path+'"]').isVisible());}
+    await page.keyboard.press("Tab");
+    assert.ok(await panel.evaluate(el=>el.contains(document.activeElement)));
+    await page.keyboard.press("Escape");
+    assert.equal(await activating.getAttribute("aria-expanded"),"false");
+    assert.ok(await activating.evaluate(el=>el===document.activeElement));
+    await activating.click(); await panel.waitFor({state:"visible"}); await page.mouse.click(4,110); await panel.waitFor({state:"hidden"});
+    if(!mobile){
+      const resources=page.locator('summary[aria-controls="nav-resources"]');
+      await resources.click();
+      assert.ok(await page.locator('#nav-resources a[href="/guides"]').isVisible());
+      assert.ok(await page.locator('#nav-resources a[data-nav-submit]').isVisible());
+      await page.keyboard.press("Escape");
+    }
+  }
+  await page.setViewportSize({width:390,height:844});await page.goto(SITE+"/");
+  await page.locator(".nav-mobile summary").click();await page.locator('#nav-mobile-panel a[href="/pdf-editor"]').click();
+  await page.waitForURL("**/pdf-editor");
+  assert.ok(await page.locator(".nav-mobile summary").isVisible());
+  await page.setViewportSize({width:1280,height:800});
 });
 await step("unknown skill id returns 404", async () => {
   assert.equal((await reveal("not-a-skill")).status, 404);
@@ -199,10 +236,10 @@ await step("SEO: sitemap, robots and llms.txt are published", async () => {
 await step("deep link /?skill=id opens that skill", async () => {
   await page.goto(SITE + "/?skill=impeccable"); await page.waitForSelector('.row[data-id="impeccable"] .row-detail', { timeout: 8000 });
 });
-await step("tool pages: PDF editor and video downloader are served, crawlable and linked from every tab bar", async () => {
+await step("tool pages: PDF editor and video downloader are served, crawlable and linked from every compact navigation", async () => {
   for (const [path, h1] of [["/pdf-editor", "Edit any PDF"], ["/video-downloader", "Download videos and audio"]]) {
     const r = await fetch(SITE + path); const html = await r.text(); assert.equal(r.status, 200, path);
-    assert.match(html, new RegExp(h1)); assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+">/); assert.match(html, /class="site-tabs"/);
+    assert.match(html, new RegExp(h1)); assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+">/); assert.match(html, /class="top-nav compact-nav"/);
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
   }
   for (const path of ["/", "/claude-skills", "/skills/frontend-design"]) assert.match(await (await fetch(SITE + path)).text(), /href="\/pdf-editor"[^>]*>PDF editor/, path + " lacks the PDF editor tab");
