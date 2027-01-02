@@ -450,15 +450,16 @@
     el.textContent = fmtStars(n); el.hidden = false;
   })();
 
-  /* ---------------- the skill field: one dot per skill, lit by your search ---------------- */
+  /* ---------------- the skill field: sampled category dots, lit by your search ---------------- */
   const field = (() => {
     const cv = $("#field"), labelsEl = $("#field-labels"), hero = cv.parentElement;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const COLOR = { design: "#FF5C8A", media: "#FFB020", coding: "#3DD6F5", marketing: "#34D399", productivity: "#9B87FF" };
-    const WIDE = { design: [.12, .2], productivity: [.11, .53], media: [.12, .85], coding: [.86, .38], marketing: [.86, .85] };
-    const TALL = { design: [.16, .07], productivity: [.84, .08], media: [.12, .93], coding: [.55, .97], marketing: [.9, .9] };
-    let W = 0, H = 0, dpr = 1, ctx, dots = [], clusters = {}, totals = null, t0 = 0, raf = 0, visible = true, mx = 0, my = 0, built = false;
-    const rnd = (() => { let s = 7; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
+    const WIDE = { design: [.115, .23], productivity: [.11, .55], media: [.13, .86], coding: [.885, .36], marketing: [.875, .81] };
+    const TALL = { design: [.09, .12], productivity: [.91, .10], media: [.12, .92], coding: [.55, .98], marketing: [.92, .9] };
+    let W = 0, H = 0, dpr = 1, ctx, dots = [], clusters = {}, totals = null, t0 = 0, raf = 0, visible = true, mx = 0, my = 0, built = false, lastFrame = 0;
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 
     function size() {
       const r = hero.getBoundingClientRect();
@@ -471,15 +472,16 @@
       size();
       const tall = W < 760, A = tall ? TALL : WIDE;
       const sum = Object.values(totals).reduce((a, b) => a + b, 0);
-      const cap = tall ? 2600 : 11000, scale = Math.min(1, cap / sum);
-      const k = Math.min(W, H) / (tall ? 190 : 265);
-      dots = []; clusters = {};
+      const cap = tall ? 620 : 2250, scale = Math.min(1, cap / sum);
+      const k = Math.min(W, H) / (tall ? 105 : 150);
+      dots = []; clusters = {}; seed = 7;
       for (const [sec, count] of Object.entries(totals)) {
-        const n = Math.max(1, Math.round(count * scale)), R = Math.sqrt(n) * k * (tall ? 0.9 : 1);
+        const n = Math.max(1, Math.round(count * scale)), R = Math.min(Math.sqrt(n) * k * (tall ? .75 : 1), tall ? Math.min(W * .19, 70) : Math.min(W * .145, H * .225));
         clusters[sec] = { x: A[sec][0] * W, y: A[sec][1] * H, R, n, count };
         for (let i = 0; i < n; i++) {
-          const u = rnd(), r = R * Math.pow(u, 0.62);
-          dots.push({ sec, r, a: rnd() * Math.PI * 2, w: (0.03 + rnd() * 0.07) * (rnd() < .5 ? -1 : 1) / (0.35 + r / R), s: 0.9 + rnd() * 1.3, rank: rnd(), lit: 0, tl: 0, d: rnd() * 0.7 });
+          const u = rnd(), r = R * Math.pow(u, .49), accent = rnd();
+          dots.push({ sec, r, a: rnd() * Math.PI * 2, w: (.006 + rnd() * .022) * (rnd() < .5 ? -1 : 1) / (.7 + r / R),
+            s: .55 + rnd() * 1.35, ring: accent > .972, mint: accent < .045, rank: rnd(), lit: 0, tl: 0, d: rnd() * .55 });
         }
       }
       dots.sort((a, b) => a.sec < b.sec ? -1 : 1);
@@ -490,35 +492,40 @@
     }
     function labels() {
       labelsEl.innerHTML = Object.entries(clusters).map(([sec, c]) =>
-        `<button type="button" class="field-label" data-tab="${sec}" style="left:${c.x}px; top:${Math.max(18, c.y - c.R - 22)}px; --c:${COLOR[sec]}"><i></i>${esc(secLabel[sec] || sec)} <b data-n="${sec}">${fmtNum(c.count)}</b></button>`).join("");
+        `<button type="button" class="field-label" data-tab="${sec}" style="left:${c.x}px; top:${Math.max(24, c.y - c.R - 27)}px; --c:${COLOR[sec]}"><i></i>${esc(secLabel[sec] || sec)} <b data-n="${sec}">${fmtNum(c.count)}</b></button>`).join("");
       setTimeout(() => labelsEl.querySelectorAll(".field-label").forEach(l => l.classList.add("show")), reduce ? 0 : 1200);
     }
     function draw(now) {
       const t = (now - t0) / 1000;
       ctx.clearRect(0, 0, W, H);
       const searching = !!qEl.value.trim();
-      let cur = null;
       for (const d of dots) {
         const c = clusters[d.sec];
-        if (d.sec !== cur) { cur = d.sec; ctx.fillStyle = COLOR[cur]; }
-        d.lit += (d.tl - d.lit) * 0.08;
-        const intro = reduce ? 1 : Math.min(1, Math.max(0, (t - d.d) / 1.5));
-        const e = 1 - Math.pow(1 - intro, 3);
-        const ang = d.a + d.w * t;
-        const px = (mx * 14) * (0.4 + d.r / (c.R + 1)), py = (my * 10) * (0.4 + d.r / (c.R + 1));
-        const tx = c.x + Math.cos(ang) * d.r + px, ty = c.y + Math.sin(ang) * d.r * 0.82 + py;
+        d.lit += (d.tl - d.lit) * (reduce ? 1 : .16);
+        const intro = reduce ? 1 : Math.min(1, Math.max(0, (t - d.d) / 1.15));
+        const e = 1 - Math.pow(1 - intro, 3), ang = d.a + (reduce ? 0 : d.w * t);
+        const px = (mx * 6) * (.3 + d.r / (c.R + 1)), py = (my * 6) * (.3 + d.r / (c.R + 1));
+        const tx = c.x + Math.cos(ang) * d.r + px, ty = c.y + Math.sin(ang) * d.r * .83 + py;
         const x = W / 2 + (tx - W / 2) * e, y = H / 2 + (ty - H / 2) * e;
-        const base = searching ? 0.14 : 0.5 + 0.25 * Math.sin(t * 0.8 + d.rank * 20);
-        const alpha = Math.min(1, (base + d.lit * 0.9) * e);
-        const sz = d.s * (1 + d.lit * 1.3);
+        // Calm, rounded particles and a few larger outline bubbles. Preserve each
+        // category's distinctive colour and use mint only as a sparse brand accent.
+        const base = searching ? .075 : .18 + d.rank * .29;
+        const alpha = Math.min(.92, (base + d.lit * .7) * intro);
+        const color = d.mint ? "#B7FFAC" : COLOR[d.sec];
         ctx.globalAlpha = alpha;
-        ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
-        if (d.lit > 0.2) { ctx.globalAlpha = 0.12 * d.lit * e; ctx.fillRect(x - sz * 2, y - sz * 2, sz * 4, sz * 4); }
+        ctx.beginPath();
+        ctx.arc(x, y, (d.ring ? d.s * 2.5 : d.s) * (1 + d.lit * .45), 0, Math.PI * 2);
+        if (d.ring) { ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke(); }
+        else { ctx.fillStyle = color; ctx.fill(); }
       }
       ctx.globalAlpha = 1;
     }
     function loop() {
-      raf = requestAnimationFrame(now => { raf = 0; if (visible && !document.hidden) draw(now); if (visible) loop(); });
+      raf = requestAnimationFrame(now => {
+        raf = 0;
+        if (visible && !document.hidden && now - lastFrame >= 33) { lastFrame = now; draw(now); }
+        if (visible) loop();
+      });
     }
     function update() {
       if (view.totals && !totals) { totals = view.totals; build(); }
