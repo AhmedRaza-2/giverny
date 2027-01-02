@@ -106,10 +106,10 @@ ${body}
 <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Giverny</span></a>
 <p>The open directory of Claude skills. Search 10,000+ free Claude Code skills and install any of them with one prompt.</p>
 <p class="fine">Independent and open source. Not affiliated with Anthropic. Every skill belongs to its author.</p>
-<p class="fine"><a href="/guides">Guides</a> · <a href="/updates">Catalog updates</a> · <a href="https://github.com/${REPO}">Source on GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap-index.xml">Sitemap</a></p>
+<p class="fine"><a href="/guides">Guides</a> · <a href="/updates">Catalog updates</a> · <a href="https://github.com/${REPO}">Source on GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap-index.xml">Sitemap</a> · <a data-feedback-open href="https://github.com/AhmedRaza-2/giverny/issues/new">Feedback</a></p>
 </div><nav class="foot-links" aria-label="Skill categories">${footLinks()}</nav></div></footer>
 ${MARK}
-<script src="/assets/config.js"></script><script src="/assets/analytics.js"></script>
+<script src="/assets/config.js"></script><script src="/assets/analytics.js"></script><script src="/assets/community.js"></script>
 </body>
 </html>`;
 }

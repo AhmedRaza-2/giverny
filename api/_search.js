@@ -135,7 +135,7 @@ const pub = s => {
   return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== ""));
 };
 
-export function search({ q = "", section = "all", cat = "all", offset = 0, limit = 40, id = "" }) {
+export function search({ q = "", section = "all", cat = "all", offset = 0, limit = 40, id = "", community = null }) {
   if (id) {
     const d = docs.find(x => x.s.id === id);
     return { q, section: "all", cat: "all", total: d ? 1 : 0, offset: 0, all: N, repos: REPOS, totals: TOTALS, facets: { sections: Object.fromEntries(SECTIONS.map(s => [s, s === d?.s.section ? 1 : 0])), cats: {} }, results: d ? [pub(d.s)] : [] };
@@ -165,12 +165,15 @@ export function search({ q = "", section = "all", cat = "all", offset = 0, limit
   const inSection = pool.filter(r => section === "all" || r.d.s.section === section);
   const cats = {};
   for (const r of inSection) cats[r.d.s.cat] = (cats[r.d.s.cat] || 0) + 1;
-  const filtered = C.list.length ? inSection.filter(r => cat === "all" || r.d.s.cat === cat) : ranked;
+  let filtered = C.list.length ? inSection.filter(r => cat === "all" || r.d.s.cat === cat) : ranked;
+  // Stable sort *before* pagination: keep existing search relevance/picks as the
+  // tie-breaker, including zero-vote skills. Ordinary search is unchanged.
+  if (community) filtered = [...filtered].sort((a,b) => (community[b.d.s.id] || 0) - (community[a.d.s.id] || 0));
   const page = filtered.slice(offset, offset + limit);
   const topScore = filtered.length ? filtered[0].score : 0;
   return {
     q, section, cat, total: filtered.length, offset, all: N, repos: REPOS, totals: TOTALS,
     facets: { sections, cats },
-    results: page.map((r, k) => ({ ...pub(r.d.s), best: C.list.length && offset + k < 3 && r.score >= topScore * 0.7 ? true : undefined }))
+    results: page.map((r, k) => ({ ...pub(r.d.s), best: !community && C.list.length && offset + k < 3 && r.score >= topScore * 0.7 ? true : undefined }))
   };
 }

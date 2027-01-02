@@ -134,6 +134,7 @@ function skillPage(res, s) {
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/claude-skills">Claude skills</a><span>/</span><a href="${url.section(s.section)}">${esc(sec.label)}</a><span>/</span><a href="${url.cat(s.section, s.cat)}">${esc(c.label)}</a></nav>
 <div class="page-head" style="--c:${COLOR[s.section]}"><h1>${esc(s.name)}</h1><p>${esc(s.desc)}</p>
 <div class="meta-row"><span>by ${esc(s.by)}</span><span>${esc(starTxt(s))}</span><a href="${url.cat(s.section, s.cat)}">${esc(c.label)}</a>${s.official ? "<span>Official</span>" : ""}${s.featured ? "<span>Editor’s pick</span>" : ""}${updated ? `<span>Updated ${esc(updated)}</span>` : ""}</div>
+<div class="community-skill"><span class="community-controls" data-community-id="${esc(s.id)}" hidden><button type="button" class="community-star" data-community-vote aria-pressed="false" aria-label="Give this skill a Giverny star"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg><span>0</span><small>Giverny stars</small></button><small class="community-rank" data-community-rank hidden></small></span></div>
 <div class="page-actions"><a class="btn" href="/?skill=${encodeURIComponent(s.id)}#directory">Get the install prompt</a><a class="btn ghost" href="${esc(repoUrl(s))}" rel="noopener">View on GitHub</a></div></div>
 <div class="prose">
 <h2>What ${esc(s.name)} does</h2><p>${esc(about)}</p>

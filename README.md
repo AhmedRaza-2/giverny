@@ -32,6 +32,7 @@ data/sources.json ──► scripts/index-skills.mjs ──► api/_index.js ─
 - **Updates.** Each skill keeps the git hash of its `SKILL.md`. When an author changes it, the hash changes and the skill shows **Updated**. New skills show **New**, and deleted ones drop out. `data/changes.json` lists what changed in the last run.
 - **Discovery.** `scripts/discover.mjs` searches GitHub for popular skill repos not yet listed and writes them to `data/candidates.json` for review.
 - **Weekly.** `.github/workflows/update-index.yml` runs all of this every Monday and commits the result, and Vercel redeploys.
+- **Community.** Optional anonymous per-skill stars, community ranking and private website feedback. The separate durable store and optional email delivery are documented in [COMMUNITY.md](COMMUNITY.md). Normal catalog browsing and copies never depend on them.
 - **Search.** `/api/search` builds an index once per server instance and answers in a few milliseconds. It maps intent to skills ("optimize my app" → performance, Core Web Vitals, profiling) using the `intents` in `data/taxonomy.json`, then ranks by match, coverage, popularity and editorial picks.
 
 Add a source: put `{ "repo": "owner/name", "section": "coding" }` in `data/sources.json` (or `"section": "auto", "fallback": "coding"` for mixed collections), then run:

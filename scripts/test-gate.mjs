@@ -12,7 +12,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const SITE_PORT = 3011, SITE = `http://localhost:${SITE_PORT}`;
 const site = spawn(process.execPath, ["scripts/dev.mjs", String(SITE_PORT)], {
   cwd: root, stdio: ["ignore", "pipe", "inherit"],
-  env: { ...process.env, GITHUB_CLIENT_ID: "", GITHUB_CLIENT_SECRET: "", SESSION_SECRET: "" }
+  env: { ...process.env, GITHUB_CLIENT_ID: "", GITHUB_CLIENT_SECRET: "", SESSION_SECRET: "", GIVERNY_COMMUNITY_SECRET: "", GIVERNY_REDIS_REST_URL: "", UPSTASH_REDIS_REST_URL: "", KV_REST_API_URL: "" }
 });
 await new Promise(r => site.stdout.once("data", r));
 
@@ -51,6 +51,18 @@ await step("search understands intent", async () => {
 });
 await step("server-only files are not reachable", async () => {
   for (const p of ["/api/_skills", "/api/_lib", "/api/_index", "/api/_featured", "/api/_skills.js", "/api/_index.js"]) assert.equal((await fetch(SITE + p)).status, 404, p);
+});
+await step("unconfigured community is honest and feedback has a public fallback", async () => {
+  await page.goto(SITE + "/");
+  await page.waitForSelector("#community-note");
+  assert.match(await page.locator("#community-note").textContent(),/not available/);
+  assert.equal(await page.locator("#community-sort").isVisible(),false);
+  await page.locator("[data-feedback-open]").first().click();
+  assert.equal(await page.locator("#community-feedback-form").isVisible(),false);
+  assert.equal(await page.locator("#community-feedback-fallback").isVisible(),true);
+  assert.equal(await page.locator("#community-feedback-fallback a").nth(0).getAttribute("href"),"https://www.linkedin.com/in/ahmed-r-43b6a1266/");
+  assert.equal(await page.locator("#community-feedback-fallback a").nth(1).getAttribute("href"),"https://github.com/AhmedRaza-2/giverny/issues/new");
+  await page.locator(".community-dialog [aria-label='Close feedback']").click();
 });
 await step("signed-out: public reveal works without OAuth credentials", async () => {
   await page.goto(SITE + "/");

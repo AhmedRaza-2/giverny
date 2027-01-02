@@ -43,7 +43,7 @@
   const tabsEl = $("#tabs");
   const qEl = $("#q");
   const PAGE = 40;
-  const view = { tab: params.get("tab") || "all", cat: params.get("cat") || "all", results: [], total: 0, all: 0, repos: 0, facets: { sections: {}, cats: {} }, loading: false, error: null };
+  const view = { sort: "default", tab: params.get("tab") || "all", cat: params.get("cat") || "all", results: [], total: 0, all: 0, repos: 0, facets: { sections: {}, cats: {} }, loading: false, error: null };
   let openId = null;
 
   const icon = {
@@ -127,7 +127,7 @@
           <div class="r-by"><span>${esc(s.by)}</span>${s.best ? '<span class="badge best">Best match</span>' : ""}${badges}</div>
         </div>
         <p class="r-desc">${esc(s.desc)}</p>
-        ${stars}
+        <div class="r-score">${stars}<span class="community-controls" data-community-id="${esc(s.id)}" hidden><button type="button" class="community-star" data-community-vote aria-pressed="false" aria-label="Give this skill a Giverny star">${icon.star}<span>0</span><small>Giverny</small></button><small class="community-rank" data-community-rank hidden></small></span></div>
         <div class="r-act">${primary}</div>
       </div>${open ? detailHtml(s) : ""}
     </li>`;
@@ -135,14 +135,15 @@
 
   function render() {
     listEl.innerHTML = view.results.map(rowHtml).join("");
+    window.GivernyCommunity?.mount();
     if (freshList) { listEl.classList.remove("fresh"); void listEl.offsetWidth; listEl.classList.add("fresh"); freshList = false; }
     const q = qEl.value.trim();
     const where = view.tab === "all" ? "" : ` in ${secLabel[view.tab]}${view.cat !== "all" ? ", " + catLabel[`${view.tab}/${view.cat}`] : ""}`;
     const single = $("#result-line").dataset.single;
     if (single) { delete $("#result-line").dataset.single; $("#result-line").innerHTML = `Showing one skill. <a href="/" data-clear>See all ${fmtNum(view.all)}</a>`; }
     else $("#result-line").textContent = view.error ? "" : q
-      ? `${fmtNum(view.total)} skills match “${q}”${where}. Best matches first.`
-      : `${fmtNum(view.total)} skills${where}. Picks first.`;
+      ? `${fmtNum(view.total)} skills match “${q}”${where}. ${view.sort === "community" ? "Community stars first." : "Best matches first."}`
+      : `${fmtNum(view.total)} skills${where}. ${view.sort === "community" ? "Community stars first." : "Picks first."}`;
     $("#empty").hidden = view.loading || view.error || view.results.length > 0;
     $("#empty-q").textContent = q;
     $("#more").hidden = view.results.length >= view.total || !view.results.length;
@@ -155,6 +156,7 @@
     const seq = ++reqSeq;
     const q = qEl.value.trim();
     const qs = new URLSearchParams({ q, section: view.tab, cat: view.cat, offset: append ? view.results.length : 0, limit: PAGE });
+    if (view.sort === "community") qs.set("sort", "community");
     const wanted = !append && !q && deepSkill;
     if (wanted) { qs.set("id", deepSkill); deepSkill = null; }
     view.loading = true; listEl.classList.add("loading");
@@ -163,6 +165,10 @@
       if (!r.ok) throw new Error(r.status === 404 ? "no_api" : "error");
       const data = await r.json();
       if (seq !== reqSeq) return;
+      if (view.sort === "community" && data.communitySort !== true) {
+        view.sort = "default"; $("#community-sort").value = "default";
+        if (append) { load(false); return; }
+      }
       data.results.forEach(s => byId.set(s.id, s));
       view.results = append ? view.results.concat(data.results) : data.results;
       Object.assign(view, { total: data.total, all: data.all, repos: data.repos || view.repos, totals: data.totals || view.totals, facets: data.facets, error: null });
@@ -351,6 +357,10 @@
     next.click(); setTimeout(() => { const t = tabsEl.querySelector(`[data-tab="${next.dataset.tab}"]`); if (t) t.focus(); }, 250);
   });
   $("#more-btn").addEventListener("click", () => load(true));
+  $("#community-sort").addEventListener("change", e => {
+    view.sort = e.target.value === "community" && window.GivernyCommunity?.available() ? "community" : "default";
+    load(false);
+  });
   $("#search-form").addEventListener("submit", e => {
     e.preventDefault(); clearTimeout(qT); load(false);
     document.getElementById("directory").scrollIntoView({ behavior: "smooth", block: "start" });

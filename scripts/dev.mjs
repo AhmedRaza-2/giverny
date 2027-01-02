@@ -27,7 +27,7 @@ function rewrite(url) {
   return url;
 }
 
-http.createServer(async (req, res) => {
+export const server = http.createServer(async (req, res) => {
   req.url = rewrite(req.url);
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   try {

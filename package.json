@@ -9,6 +9,7 @@
     "dev": "node scripts/dev.mjs",
     "build:data": "node scripts/build-public.mjs",
     "test": "node scripts/test-gate.mjs",
-    "test:seo": "node scripts/test-seo.mjs"
+    "test:seo": "node scripts/test-seo.mjs",
+    "test:community": "node scripts/test-community.mjs"
   }
 }

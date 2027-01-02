@@ -403,3 +403,28 @@ code { font: .9em var(--mono); background: var(--line-2); padding: .1em .35em; b
 .guide-copy pre, .skill-command { overflow-x: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
 .guide-copy pre code, .skill-command code { padding: 0; background: none; white-space: pre-wrap; overflow-wrap: anywhere; }
 .update-list small { color: var(--ink-3); }
+
+/* Lightweight community controls. The source repository's stars stay separate. */
+.community-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.community-toolbar select, .community-dialog select, .community-dialog textarea { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:7px 9px; }
+.community-toolbar select { font-size:13px; max-width:50%; }
+.community-note { margin:-3px 0 12px; color:var(--ink-3); font-size:12px; }
+.r-score { justify-self:end; display:grid; justify-items:end; gap:5px; }
+.community-controls { display:inline-flex; align-items:center; gap:5px; }
+.community-star { display:inline-flex; align-items:center; gap:4px; font:inherit; font-size:12px; font-variant-numeric:tabular-nums; color:var(--ink-2); border:1px solid var(--line); border-radius:8px; background:var(--surface); cursor:pointer; white-space:nowrap; padding:5px 7px; }
+.community-star:hover, .community-star[aria-pressed="true"] { color:var(--ink); border-color:#FFB020; }
+.community-star[aria-pressed="true"] svg { fill:#FFB020; stroke:#FFB020; }
+.community-star svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.1; }
+.community-star small, .community-rank { font-size:11px; color:var(--ink-3); }
+.community-rank { border:1px solid var(--line); border-radius:6px; padding:3px 5px; font-weight:600; white-space:nowrap; }
+.community-skill:has(.community-controls:not([hidden])) { margin:8px 0; }
+.community-status { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:100; background:var(--ink); color:var(--surface); box-shadow:0 12px 32px #0003; border-radius:9px; padding:10px 15px; font-size:14px; max-width:90vw; }
+.community-dialog label { font-size:13px; display:grid; gap:6px; margin:12px 0; }
+.community-dialog textarea { width:100%; resize:vertical; box-sizing:border-box; }
+.community-dialog .btn-wide { margin-top:12px; }
+.community-dialog #community-feedback-result { color:var(--ink-2); font-size:13px; }
+.community-honeypot { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+.community-feedback-links { display:flex; flex-wrap:wrap; gap:8px; }
+.community-controls[hidden], .community-rank[hidden], .community-note[hidden], .community-toolbar select[hidden], .community-status[hidden], .community-dialog [hidden] { display:none !important; }
+@media (min-width: 961px) { .row-head:has(.community-controls:not([hidden])) { grid-template-columns:minmax(0,16rem) minmax(0,1fr) minmax(7rem,auto) auto; } }
+@media (max-width:960px) { .r-score { grid-area:stars; justify-self:start; display:flex; align-items:center; flex-wrap:wrap; gap:10px; } .community-toolbar { align-items:flex-start; } }
