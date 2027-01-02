@@ -115,8 +115,9 @@ await step("selected wordmark renders on all layouts and has no flower spin", as
       const mark=await head.evaluate(img=>({loaded:img.complete&&img.naturalWidth>0, content:getComputedStyle(img).content, width:img.getBoundingClientRect().width}));
       assert.ok(mark.loaded);
       assert.ok(mark.width>=100);
-      if(theme==="dark") assert.match(mark.content,/giverny-wordmark\.svg/);
-      if(theme==="light") assert.equal(mark.content,"normal");
+      if(path==="/") assert.match(mark.content,/giverny-wordmark-ink\.svg/);
+      else if(theme==="dark") assert.match(mark.content,/giverny-wordmark\.svg/);
+      else assert.equal(mark.content,"normal");
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow "+path);
     }
     await p.setViewportSize({width:1280,height:900});
@@ -128,6 +129,29 @@ await step("selected wordmark renders on all layouts and has no flower spin", as
   }
   for (const path of ["/favicon.svg","/apple-touch-icon.png","/assets/brand/giverny-icon-square.png","/assets/brand/giverny-wordmark.svg","/og.png"]) {
     assert.equal((await fetch(SITE+path)).status,200,path);
+  }
+});
+await step("white outer frame surrounds the original dark hero at both viewport sizes", async () => {
+  for(const theme of ["dark","light"]){
+    const context=await browser.newContext({colorScheme:theme,reducedMotion:"reduce",viewport:{width:390,height:844}});
+    await context.route("https://fonts.googleapis.com/**",r=>r.fulfill({status:200,contentType:"text/css",body:""}));
+    const p=await context.newPage();
+    for(const width of [390,1440]) {
+      await p.setViewportSize({width,height:900});
+      await p.goto(SITE+"/");
+      const styles=await p.evaluate(()=>{
+        const shell=document.querySelector(".site-shell"), frame=document.querySelector(".hero-frame"), hero=document.querySelector(".hero"), line=document.querySelector(".hero h1 .line:last-child");
+        return {shell:getComputedStyle(shell).backgroundColor,frame:getComputedStyle(frame).backgroundColor,hero:getComputedStyle(hero).backgroundImage,radius:getComputedStyle(hero).borderRadius,left:hero.getBoundingClientRect().left,right:innerWidth-hero.getBoundingClientRect().right,gradient:getComputedStyle(line).backgroundImage,search:getComputedStyle(document.querySelector(".search")).backgroundColor};
+      });
+      assert.equal(styles.shell,"rgb(255, 255, 255)");assert.equal(styles.frame,"rgb(255, 255, 255)");
+      assert.ok(styles.left>=12&&styles.right>=12);assert.ok(parseInt(styles.radius)>0);
+      assert.match(styles.hero,/rgb\(24, 33, 74\)/);
+      assert.match(styles.gradient,/rgb\(61, 214, 245\)/);
+      assert.match(styles.gradient,/rgb\(155, 135, 255\)/);
+      assert.equal(styles.search,"rgba(255, 255, 255, 0.97)");
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    await context.close();
   }
 });
 await step("header social links and avatar are visible on mobile and desktop", async () => {
