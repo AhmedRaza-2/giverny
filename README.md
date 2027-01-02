@@ -1,4 +1,4 @@
-<p align="center"><img src="favicon.svg" width="56" alt=""></p>
+<p align="center"><img src="assets/brand/giverny-wordmark-badge.svg" width="290" alt="Giverny"></p>
 
 <h1 align="center">Giverny</h1>
 <p align="center"><b>Give Claude taste.</b><br>Every design and frontend skill for Claude Code, checked and in one place.<br>Copy a prompt, paste it into Claude, and the skill installs itself.</p>
@@ -9,7 +9,7 @@
 
 ## What's inside
 
-10,000+ public skills for Claude Code from 300+ GitHub repos, in five sections:
+11,000+ public skills for Claude Code from 300+ GitHub repos, in five sections:
 
 | Section | Examples |
 |---|---|
@@ -18,6 +18,10 @@
 | Coding | Superpowers, Matt Pocock, gstack, Trail of Bits, Stripe, Supabase, Sentry, Cloudflare |
 | Marketing | Corey Haines, Claude SEO, GEO SEO, advertising, email, social |
 | Productivity | Office documents, product management, research, notes, business |
+
+## Brand assets
+
+The selected lowercase wordmark has a mint dot and a standalone g mark. See [the logo kit](BRAND.md) for the white and light-background SVG wordmarks, compact icon and social preview source.
 
 ## How the catalog works
 

@@ -1,6 +1,7 @@
 // Shared SEO pieces: canonical URLs, page copy and the HTML shell used by server-rendered pages
 // (api/page.js) and by the build script that writes sitemap.xml, llms.txt and the home page's static content.
 import { TAX } from "./_taxonomy.js";
+import { SKILLS } from "./_skills.js";
 
 export const SITE = (process.env.GIVERNY_SITE_URL || "https://giverny-two.vercel.app").replace(/\/$/, "");
 export const OWNER = process.env.GIVERNY_OWNER || "AhmedRaza-2";
@@ -56,7 +57,7 @@ export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;"
 export const fmt = n => Number(n || 0).toLocaleString("en-US");
 export const jsonld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
-export const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Giverny", url: `${SITE}/`, logo: `${SITE}/apple-touch-icon.png`, sameAs: [`https://github.com/${REPO}`] };
+export const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Giverny", url: `${SITE}/`, logo: `${SITE}/assets/brand/giverny-icon-square.png`, sameAs: [`https://github.com/${REPO}`] };
 export const WEBSITE = {
   "@type": "WebSite", "@id": `${SITE}/#website`, name: "Giverny", alternateName: "Giverny Claude Skills Directory", url: `${SITE}/`, publisher: { "@id": `${SITE}/#org` },
   potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE}/?q={search_term_string}` }, "query-input": "required name=search_term_string" }
@@ -64,13 +65,12 @@ export const WEBSITE = {
 export const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: it.url })) });
 export const faqLd = qas => ({ "@type": "FAQPage", mainEntity: qas.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
 
-const MARK = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><circle cx="16" cy="7.5" r="5" fill="#FF5C8A"/><circle cx="24.1" cy="13.4" r="5" fill="#FFB020"/><circle cx="21" cy="23" r="5" fill="#3DD6F5"/><circle cx="11" cy="23" r="5" fill="#34D399"/><circle cx="7.9" cy="13.4" r="5" fill="#9B87FF"/><circle cx="16" cy="16" r="3.2" fill="#fff"/></symbol></svg>`;
 
 export function footLinks() {
   return SECTIONS.map(s => `<div><h3><a href="${url.section(s.id)}">${esc(SEC_TITLE[s.id])}</a></h3><ul>${s.cats.filter(c => c.id !== "general").map(c => `<li><a href="${url.cat(s.id, c.id)}">${esc(c.label)}</a></li>`).join("")}</ul></div>`).join("");
 }
 
-export function layout({ title, description, canonical, body, ld = [], image = `${SITE}/og.png`, noindex = false, active = "skills" }) {
+export function layout({ title, description, canonical, body, ld = [], image = `${SITE}/og.png?v=wordmark`, noindex = false, active = "skills" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -82,10 +82,10 @@ export function layout({ title, description, canonical, body, ld = [], image = `
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Giverny">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(image)}">
+<meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0F1F">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v=wordmark" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=wordmark">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -95,7 +95,7 @@ ${jsonld({ "@context": "https://schema.org", "@graph": [ORG, WEBSITE, ...ld] })}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Giverny</span></a>
+  <a class="brand" href="/" aria-label="Giverny home"><img class="brand-wordmark" src="/assets/brand/giverny-wordmark-ink.svg" alt="Giverny" width="145" height="42"></a>
   <nav class="top-nav" aria-label="Site"><a href="/claude-skills">Browse</a><a href="/#faq">What are skills?</a><a class="star-btn" data-support-target="github_star" href="https://github.com/${REPO}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg><span>Star</span></a><span class="creator-links" aria-label="Meet the maker"><a class="creator-icon" data-support-target="github_profile" href="https://github.com/AhmedRaza-2" target="_blank" rel="noopener" aria-label="Ahmed Raza on GitHub" title="Ahmed Raza on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.72-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.43.11-2.98 0 0 .94-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.12 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.64 5.26-5.15 5.55.4.35.76 1.04.76 2.1v3.09c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a><a class="creator-linkedin" data-support-target="linkedin_profile" href="https://www.linkedin.com/in/ahmed-r-43b6a1266/" target="_blank" rel="noopener" aria-label="Ahmed Raza on LinkedIn" title="Connect with Ahmed on LinkedIn"><img src="/assets/creator-avatar.jpg" alt="" width="32" height="32" class="creator-avatar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM8.08 19H5.1V9.45h2.98V19ZM6.59 8.14a1.73 1.73 0 1 1 0-3.46 1.73 1.73 0 0 1 0 3.46ZM19 19h-2.98v-4.65c0-1.11-.02-2.54-1.55-2.54-1.56 0-1.8 1.21-1.8 2.46V19H9.7V9.45h2.85v1.3h.04a3.12 3.12 0 0 1 2.81-1.55c3 0 3.6 1.97 3.6 4.53V19Z"/></svg></a></span></nav>
 </header>
 <nav class="site-tabs" aria-label="Giverny sections"><a href="/" ${active==="skills" ? 'aria-current="page"' : ""}>Claude skills</a><a href="/pdf-editor">PDF editor</a><a href="/video-downloader">Video downloader</a><a href="/guides" ${active==="guides" ? 'aria-current="page"' : ""}>Guides</a></nav>
@@ -103,12 +103,11 @@ ${jsonld({ "@context": "https://schema.org", "@graph": [ORG, WEBSITE, ...ld] })}
 ${body}
 </main>
 <footer class="foot"><div class="foot-grid"><div>
-<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Giverny</span></a>
-<p>The open directory of Claude skills. Search 10,000+ free Claude Code skills and install any of them with one prompt.</p>
+<a class="brand" href="/" aria-label="Giverny home"><img class="brand-wordmark" src="/assets/brand/giverny-wordmark.svg" alt="Giverny" width="145" height="42"></a>
+<p>The open directory of Claude skills. Search ${fmt(SKILLS.length)} Claude Code skills and copy an install prompt for free.</p>
 <p class="fine">Independent and open source. Not affiliated with Anthropic. Every skill belongs to its author.</p>
 <p class="fine"><a href="/guides">Guides</a> · <a href="/updates">Catalog updates</a> · <a href="https://github.com/${REPO}">Source on GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap-index.xml">Sitemap</a> · <a data-feedback-open href="https://github.com/AhmedRaza-2/giverny/issues/new">Feedback</a></p>
 </div><nav class="foot-links" aria-label="Skill categories">${footLinks()}</nav></div></footer>
-${MARK}
 <script src="/assets/config.js"></script><script src="/assets/analytics.js"></script><script src="/assets/community.js"></script>
 </body>
 </html>`;

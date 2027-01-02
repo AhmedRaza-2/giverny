@@ -67,9 +67,11 @@ code { font: .9em var(--mono); background: var(--line-2); padding: .1em .35em; b
 
 /* ---------- header ---------- */
 .top { max-width: var(--max); margin: 0 auto; padding: 16px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 19px/1 var(--display); letter-spacing: -.02em; }
-.brand-mark { width: 28px; height: 28px; transition: transform .6s var(--ease); }
-.brand:hover .brand-mark { transform: rotate(72deg); }
+.brand { display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
+.brand-wordmark { display: block; width: 145px; height: auto; aspect-ratio: 713 / 207; transition: opacity .2s var(--ease); }
+.brand:hover .brand-wordmark { opacity: .85; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top .brand-wordmark { content: url("/assets/brand/giverny-wordmark.svg"); } }
+:root[data-theme="dark"] .top .brand-wordmark { content: url("/assets/brand/giverny-wordmark.svg"); }
 .top-nav { display: flex; align-items: center; gap: 22px; font-size: 14.5px; }
 .top-nav > a:not(.star-btn) { text-decoration: none; color: var(--ink-2); }
 .top-nav > a:not(.star-btn):hover { color: var(--ink); }
@@ -379,7 +381,7 @@ code { font: .9em var(--mono); background: var(--line-2); padding: .1em .35em; b
 .support-follow:hover, .support-skip:hover { text-decoration: underline; }
 .support-skip { display: block; margin: 9px auto 0; padding: 3px 8px; background: none; border: 0; color: var(--ink-3); font-size: 12px; cursor: pointer; }
 @media (max-width: 760px) { .top-nav { gap: 8px; } .creator-links { border: 0; padding-left: 0; gap: 5px; } .creator-icon, .creator-linkedin { height: 34px; padding: 0 5px; } .creator-icon { width: 34px; } .creator-avatar { width: 24px; height: 24px; } .creator-icon svg, .creator-linkedin svg { width: 16px; height: 16px; } }
-@media (max-width: 420px) { .top { gap: 8px; } .brand { gap: 6px; font-size: 17px; } .star-btn { gap: 4px; padding: 6px 8px; font-size: 12px; } .star-count { padding-left: 4px; } .creator-links { gap: 4px; } .creator-linkedin { gap: 4px; } }
+@media (max-width: 420px) { .top { gap: 8px; } .brand-wordmark { width: 108px; } .star-btn { gap: 4px; padding: 6px 8px; font-size: 12px; } .star-count { padding-left: 4px; } .creator-links { gap: 4px; } .creator-linkedin { gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { .support-card:not([hidden]) { animation: none; } .creator-links a { transition: none; } }
 
 /* ---------- indexable guides and category pagination ---------- */

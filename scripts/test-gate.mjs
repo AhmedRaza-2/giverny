@@ -100,6 +100,36 @@ await step("expanding a row shows real commands without sign-in", async () => {
   await page.waitForFunction(() => document.querySelector('.row[data-id="gsap"] .row-detail')?.textContent.includes("greensock/gsap-skills"));
   assert.match(await page.textContent('.row[data-id="gsap"] .row-detail'), /greensock\/gsap-skills/);
 });
+await step("selected wordmark renders on all layouts and has no flower spin", async () => {
+  for (const theme of ["light", "dark"]) {
+    const branded = await browser.newContext({colorScheme:theme,viewport:{width:390,height:844}});
+    await branded.route("https://fonts.googleapis.com/**", r=>r.fulfill({status:200,contentType:"text/css",body:""}));
+    const p = await branded.newPage();
+    for (const path of ["/","/skills/frontend-design","/guides","/pdf-editor","/video-downloader"]) {
+      await p.goto(SITE+path);
+      const head=p.locator(".top .brand-wordmark"), foot=p.locator(".foot .brand-wordmark");
+      await head.waitFor({state:"visible"});
+      assert.equal(await head.getAttribute("alt"),"Giverny");
+      assert.equal(await foot.getAttribute("src"),"/assets/brand/giverny-wordmark.svg");
+      assert.equal(await p.locator(".brand-mark, symbol#mark").count(),0);
+      const mark=await head.evaluate(img=>({loaded:img.complete&&img.naturalWidth>0, content:getComputedStyle(img).content, width:img.getBoundingClientRect().width}));
+      assert.ok(mark.loaded);
+      assert.ok(mark.width>=100);
+      if(theme==="dark") assert.match(mark.content,/giverny-wordmark\.svg/);
+      if(theme==="light") assert.equal(mark.content,"normal");
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow "+path);
+    }
+    await p.setViewportSize({width:1280,height:900});
+    await p.goto(SITE+"/");
+    assert.ok((await p.locator(".top .brand-wordmark").boundingBox()).width>130);
+    await p.locator(".top .brand").hover();
+    assert.equal(await p.locator(".top .brand-wordmark").evaluate(el=>getComputedStyle(el).transform),"none");
+    await branded.close();
+  }
+  for (const path of ["/favicon.svg","/apple-touch-icon.png","/assets/brand/giverny-icon-square.png","/assets/brand/giverny-wordmark.svg","/og.png"]) {
+    assert.equal((await fetch(SITE+path)).status,200,path);
+  }
+});
 await step("header social links and avatar are visible on mobile and desktop", async () => {
   for (const size of [{width: 1280,height: 800}, {width: 360,height: 800}]) {
     await page.setViewportSize(size);
